@@ -1,0 +1,26 @@
+{
+  "name": "Muslim Hanaut",
+  "short_name": "Muslim Hanaut",
+  "description": "Aplikasi PWA Muslim Hanaut untuk membaca Al-Qur'an 114 surah lengkap dengan terjemahan Bahasa Indonesia, tafsir Kemenag, dan penanda terakhir dibaca.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0F5132",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBGNTEzMiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFGMzciIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNMjg4IDE0NGExMTIgMTEyIDAgMSAwIDg1IDE4NCA5MCA5MCAwIDEgMS04NS0xODR6IiBmaWxsPSIjRkFGOEYzIi8+PHBvbHlnb24gcG9pbnRzPSIzMzAsMTY1IDM0MSwxOTIgMzY4LDE5MiAzNDYsMjA4IDM1NCwyMzUgMzMwLDIxOSAzMDYsMjM1IDMxNCwyMDggMjkyLDE5MiAzMTksMTkyIiBmaWxsPSIjRDRBRjM3Ii8+PC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBGNTEzMiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTc2IiBmaWxsPSJub25lIiBzdHJva2U9IiNENEFGMzciIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNMjg4IDE0NGExMTIgMTEyIDAgMSAwIDg1IDE4NCA5MCA5MCAwIDEgMS04NS0xODR6IiBmaWxsPSIjRkFGOEYzIi8+PHBvbHlnb24gcG9pbnRzPSIzMzAsMTY1IDM0MSwxOTIgMzY4LDE5MiAzNDYsMjA4IDM1NCwyMzUgMzMwLDIxOSAzMDYsMjM1IDMxNCwyMDggMjkyLDE5MiAzMTksMTkyIiBmaWxsPSIjRDRBRjM3Ii8+PC9zdmc+",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

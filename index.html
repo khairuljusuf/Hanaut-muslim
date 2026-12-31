@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Muslim Hanaut — Al-Qur'an, Terjemahan & Tafsir</title>
+  <meta name="description" content="Aplikasi web PWA untuk membaca Al-Qur'an 114 surah secara berlanjut, dilengkapi terjemahan Bahasa Indonesia, tafsir Kemenag, dan penanda terakhir dibaca." />
+  <meta name="theme-color" content="#0F5132" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Muslim Hanaut" />
+
+  <!-- Inline SVG App Icon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%23D4AF37' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest-link" href="./manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #FAF8F3;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2EFE7;
+      --bg-tafsir: #F5F9F6;
+      --text-primary: #1A211E;
+      --text-secondary: #4E5D55;
+      --text-muted: #76857D;
+      --border-color: #E5E0D5;
+      --accent: #0F5132;
+      --accent-hover: #0B3D25;
+      --accent-soft: #E6F2EC;
+      --accent-text: #0F5132;
+      --gold: #B68B2E;
+      --arabic-size: 32px;
+      --body-size: 15px;
+    }
+
+    html[data-theme="sepia"] {
+      --bg-page: #F3EAD8;
+      --bg-surface: #FBF5E8;
+      --bg-subtle: #EAE0CA;
+      --bg-tafsir: #F0E7D2;
+      --text-primary: #2D2418;
+      --text-secondary: #5C4B37;
+      --text-muted: #826E55;
+      --border-color: #DFD2B8;
+      --accent: #145A38;
+      --accent-hover: #0E4229;
+      --accent-soft: #E4ECD9;
+      --accent-text: #145A38;
+      --gold: #A0741E;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0D1311;
+      --bg-surface: #141E1B;
+      --bg-subtle: #1B2824;
+      --bg-tafsir: #11211B;
+      --text-primary: #EDF2EF;
+      --text-secondary: #B0C0B8;
+      --text-muted: #7A8E84;
+      --border-color: #24352F;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-text: #34D399;
+      --gold: #E5B94C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.35;
+      direction: rtl;
+      text-align: right;
+      word-spacing: 2px;
+    }
+
+    .mushaf-flow {
+      font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.55;
+      direction: rtl;
+      text-align: justify;
+      text-align-last: right;
+      word-spacing: 3px;
+    }
+
+    .mushaf-verse-span {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .mushaf-verse-span:hover,
+    .mushaf-verse-span.is-selected {
+      background-color: var(--accent-soft);
+    }
+
+    .mushaf-verse-span.is-last-read {
+      background-color: rgba(182, 139, 46, 0.16);
+      box-shadow: inset 0 -2px 0 var(--gold);
+    }
+
+    .font-body-dynamic {
+      font-size: var(--body-size);
+      line-height: 1.75;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+    }
+
+    .surface-tafsir {
+      background-color: var(--bg-tafsir);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-secondary {
+      color: var(--text-secondary);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .border-theme {
+      border-color: var(--border-color);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .pill-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .pill-inactive {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+    }
+    .pill-inactive:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .surah-hero {
+      background: linear-gradient(135deg, #0D452B 0%, #14623E 55%, #0B3823 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .surah-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      background-image: radial-gradient(circle at 20% 20%, #D4AF37 1.5px, transparent 1.5px),
+                        radial-gradient(circle at 80% 80%, #D4AF37 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .ayat-row {
+      transition: background-color 0.2s ease;
+    }
+
+    .ayat-row.is-playing {
+      background-color: var(--accent-soft);
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      border-radius: 12px;
+    }
+
+    .ayat-row.is-last-read-row {
+      border-right: 3px solid var(--gold);
+      padding-right: 0.85rem;
+    }
+
+    .tafsir-panel {
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.3);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Mandatory Non-Dismissible PWA Install Gate (Hanya bisa dibuka di PWA) -->
+  <div id="pwa-install-gate" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: rgba(10, 22, 17, 0.94); backdrop-filter: blur(12px);">
+    <div class="surface-card rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 border-2" style="border-color: var(--accent);">
+      <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center shadow-lg" style="background: #0F5132;">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none">
+          <path d="M14.5 4.5a7.5 7.5 0 1 0 5.5 12.6A6 6 0 1 1 14.5 4.5z" fill="#FAF8F3"/>
+          <circle cx="16.5" cy="7.5" r="1.5" fill="#D4AF37"/>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider surface-tafsir" style="color: var(--accent-text);">
+          Aplikasi Wajib PWA
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Install Muslim Hanaut</h2>
+        <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+          Aplikasi <strong>Muslim Hanaut</strong> hanya dapat dibuka dan digunakan melalui aplikasi PWA yang terpasang di perangkat Anda, bukan dari browser biasa.
+        </p>
+      </div>
+
+      <div id="pwa-gate-action-area" class="space-y-3">
+        <button id="btn-gate-install" type="button"
+          class="w-full py-3 px-4 rounded-xl text-sm font-bold btn-accent shadow-md flex items-center justify-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Install Muslim Hanaut Sekarang</span>
+        </button>
+
+        <div id="pwa-gate-manual-guide" class="p-3.5 rounded-xl surface-subtle text-left text-xs text-secondary space-y-2 border border-theme">
+          <div class="font-bold text-center" style="color: var(--accent-text);" id="pwa-gate-guide-title">
+            Cara Memasang di Perangkat Anda:
+          </div>
+          <ol id="pwa-gate-guide-steps" class="list-decimal list-inside space-y-1.5 leading-relaxed">
+            <li>Ketuk tombol <strong>Install Muslim Hanaut Sekarang</strong> di atas jika tersedia.</li>
+            <li>Jika tidak muncul otomatis, buka menu browser (<strong>⋮</strong> di Android Chrome atau ikon <strong>Bagikan / Share</strong> di Safari iOS).</li>
+            <li>Pilih <strong>Install aplikasi</strong> atau <strong>Tambahkan ke Layar Utama</strong>, lalu buka <strong>Muslim Hanaut</strong> dari layar utama perangkat Anda.</li>
+          </ol>
+        </div>
+
+        <p id="pwa-gate-status" class="text-[11px] text-muted">
+          Setelah terpasang, tutup halaman browser ini dan buka ikon <strong>Muslim Hanaut</strong> di layar utama Anda.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-30 surface-card border-b border-theme shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: #0F5132;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 4.5a7.5 7.5 0 1 0 5.5 12.6A6 6 0 1 1 14.5 4.5z" fill="#FAF8F3"/>
+            <circle cx="16.5" cy="7.5" r="1.5" fill="#D4AF37"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">Muslim Hanaut</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-muted">
+            <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            <span id="network-label">Online</span>
+            <span>•</span>
+            <span>PWA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-install-pwa" type="button"
+          class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold btn-accent transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Install PWA</span>
+        </button>
+
+        <button id="btn-toggle-top-menu" type="button" title="Sembunyikan / Tampilkan Menu Baca"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-theme surface-subtle hover:opacity-90 transition">
+          <i id="toggle-menu-header-icon" data-lucide="panel-top-close" class="w-3.5 h-3.5"></i>
+          <span id="toggle-menu-header-label" class="hidden sm:inline">Menu</span>
+        </button>
+
+        <button id="btn-open-bookmarks-top" type="button" title="Daftar Bookmark"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-theme surface-subtle hover:opacity-90 transition">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5" style="color: var(--gold);"></i>
+          <span id="bookmark-count" class="font-semibold">0</span>
+        </button>
+
+        <button id="btn-open-pwa-modal" type="button" title="Mode Offline & Pengaturan PWA"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-theme surface-subtle hover:opacity-90 transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
+          <span class="hidden sm:inline">PWA &amp; Offline</span>
+        </button>
+
+        <button id="btn-open-settings" type="button" title="Pengaturan Tampilan & Qari"
+          class="p-2 rounded-lg border border-theme surface-subtle hover:opacity-90 transition" aria-label="Pengaturan">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (Centered, Menu di Atas Bagian Surah) -->
+  <main class="flex-1 w-full pb-28">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-4 space-y-4">
+
+      <!-- Top Menu Bar (Di Atas Bagian Surah, Bisa Disembunyikan) -->
+      <section id="top-reading-menu" class="sticky top-14 z-20 surface-card rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5 transition-all">
+        <!-- Baris 1: Pilih Surah + Lanjutkan Terakhir Dibaca + Tombol Sembunyikan -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <button id="btn-open-surah-picker" type="button"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-theme surface-subtle hover:opacity-90 transition text-xs sm:text-sm font-bold min-w-0">
+            <i data-lucide="list-ordered" class="w-4 h-4 shrink-0" style="color: var(--accent-text);"></i>
+            <span id="current-surah-btn-label" class="truncate">1. Al-Fatihah</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0"></i>
+          </button>
+
+          <!-- Last Read Quick Resume Button -->
+          <div id="last-read-banner" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme surface-tafsir">
+            <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0" style="color: var(--gold);"></i>
+            <span id="last-read-text" class="text-xs font-semibold truncate max-w-[160px] sm:max-w-[220px]">Al-Fatihah • Ayat 1</span>
+            <button id="btn-jump-last-read" type="button"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold btn-accent shrink-0 transition">
+              Lanjutkan
+            </button>
+          </div>
+          </div>
+
+          <button id="btn-collapse-top-menu" type="button" title="Sembunyikan menu agar layar baca lebih luas"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-muted hover:text-emerald-700 hover:bg-black/5 transition shrink-0">
+            <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+            <span>Sembunyikan</span>
+          </button>
+        </div>
+
+        <!-- Baris 2: Toggle Terjemahan, Tafsir, Latin + Font & Tema -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-theme">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="toggle-translation" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+              <span>Terjemahan</span>
+            </button>
+
+            <button id="toggle-tafsir-all" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-inactive">
+              <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i>
+              <span>Tafsir Semua</span>
+            </button>
+
+            <button id="toggle-latin" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
+              <i data-lucide="type" class="w-3.5 h-3.5"></i>
+              <span>Latin</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <div class="flex items-center rounded-lg border border-theme surface-subtle overflow-hidden">
+              <button id="btn-font-dec" type="button" title="Perkecil Teks Arab"
+                class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A-</button>
+              <span id="font-size-badge" class="px-1.5 text-[11px] text-muted font-medium">32</span>
+              <button id="btn-font-inc" type="button" title="Perbesar Teks Arab"
+                class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A+</button>
+            </div>
+
+            <button id="btn-cycle-theme" type="button" title="Ganti Tema (Terang / Sepia / Gelap)"
+              class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-90 transition" aria-label="Ganti Tema">
+              <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Surah Hero Banner -->
+      <section id="surah-hero" class="surah-hero rounded-2xl p-5 sm:p-7 text-white shadow-md">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-emerald-200 font-medium">
+              <span id="hero-surah-num">Surah ke-1</span>
+              <span>•</span>
+              <span id="hero-revelation">Mekah</span>
+              <span>•</span>
+              <span id="hero-ayat-count">7 Ayat</span>
+            </div>
+            <h2 id="hero-latin-name" class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">Al-Fatihah</h2>
+            <p id="hero-arti" class="text-sm text-emerald-100/90 mt-0.5">Pembukaan</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <div id="hero-arabic-name" class="font-arabic text-4xl sm:text-5xl text-amber-200 leading-none" style="font-size: 40px; line-height: 1.4;">الفاتحة</div>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-play-surah" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-sm">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Putar Murottal Surah</span>
+            </button>
+
+            <button id="btn-save-offline" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+              <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
+              <span id="btn-save-offline-label">Simpan Offline</span>
+            </button>
+
+            <button id="btn-toggle-surah-desc" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              <span>Info Surah</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <label for="jump-ayat-select" class="text-[11px] text-emerald-100">Ayat:</label>
+            <select id="jump-ayat-select"
+              class="text-xs bg-white/15 text-white border border-white/25 rounded-lg px-2 py-1 focus:outline-none">
+              <option value="1" class="text-slate-900">1</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Collapsible Surah Description -->
+        <div id="surah-desc-box" class="hidden relative z-10 mt-4 p-3.5 rounded-xl bg-black/25 text-xs leading-relaxed text-emerald-50/95 border border-white/10">
+        </div>
+      </section>
+
+      <!-- Status / Offline Fallback Notice -->
+      <div id="api-notice" class="hidden p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="wifi-off" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span id="api-notice-text">Menampilkan data dari penyimpanan lokal (mode offline).</span>
+        </div>
+        <button id="btn-retry-fetch" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold btn-accent shrink-0">
+          Muat Ulang
+        </button>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="loading-state" class="hidden surface-card rounded-2xl p-6 animate-pulse space-y-5">
+        <div class="h-8 w-3/4 ml-auto rounded surface-subtle"></div>
+        <div class="h-4 w-full rounded surface-subtle"></div>
+        <div class="h-8 w-4/5 ml-auto rounded surface-subtle"></div>
+        <div class="h-4 w-5/6 rounded surface-subtle"></div>
+      </div>
+
+      <!-- Unified Continuous Surah Sheet (Antar Ayat Berlanjut Tanpa Terpisah) -->
+      <section id="surah-sheet" class="surface-card rounded-2xl px-4 sm:px-8 py-5 sm:py-7 shadow-sm">
+        <!-- Bismillah Header inside Continuous Sheet -->
+        <div id="bismillah-banner" class="hidden text-center pb-5 mb-5 border-b border-theme">
+          <p class="font-arabic text-center" style="text-align: center; font-size: 30px; line-height: 1.8;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+          <p class="text-xs text-muted mt-1">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+        </div>
+
+        <!-- Continuous Ayat Container -->
+        <div id="ayat-container">
+          <!-- Rendered continuously here -->
+        </div>
+      </section>
+
+      <!-- Prev / Next Surah Footer Navigation -->
+      <nav id="surah-nav-footer" class="pt-2 pb-4 flex items-center justify-between gap-3">
+        <button id="btn-prev-surah" type="button"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span id="prev-surah-label">Sebelumnya</span>
+        </button>
+        <button id="btn-next-surah" type="button"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
+          <span id="next-surah-label">Selanjutnya</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </nav>
+
+      <footer class="text-center text-[11px] text-muted pb-6">
+        Sumber data Al-Qur'an, Terjemahan &amp; Tafsir: Kementerian Agama RI melalui EQuran.id API v2.
+      </footer>
+    </div>
+  </main>
+
+  <!-- Modal Daftar Surah & Bookmark (Dipicu dari Menu Atas) -->
+  <div id="modal-surah-picker" class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-16">
+    <div class="surface-card rounded-2xl max-w-lg w-full shadow-2xl flex flex-col max-h-[80vh] overflow-hidden">
+      <div class="p-4 border-b border-theme flex items-center justify-between gap-2">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg surface-subtle flex-1">
+          <button id="tab-surah" type="button"
+            class="py-1.5 text-xs font-semibold rounded-md transition pill-active">
+            Daftar Surah
+          </button>
+          <button id="tab-bookmarks" type="button"
+            class="py-1.5 text-xs font-semibold rounded-md transition text-secondary">
+            Bookmark (<span id="bookmark-count-modal">0</span>)
+          </button>
+        </div>
+        <button id="btn-close-surah-picker" type="button" class="p-1.5 rounded-lg hover:bg-black/5 shrink-0" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Surah Panel -->
+      <div id="panel-surah" class="flex-1 flex flex-col min-h-0">
+        <div class="p-3 space-y-2 border-b border-theme">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="input-search-surah" type="text" placeholder="Cari surah (contoh: Yasin, Al-Kahfi, 36)..."
+              class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-theme surface-subtle focus:outline-none focus:ring-2 focus:ring-emerald-600/40" />
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto pb-0.5" id="surah-filter-group">
+            <button data-filter="all" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-active shrink-0">Semua</button>
+            <button data-filter="Mekah" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-inactive shrink-0">Makkiyah</button>
+            <button data-filter="Madinah" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-inactive shrink-0">Madaniyah</button>
+            <button data-filter="offline" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-inactive shrink-0">Offline</button>
+          </div>
+        </div>
+
+        <div id="surah-list" class="flex-1 overflow-y-auto p-2 space-y-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Bookmarks Panel -->
+      <div id="panel-bookmarks" class="hidden flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Audio Player -->
+  <div id="audio-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 surface-card border-t border-theme shadow-lg px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-audio-playpause" type="button"
+          class="w-10 h-10 rounded-full btn-accent flex items-center justify-center shrink-0 shadow">
+          <i id="audio-playpause-icon" data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+        <div class="min-w-0">
+          <div id="audio-title" class="text-xs sm:text-sm font-semibold truncate">Al-Fatihah — Ayat 1</div>
+          <div id="audio-subtitle" class="text-[11px] text-muted truncate">Qari: Misyari Rasyid Al-Afasy</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="audio-time" class="text-[11px] text-muted hidden sm:inline">0:00 / 0:00</span>
+        <button id="btn-audio-close" type="button" aria-label="Tutup Pemutar Audio"
+          class="p-2 rounded-lg hover:bg-black/5 transition text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <audio id="quran-audio" preload="none"></audio>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-5 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <h3 class="text-base font-bold">Pengaturan Bacaan</h3>
+        <button id="btn-close-settings" type="button" class="p-1.5 rounded-lg hover:bg-black/5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Theme Selector -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-secondary">Tema Tampilan</label>
+        <div class="grid grid-cols-3 gap-2" id="theme-selector">
+          <button data-theme-choice="light" type="button" class="theme-btn py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i> Terang
+          </button>
+          <button data-theme-choice="sepia" type="button" class="theme-btn py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Sepia
+          </button>
+          <button data-theme-choice="dark" type="button" class="theme-btn py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i> Gelap
+          </button>
+        </div>
+      </div>
+
+      <!-- Arabic Font Size -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-secondary">
+          <label for="range-arabic-size">Ukuran Huruf Arab</label>
+          <span id="label-arabic-size">32px</span>
+        </div>
+        <input id="range-arabic-size" type="range" min="24" max="48" step="2" value="32" class="w-full accent-emerald-700" />
+      </div>
+
+      <!-- Translation / Tafsir Font Size -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-secondary">
+          <label for="range-body-size">Ukuran Terjemahan &amp; Tafsir</label>
+          <span id="label-body-size">15px</span>
+        </div>
+        <input id="range-body-size" type="range" min="13" max="20" step="1" value="15" class="w-full accent-emerald-700" />
+      </div>
+
+      <!-- Qari Selector -->
+      <div class="space-y-1.5">
+        <label for="select-qari" class="text-xs font-semibold text-secondary">Pilih Qari (Audio Murottal)</label>
+        <select id="select-qari" class="w-full px-3 py-2 text-xs rounded-xl border border-theme surface-subtle focus:outline-none">
+          <option value="01">Abdullah Al-Juhany</option>
+          <option value="02">Abdul Muhsin Al-Qasim</option>
+          <option value="03">Abdurrahman As-Sudais</option>
+          <option value="04">Ibrahim Al-Dossari</option>
+          <option value="05" selected>Misyari Rasyid Al-Afasy</option>
+          <option value="06">Yasser Al-Dosari</option>
+        </select>
+      </div>
+
+      <div class="pt-2 border-t border-theme flex justify-end">
+        <button id="btn-done-settings" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA & Offline Modal -->
+  <div id="modal-pwa" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-theme pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5" style="color: var(--accent-text);"></i>
+          <h3 class="text-base font-bold">PWA &amp; Penyimpanan Offline</h3>
+        </div>
+        <button id="btn-close-pwa" type="button" class="p-1.5 rounded-lg hover:bg-black/5">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Offline Cache Stats -->
+      <div class="p-3.5 rounded-xl surface-tafsir space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold">Surah Tersimpan di Perangkat</span>
+          <span id="offline-cache-count" class="text-xs font-bold px-2 py-0.5 rounded-full btn-accent">2 Surah</span>
+        </div>
+        <p class="text-xs text-secondary leading-relaxed">
+          Surah yang Anda buka atau simpan dengan tombol <strong>Simpan Offline</strong> akan disimpan secara lokal (beserta terjemahan &amp; tafsirnya) agar tetap bisa dibaca saat tidak ada koneksi internet.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="btn-clear-cache" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-500/40 text-red-600 hover:bg-red-500/10 transition">
+            Bersihkan Cache Surah
+          </button>
+        </div>
+      </div>
+
+      <!-- Export PWA Deployment Files -->
+      <div class="p-3.5 rounded-xl border border-theme surface-subtle space-y-2.5">
+        <div class="text-xs font-bold">Pasang sebagai Aplikasi Penuh (Self-Host PWA)</div>
+        <p class="text-xs text-secondary leading-relaxed">
+          Aplikasi ini sudah menyertakan Web App Manifest dinamis. Untuk memasangnya di layar utama ponsel (Android/iOS) melalui hosting HTTPS (GitHub Pages, Netlify, atau Vercel), unduh dua file pendamping PWA berikut dan letakkan di folder yang sama dengan file HTML ini:
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-download-manifest" type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent">
+            <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
+            Unduh manifest.json
+          </button>
+          <button id="btn-download-sw" type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-theme surface-card hover:opacity-90">
+            <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+            Unduh sw.js (Service Worker)
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-1 flex justify-end">
+        <button id="btn-done-pwa" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. CONSTANTS & GROUNDED FALLBACK DATA (OFFLINE READY)
+      // ============================================================
+      const STORAGE_KEYS = {
+        SETTINGS: 'alquran_pwa_settings_v1',
+        BOOKMARKS: 'alquran_pwa_bookmarks_v1',
+        LAST_READ: 'alquran_pwa_lastread_v1',
+        SURAH_LIST: 'alquran_pwa_surahlist_v1',
+        SURAH_PREFIX: 'alquran_pwa_surah_',
+        TAFSIR_PREFIX: 'alquran_pwa_tafsir_'
+      };
+
+      const QARI_NAMES = {
+        '01': 'Abdullah Al-Juhany',
+        '02': 'Abdul Muhsin Al-Qasim',
+        '03': 'Abdurrahman As-Sudais',
+        '04': 'Ibrahim Al-Dossari',
+        '05': 'Misyari Rasyid Al-Afasy',
+        '06': 'Yasser Al-Dosari'
+      };
+
+      const FALLBACK_SURAH_DETAILS = {
+        1: {
+          nomor: 1,
+          nama: 'الفاتحة',
+          namaLatin: 'Al-Fatihah',
+          jumlahAyat: 7,
+          tempatTurun: 'Mekah',
+          arti: 'Pembukaan',
+          deskripsi: 'Surah Al-Fatihah (Pembukaan) diturunkan di Mekah dan terdiri dari 7 ayat. Surah ini disebut Ummul Qur\'an karena memuat pokok-pokok ajaran Islam: keimanan, ibadah, dan permohonan petunjuk ke jalan yang lurus.',
+          audioFull: {},
+          ayat: [
+            { nomorAyat: 1, teksArab: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ', teksLatin: 'Bismillāhir-raḥmānir-raḥīm(i).', teksIndonesia: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.', audio: {} },
+            { nomorAyat: 2, teksArab: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', teksLatin: 'Al-ḥamdu lillāhi rabbil-‘ālamīn(a).', teksIndonesia: 'Segala puji bagi Allah, Tuhan seluruh alam,', audio: {} },
+            { nomorAyat: 3, teksArab: 'الرَّحْمَنِ الرَّحِيمِ', teksLatin: 'Ar-raḥmānir-raḥīm(i).', teksIndonesia: 'Yang Maha Pengasih, Maha Penyayang,', audio: {} },
+            { nomorAyat: 4, teksArab: 'مَالِكِ يَوْمِ الدِّينِ', teksLatin: 'Māliki yaumid-dīn(i).', teksIndonesia: 'Pemilik hari pembalasan.', audio: {} },
+            { nomorAyat: 5, teksArab: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', teksLatin: 'Iyyāka na‘budu wa iyyāka nasta‘īn(u).', teksIndonesia: 'Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.', audio: {} },
+            { nomorAyat: 6, teksArab: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', teksLatin: 'Ihdinaṣ-ṣirāṭal-mustaqīm(a).', teksIndonesia: 'Tunjukilah kami jalan yang lurus,', audio: {} },
+            { nomorAyat: 7, teksArab: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', teksLatin: 'Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a).', teksIndonesia: '(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.', audio: {} }
+          ],
+          suratSebelumnya: false,
+          suratSelanjutnya: { nomor: 2, namaLatin: 'Al-Baqarah' }
+        },
+        112: {
+          nomor: 112,
+          nama: 'الإخلاص',
+          namaLatin: 'Al-Ikhlas',
+          jumlahAyat: 4,
+          tempatTurun: 'Mekah',
+          arti: 'Memurnikan Keesaan Allah',
+          deskripsi: 'Surah Al-Ikhlas terdiri atas 4 ayat, termasuk golongan surah Makkiyah. Dinamakan Al-Ikhlas karena surah ini sepenuhnya menegaskan kemurnian tauhid dan keesaan Allah SWT.',
+          audioFull: {},
+          ayat: [
+            { nomorAyat: 1, teksArab: 'قُلْ هُوَ اللَّهُ أَحَدٌ', teksLatin: 'Qul huwallāhu aḥad(un).', teksIndonesia: 'Katakanlah (Muhammad), "Dialah Allah, Yang Maha Esa.', audio: {} },
+            { nomorAyat: 2, teksArab: 'اللَّهُ الصَّمَدُ', teksLatin: 'Allāhuṣ-ṣamad(u).', teksIndonesia: 'Allah tempat meminta segala sesuatu.', audio: {} },
+            { nomorAyat: 3, teksArab: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', teksLatin: 'Lam yalid wa lam yūlad.', teksIndonesia: '(Allah) tidak beranak dan tidak pula diperanakkan.', audio: {} },
+            { nomorAyat: 4, teksArab: 'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', teksLatin: 'Wa lam yakul lahū kufuwan aḥad(un).', teksIndonesia: 'Dan tidak ada sesuatu yang setara dengan Dia."', audio: {} }
+          ],
+          suratSebelumnya: { nomor: 111, namaLatin: 'Al-Lahab' },
+          suratSelanjutnya: { nomor: 113, namaLatin: 'Al-Falaq' }
+        }
+      };
+
+      const FALLBACK_TAFSIR = {
+        1: [
+          { ayat: 1, teks: 'Memulai setiap perbuatan baik dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang merupakan bentuk pengakuan bahwa segala daya dan keberkahan berasal dari-Nya.' },
+          { ayat: 2, teks: 'Segala pujian yang sempurna hanya layak ditujukan kepada Allah, Pemelihara dan Pengatur seluruh alam semesta beserta isinya.' },
+          { ayat: 3, teks: 'Penegasan sifat kasih sayang Allah yang meliputi seluruh makhluk di dunia (Ar-Rahman) dan kasih sayang khusus bagi orang-orang beriman di akhirat (Ar-Rahim).' },
+          { ayat: 4, teks: 'Allah adalah Penguasa mutlak pada hari pembalasan (hari kiamat), saat setiap amal perbuatan manusia diperhitungkan dengan seadil-adilnya.' },
+          { ayat: 5, teks: 'Ikrar tauhid dalam ibadah dan doa: seorang hamba hanya mengabdikan diri kepada Allah semata dan hanya memohon pertolongan kepada-Nya.' },
+          { ayat: 6, teks: 'Permohonan agar senantiasa dibimbing dan diteguhkan di atas jalan yang lurus, yakni ajaran Islam yang benar dan membawa keselamatan dunia akhirat.' },
+          { ayat: 7, teks: 'Jalan yang lurus itu adalah jalan para nabi, shiddiqin, syuhada, dan orang-orang saleh yang mendapat nikmat Allah, bukan jalan orang yang mengingkari kebenaran meski mengetahuinya, dan bukan pula orang yang tersesat karena jauh dari ilmu.' }
+        ],
+        112: [
+          { ayat: 1, teks: 'Perintah kepada Nabi Muhammad SAW untuk menegaskan kepada umat manusia bahwa Tuhan yang berhak disembah adalah Allah Yang Maha Esa, tidak berbilang dan tidak terbagi.' },
+          { ayat: 2, teks: 'Allah adalah As-Shamad, Zat Yang Maha Sempurna dan menjadi satu-satunya tempat bergantung serta memohon bagi seluruh makhluk, sedangkan Dia tidak membutuhkan siapa pun.' },
+          { ayat: 3, teks: 'Penolakan tegas terhadap segala bentuk penyerupaan Allah dengan makhluk; Allah tidak memiliki anak dan tidak berasal dari orang tua mana pun.' },
+          { ayat: 4, teks: 'Tidak ada satu pun makhluk atau sesuatu di alam semesta ini yang menyamai, menandingi, atau setara dengan Allah dalam zat, sifat, maupun perbuatan-Nya.' }
+        ]
+      };
+
+      const FALLBACK_SURAH_LIST = [
+        FALLBACK_SURAH_DETAILS[1],
+        FALLBACK_SURAH_DETAILS[112]
+      ];
+
+      // ============================================================
+      // 2. SAFE STORAGE HELPERS
+      // ============================================================
+      function storageGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function storageRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (e) { /* ignore */ }
+      }
+
+      function getCachedSurahNumbers() {
+        const nums = new Set([1, 112]);
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(STORAGE_KEYS.SURAH_PREFIX)) {
+              const n = parseInt(k.replace(STORAGE_KEYS.SURAH_PREFIX, ''), 10);
+              if (!isNaN(n)) nums.add(n);
+            }
+          }
+        } catch (e) { /* ignore */ }
+        return nums;
+      }
+
+      // ============================================================
+      // 3. APPLICATION STATE
+      // ============================================================
+      const defaultSettings = {
+        showTranslation: true,
+        showTafsirAll: false,
+        showLatin: true,
+        menuCollapsed: false,
+        theme: 'light',
+        arabicFontSize: 32,
+        bodyFontSize: 15,
+        qariId: '05'
+      };
+
+      const state = {
+        surahList: [],
+        filterType: 'all',
+        searchQuery: '',
+        sidebarTab: 'surah',
+        currentSurahNumber: 1,
+        currentSurahData: null,
+        currentTafsirMap: {},
+        tafsirLoadedFor: null,
+        settings: Object.assign({}, defaultSettings, storageGet(STORAGE_KEYS.SETTINGS, {})),
+        bookmarks: storageGet(STORAGE_KEYS.BOOKMARKS, []),
+        lastRead: storageGet(STORAGE_KEYS.LAST_READ, null),
+        perAyatTranslationOverride: {},
+        perAyatTafsirOpen: {},
+        selectedMushafAyat: null,
+        playingKey: null,
+        deferredInstallPrompt: null
+      };
+
+      // ============================================================
+      // 4. DOM REFERENCES
+      // ============================================================
+      const els = {
+        topReadingMenu: document.getElementById('top-reading-menu'),
+        btnToggleTopMenu: document.getElementById('btn-toggle-top-menu'),
+        btnCollapseTopMenu: document.getElementById('btn-collapse-top-menu'),
+        toggleMenuHeaderIcon: document.getElementById('toggle-menu-header-icon'),
+        toggleMenuHeaderLabel: document.getElementById('toggle-menu-header-label'),
+        modalSurahPicker: document.getElementById('modal-surah-picker'),
+        btnOpenSurahPicker: document.getElementById('btn-open-surah-picker'),
+        btnCloseSurahPicker: document.getElementById('btn-close-surah-picker'),
+        btnOpenBookmarksTop: document.getElementById('btn-open-bookmarks-top'),
+        currentSurahBtnLabel: document.getElementById('current-surah-btn-label'),
+
+        tabSurah: document.getElementById('tab-surah'),
+        tabBookmarks: document.getElementById('tab-bookmarks'),
+        bookmarkCount: document.getElementById('bookmark-count'),
+        bookmarkCountModal: document.getElementById('bookmark-count-modal'),
+        panelSurah: document.getElementById('panel-surah'),
+        panelBookmarks: document.getElementById('panel-bookmarks'),
+        lastReadBanner: document.getElementById('last-read-banner'),
+        lastReadText: document.getElementById('last-read-text'),
+        btnJumpLastRead: document.getElementById('btn-jump-last-read'),
+        inputSearchSurah: document.getElementById('input-search-surah'),
+        surahFilterGroup: document.getElementById('surah-filter-group'),
+        surahList: document.getElementById('surah-list'),
+
+        toggleTranslation: document.getElementById('toggle-translation'),
+        toggleTafsirAll: document.getElementById('toggle-tafsir-all'),
+        toggleLatin: document.getElementById('toggle-latin'),
+        btnFontDec: document.getElementById('btn-font-dec'),
+        btnFontInc: document.getElementById('btn-font-inc'),
+        fontSizeBadge: document.getElementById('font-size-badge'),
+        btnCycleTheme: document.getElementById('btn-cycle-theme'),
+        themeIcon: document.getElementById('theme-icon'),
+
+        heroSurahNum: document.getElementById('hero-surah-num'),
+        heroRevelation: document.getElementById('hero-revelation'),
+        heroAyatCount: document.getElementById('hero-ayat-count'),
+        heroLatinName: document.getElementById('hero-latin-name'),
+        heroArti: document.getElementById('hero-arti'),
+        heroArabicName: document.getElementById('hero-arabic-name'),
+        btnPlaySurah: document.getElementById('btn-play-surah'),
+        btnSaveOffline: document.getElementById('btn-save-offline'),
+        btnSaveOfflineLabel: document.getElementById('btn-save-offline-label'),
+        btnToggleSurahDesc: document.getElementById('btn-toggle-surah-desc'),
+        surahDescBox: document.getElementById('surah-desc-box'),
+        jumpAyatSelect: document.getElementById('jump-ayat-select'),
+
+        apiNotice: document.getElementById('api-notice'),
+        apiNoticeText: document.getElementById('api-notice-text'),
+        btnRetryFetch: document.getElementById('btn-retry-fetch'),
+        surahSheet: document.getElementById('surah-sheet'),
+        bismillahBanner: document.getElementById('bismillah-banner'),
+        loadingState: document.getElementById('loading-state'),
+        ayatContainer: document.getElementById('ayat-container'),
+
+        btnPrevSurah: document.getElementById('btn-prev-surah'),
+        btnNextSurah: document.getElementById('btn-next-surah'),
+        prevSurahLabel: document.getElementById('prev-surah-label'),
+        nextSurahLabel: document.getElementById('next-surah-label'),
+
+        audioBar: document.getElementById('audio-bar'),
+        audioEl: document.getElementById('quran-audio'),
+        btnAudioPlayPause: document.getElementById('btn-audio-playpause'),
+        audioPlayPauseIcon: document.getElementById('audio-playpause-icon'),
+        audioTitle: document.getElementById('audio-title'),
+        audioSubtitle: document.getElementById('audio-subtitle'),
+        audioTime: document.getElementById('audio-time'),
+        btnAudioClose: document.getElementById('btn-audio-close'),
+
+        modalSettings: document.getElementById('modal-settings'),
+        btnOpenSettings: document.getElementById('btn-open-settings'),
+        btnCloseSettings: document.getElementById('btn-close-settings'),
+        btnDoneSettings: document.getElementById('btn-done-settings'),
+        themeSelector: document.getElementById('theme-selector'),
+        rangeArabicSize: document.getElementById('range-arabic-size'),
+        labelArabicSize: document.getElementById('label-arabic-size'),
+        rangeBodySize: document.getElementById('range-body-size'),
+        labelBodySize: document.getElementById('label-body-size'),
+        selectQari: document.getElementById('select-qari'),
+
+        modalPwa: document.getElementById('modal-pwa'),
+        pwaInstallGate: document.getElementById('pwa-install-gate'),
+        btnGateInstall: document.getElementById('btn-gate-install'),
+        pwaGateGuideTitle: document.getElementById('pwa-gate-guide-title'),
+        pwaGateGuideSteps: document.getElementById('pwa-gate-guide-steps'),
+        pwaGateStatus: document.getElementById('pwa-gate-status'),
+        btnInstallPwa: document.getElementById('btn-install-pwa'),
+        btnOpenPwaModal: document.getElementById('btn-open-pwa-modal'),
+        btnClosePwa: document.getElementById('btn-close-pwa'),
+        btnDonePwa: document.getElementById('btn-done-pwa'),
+        offlineCacheCount: document.getElementById('offline-cache-count'),
+        btnClearCache: document.getElementById('btn-clear-cache'),
+        btnDownloadManifest: document.getElementById('btn-download-manifest'),
+        btnDownloadSw: document.getElementById('btn-download-sw'),
+
+        networkDot: document.getElementById('network-dot'),
+        networkLabel: document.getElementById('network-label'),
+        toast: document.getElementById('toast')
+      };
+
+      // ============================================================
+      // 5. UTILITY FUNCTIONS
+      // ============================================================
+      let toastTimer = null;
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.remove('opacity-0');
+        els.toast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100');
+          els.toast.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      function toArabicDigits(num) {
+        const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return String(num).replace(/\d/g, d => digits[Number(d)]);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripHtmlTags(str) {
+        const div = document.createElement('div');
+        div.innerHTML = str || '';
+        return div.textContent || div.innerText || '';
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Ayat berhasil disalin');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Ayat berhasil disalin');
+        } catch (e) {
+          showToast('Gagal menyalin teks');
+        }
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // ============================================================
+      // 6. PWA MANIFEST, SERVICE WORKER & DOWNLOAD HELPERS
+      // ============================================================
+      const PWA_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F5132"/><circle cx="256" cy="256" r="176" fill="none" stroke="#D4AF37" stroke-width="10" opacity="0.55"/><path d="M288 144a112 112 0 1 0 85 184 90 90 0 1 1-85-184z" fill="#FAF8F3"/><polygon points="330,165 341,192 368,192 346,208 354,235 330,219 306,235 314,208 292,192 319,192" fill="#D4AF37"/></svg>`;
+      const PWA_ICON_DATA_URI = 'data:image/svg+xml;base64,' + btoa(PWA_ICON_SVG);
+
+      function buildManifestObject() {
+        return {
+          name: "Muslim Hanaut",
+          short_name: "Muslim Hanaut",
+          description: "Aplikasi web PWA membaca Al-Qur'an 114 surah lengkap dengan terjemahan Bahasa Indonesia dan tafsir Kemenag.",
+          start_url: "./",
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#FAF8F3",
+          theme_color: "#0F5132",
+          lang: "id",
+          icons: [
+            { src: PWA_ICON_DATA_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: PWA_ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+      }
+
+      function buildServiceWorkerSource() {
+        return `const CACHE_NAME = 'muslim-hanaut-pwa-v1';
+const APP_SHELL = ['./', './alquran_pwa.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET') return;
+
+  if (url.hostname === 'equran.id') {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          const networkFetch = fetch(event.request).then((res) => {
+            if (res && res.ok) cache.put(event.request, res.clone());
+            return res;
+          }).catch(() => cached);
+          return cached || networkFetch;
+        })
+      )
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
+`;
+      }
+
+      function initPWA() {
+        try {
+          const link = document.getElementById('pwa-manifest-link');
+          if (link && (!link.getAttribute('href') || location.protocol === 'blob:' || location.protocol === 'about:')) {
+            const manifestBlob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/manifest+json' });
+            link.href = URL.createObjectURL(manifestBlob);
+          }
+        } catch (e) { /* ignore */ }
+
+        try {
+          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          }
+        } catch (e) { /* ignore */ }
+
+        function isRunningAsPWA() {
+          try {
+            const standaloneMedia = window.matchMedia && (
+              window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: fullscreen)').matches ||
+              window.matchMedia('(display-mode: minimal-ui)').matches
+            );
+            const iosStandalone = window.navigator && window.navigator.standalone === true;
+            return !!(standaloneMedia || iosStandalone);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function updatePWAGateVisibility() {
+          const inPWA = isRunningAsPWA();
+          if (inPWA) {
+            els.pwaInstallGate.classList.add('hidden');
+            document.body.style.overflow = '';
+          } else {
+            els.pwaInstallGate.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) {
+              els.pwaGateGuideTitle.textContent = 'Cara Install di iPhone / iPad (Safari):';
+              els.pwaGateGuideSteps.innerHTML =
+                '<li>Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah layar Safari.</li>' +
+                '<li>Gulir ke bawah lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>.</li>' +
+                '<li>Ketuk <strong>Tambah</strong>, lalu buka aplikasi <strong>Muslim Hanaut</strong> dari layar utama.</li>';
+            }
+          }
+        }
+
+        updatePWAGateVisibility();
+        if (window.matchMedia) {
+          try {
+            window.matchMedia('(display-mode: standalone)').addEventListener('change', updatePWAGateVisibility);
+          } catch (e) { /* ignore older browsers */ }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          els.btnInstallPwa.classList.remove('hidden');
+          els.btnInstallPwa.classList.add('flex');
+          els.pwaGateStatus.innerHTML = 'Browser mendukung instalasi langsung. Klik tombol <strong>Install Muslim Hanaut Sekarang</strong> di atas.';
+        });
+
+        window.addEventListener('appinstalled', () => {
+          state.deferredInstallPrompt = null;
+          els.btnInstallPwa.classList.add('hidden');
+          els.pwaGateStatus.innerHTML = '<strong>Berhasil dipasang!</strong> Silakan buka aplikasi <strong>Muslim Hanaut</strong> dari layar utama perangkat Anda.';
+          showToast('Aplikasi Muslim Hanaut berhasil dipasang!');
+        });
+
+        els.btnGateInstall.addEventListener('click', async () => {
+          if (state.deferredInstallPrompt) {
+            state.deferredInstallPrompt.prompt();
+            const choice = await state.deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              els.pwaGateStatus.innerHTML = 'Sedang memasang <strong>Muslim Hanaut</strong>... Setelah selesai, buka dari layar utama perangkat Anda.';
+            }
+            state.deferredInstallPrompt = null;
+          } else {
+            showToast('Ikuti panduan instalasi browser di bawah tombol ini untuk memasang Muslim Hanaut');
+          }
+        });
+
+        updateNetworkStatus();
+        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('offline', updateNetworkStatus);
+      }
+
+      function updateNetworkStatus() {
+        const online = navigator.onLine !== false;
+        els.networkDot.className = 'w-2 h-2 rounded-full inline-block ' + (online ? 'bg-emerald-500' : 'bg-amber-500');
+        els.networkLabel.textContent = online ? 'Online' : 'Offline';
+      }
+
+      function triggerDownloadFile(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`File ${filename} diunduh`);
+        } catch (e) {
+          showToast(`Gagal mengunduh ${filename}`);
+        }
+      }
+
+      // ============================================================
+      // 7. THEME & SETTINGS MANAGEMENT
+      // ============================================================
+      function applySettingsToDOM() {
+        const s = state.settings;
+        document.documentElement.setAttribute('data-theme', s.theme);
+        document.documentElement.style.setProperty('--arabic-size', s.arabicFontSize + 'px');
+        document.documentElement.style.setProperty('--body-size', s.bodyFontSize + 'px');
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', s.theme === 'dark' ? '#0D1311' : (s.theme === 'sepia' ? '#F3EAD8' : '#0F5132'));
+        }
+
+        els.fontSizeBadge.textContent = String(s.arabicFontSize);
+        els.rangeArabicSize.value = String(s.arabicFontSize);
+        els.labelArabicSize.textContent = s.arabicFontSize + 'px';
+        els.rangeBodySize.value = String(s.bodyFontSize);
+        els.labelBodySize.textContent = s.bodyFontSize + 'px';
+        els.selectQari.value = s.qariId;
+
+        setPillState(els.toggleTranslation, s.showTranslation);
+        setPillState(els.toggleTafsirAll, s.showTafsirAll);
+        setPillState(els.toggleLatin, s.showLatin);
+
+        const collapsed = !!s.menuCollapsed;
+        els.topReadingMenu.classList.toggle('hidden', collapsed);
+        els.toggleMenuHeaderIcon.setAttribute('data-lucide', collapsed ? 'panel-top-open' : 'panel-top-close');
+        els.toggleMenuHeaderLabel.textContent = collapsed ? 'Tampilkan Menu' : 'Menu';
+        els.btnToggleTopMenu.classList.toggle('pill-active', collapsed);
+        els.btnToggleTopMenu.classList.toggle('surface-subtle', !collapsed);
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-theme-choice') === s.theme;
+          btn.className = 'theme-btn py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ' +
+            (isMatch ? 'pill-active' : 'pill-inactive');
+        });
+
+        const iconMap = { light: 'sun', sepia: 'book-open', dark: 'moon' };
+        els.themeIcon.setAttribute('data-lucide', iconMap[s.theme] || 'sun');
+        refreshIcons();
+      }
+
+      function setPillState(el, isActive) {
+        el.classList.toggle('pill-active', isActive);
+        el.classList.toggle('pill-inactive', !isActive);
+      }
+
+      function saveSettings() {
+        storageSet(STORAGE_KEYS.SETTINGS, state.settings);
+      }
+
+      // ============================================================
+      // 8. DATA FETCHING (EQURAN.ID API V2 + OFFLINE CACHE)
+      // ============================================================
+      async function fetchSurahList() {
+        const cached = storageGet(STORAGE_KEYS.SURAH_LIST, null);
+        if (cached && Array.isArray(cached) && cached.length > 0) {
+          state.surahList = cached;
+          renderSurahList();
+        }
+
+        try {
+          const res = await fetch('https://equran.id/api/v2/surat');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json && Array.isArray(json.data) && json.data.length > 0) {
+            state.surahList = json.data;
+            storageSet(STORAGE_KEYS.SURAH_LIST, json.data);
+            renderSurahList();
+            return;
+          }
+        } catch (err) {
+          if (state.surahList.length === 0) {
+            state.surahList = FALLBACK_SURAH_LIST;
+            renderSurahList();
+          }
+        }
+      }
+
+      async function loadSurah(surahNumber, scrollToAyat) {
+        state.currentSurahNumber = Number(surahNumber);
+        state.perAyatTranslationOverride = {};
+        state.perAyatTafsirOpen = {};
+        state.selectedMushafAyat = scrollToAyat || null;
+        state.currentTafsirMap = {};
+        state.tafsirLoadedFor = null;
+
+        els.loadingState.classList.remove('hidden');
+        els.surahSheet.classList.add('hidden');
+        els.ayatContainer.innerHTML = '';
+        els.apiNotice.classList.add('hidden');
+        els.surahDescBox.classList.add('hidden');
+
+        renderSurahList();
+
+        let surahData = null;
+        let usedCache = false;
+        const cachedSurah = storageGet(STORAGE_KEYS.SURAH_PREFIX + surahNumber, null);
+
+        try {
+          const res = await fetch('https://equran.id/api/v2/surat/' + surahNumber);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json && json.data && Array.isArray(json.data.ayat)) {
+            surahData = json.data;
+            storageSet(STORAGE_KEYS.SURAH_PREFIX + surahNumber, surahData);
+          }
+        } catch (err) {
+          if (cachedSurah) {
+            surahData = cachedSurah;
+            usedCache = true;
+          } else if (FALLBACK_SURAH_DETAILS[surahNumber]) {
+            surahData = FALLBACK_SURAH_DETAILS[surahNumber];
+            usedCache = true;
+          }
+        }
+
+        els.loadingState.classList.add('hidden');
+
+        if (!surahData) {
+          els.apiNotice.classList.remove('hidden');
+          els.apiNoticeText.textContent = 'Surah ini belum tersimpan offline dan koneksi ke server sedang tidak tersedia. Coba buka Al-Fatihah (1) atau Al-Ikhlas (112) yang sudah tersedia offline.';
+          return;
+        }
+
+        if (usedCache) {
+          els.apiNotice.classList.remove('hidden');
+          els.apiNoticeText.textContent = 'Menampilkan surah dari penyimpanan lokal (mode offline).';
+        }
+
+        els.surahSheet.classList.remove('hidden');
+        state.currentSurahData = surahData;
+        renderSurahHeader(surahData);
+        renderAyatList(surahData);
+        updateOfflineButtonState();
+        updateOfflineCacheCount();
+
+        fetchTafsirForSurah(surahNumber);
+
+        if (scrollToAyat) {
+          setTimeout(() => {
+            const targetEl = document.getElementById(`ayat-item-${scrollToAyat}`);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      async function fetchTafsirForSurah(surahNumber) {
+        const num = Number(surahNumber);
+        const cachedTafsir = storageGet(STORAGE_KEYS.TAFSIR_PREFIX + num, null);
+
+        if (cachedTafsir && Array.isArray(cachedTafsir)) {
+          populateTafsirMap(num, cachedTafsir);
+        }
+
+        try {
+          const res = await fetch('https://equran.id/api/v2/tafsir/' + num);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json && json.data && Array.isArray(json.data.tafsir)) {
+            storageSet(STORAGE_KEYS.TAFSIR_PREFIX + num, json.data.tafsir);
+            populateTafsirMap(num, json.data.tafsir);
+            return;
+          }
+        } catch (err) {
+          if (!cachedTafsir && FALLBACK_TAFSIR[num]) {
+            populateTafsirMap(num, FALLBACK_TAFSIR[num]);
+          }
+        }
+      }
+
+      function populateTafsirMap(surahNumber, tafsirArray) {
+        if (state.currentSurahNumber !== Number(surahNumber)) return;
+        const map = {};
+        tafsirArray.forEach(item => {
+          map[item.ayat] = item.teks;
+        });
+        state.currentTafsirMap = map;
+        state.tafsirLoadedFor = Number(surahNumber);
+
+        document.querySelectorAll('[data-tafsir-body]').forEach(el => {
+          const ayatNum = Number(el.getAttribute('data-tafsir-body'));
+          el.innerHTML = formatTafsirParagraphs(state.currentTafsirMap[ayatNum]);
+        });
+      }
+
+      function formatTafsirParagraphs(text) {
+        if (!text) {
+          return '<p class="text-muted italic">Tafsir untuk ayat ini belum tersedia dalam mode offline. Hubungkan ke internet untuk memuat tafsir lengkap Kemenag.</p>';
+        }
+        return text
+          .split(/\n+/)
+          .filter(p => p.trim().length > 0)
+          .map(p => `<p class="mb-2.5 last:mb-0">${escapeHtml(p.trim())}</p>`)
+          .join('');
+      }
+
+      // ============================================================
+      // 9. RENDERING FUNCTIONS
+      // ============================================================
+      function renderSurahList() {
+        const cachedSet = getCachedSurahNumbers();
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = state.surahList.filter(s => {
+          if (state.filterType === 'Mekah' && s.tempatTurun !== 'Mekah') return false;
+          if (state.filterType === 'Madinah' && s.tempatTurun !== 'Madinah') return false;
+          if (state.filterType === 'offline' && !cachedSet.has(Number(s.nomor))) return false;
+          if (!q) return true;
+          return (
+            String(s.nomor) === q ||
+            (s.namaLatin && s.namaLatin.toLowerCase().includes(q)) ||
+            (s.arti && s.arti.toLowerCase().includes(q))
+          );
+        });
+
+        if (filtered.length === 0) {
+          els.surahList.innerHTML = `<div class="p-6 text-center text-xs text-muted">Tidak ada surah yang cocok dengan pencarian Anda.</div>`;
+          return;
+        }
+
+        els.surahList.innerHTML = filtered.map(s => {
+          const isActive = Number(s.nomor) === state.currentSurahNumber;
+          const isOffline = cachedSet.has(Number(s.nomor));
+          return `
+            <button type="button" data-surah-num="${s.nomor}"
+              class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition border ${isActive ? 'border-emerald-600/50 surface-tafsir' : 'border-transparent hover:bg-black/5 dark:hover:bg-white/5'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${isActive ? 'btn-accent' : 'surface-subtle text-secondary'}">
+                  ${s.nomor}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold truncate flex items-center gap-1.5">
+                    <span>${escapeHtml(s.namaLatin)}</span>
+                    ${isOffline ? '<span title="Tersedia Offline" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-muted truncate">${escapeHtml(s.arti)} • ${s.jumlahAyat} ayat</div>
+                </div>
+              </div>
+              <span class="font-arabic text-lg shrink-0" style="font-size: 20px; line-height: 1.3; color: var(--accent-text);">${escapeHtml(s.nama)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderBookmarksList() {
+        const countStr = String(state.bookmarks.length);
+        els.bookmarkCount.textContent = countStr;
+        els.bookmarkCountModal.textContent = countStr;
+
+        if (state.bookmarks.length === 0) {
+          els.panelBookmarks.innerHTML = `
+            <div class="p-6 text-center space-y-2">
+              <i data-lucide="bookmark" class="w-8 h-8 mx-auto text-muted opacity-50"></i>
+              <p class="text-xs text-muted">Belum ada ayat yang ditandai. Klik ikon bookmark pada ayat mana saja untuk menyimpannya di sini.</p>
+            </div>
+          `;
+          refreshIcons();
+          return;
+        }
+
+        els.panelBookmarks.innerHTML = state.bookmarks.map(bm => `
+          <div class="p-3 rounded-xl border border-theme surface-subtle space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-open-bookmark="${bm.surah}:${bm.ayat}"
+                class="text-xs font-bold hover:underline text-left" style="color: var(--accent-text);">
+                ${escapeHtml(bm.namaLatin)} : Ayat ${bm.ayat}
+              </button>
+              <button type="button" data-remove-bookmark="${bm.surah}:${bm.ayat}" aria-label="Hapus Bookmark"
+                class="p-1 rounded hover:bg-red-500/10 text-muted hover:text-red-600 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <p class="font-arabic text-base truncate" style="font-size: 18px; line-height: 1.6;">${escapeHtml(bm.teksArabSnippet)}</p>
+          </div>
+        `).join('');
+        refreshIcons();
+      }
+
+      function renderSurahHeader(surah) {
+        els.currentSurahBtnLabel.textContent = `${surah.nomor}. ${surah.namaLatin}`;
+        els.heroSurahNum.textContent = `Surah ke-${surah.nomor}`;
+        els.heroRevelation.textContent = surah.tempatTurun || '-';
+        els.heroAyatCount.textContent = `${surah.jumlahAyat} Ayat`;
+        els.heroLatinName.textContent = surah.namaLatin;
+        els.heroArti.textContent = surah.arti;
+        els.heroArabicName.textContent = surah.nama;
+        els.surahDescBox.textContent = stripHtmlTags(surah.deskripsi) || 'Tidak ada deskripsi tambahan untuk surah ini.';
+
+        if (Number(surah.nomor) !== 1 && Number(surah.nomor) !== 9) {
+          els.bismillahBanner.classList.remove('hidden');
+        } else {
+          els.bismillahBanner.classList.add('hidden');
+        }
+
+        const opts = [];
+        for (let i = 1; i <= surah.jumlahAyat; i++) {
+          opts.push(`<option value="${i}" class="text-slate-900">${i}</option>`);
+        }
+        els.jumpAyatSelect.innerHTML = opts.join('');
+
+        const prev = surah.suratSebelumnya;
+        const next = surah.suratSelanjutnya;
+        if (prev && prev.nomor) {
+          els.btnPrevSurah.disabled = false;
+          els.btnPrevSurah.setAttribute('data-target-surah', prev.nomor);
+          els.prevSurahLabel.textContent = prev.namaLatin;
+        } else {
+          els.btnPrevSurah.disabled = true;
+          els.prevSurahLabel.textContent = 'Surah Pertama';
+        }
+
+        if (next && next.nomor) {
+          els.btnNextSurah.disabled = false;
+          els.btnNextSurah.setAttribute('data-target-surah', next.nomor);
+          els.nextSurahLabel.textContent = next.namaLatin;
+        } else {
+          els.btnNextSurah.disabled = true;
+          els.nextSurahLabel.textContent = 'Surah Terakhir';
+        }
+      }
+
+      function isTranslationVisibleFor(surahNum, ayatNum) {
+        const key = `${surahNum}:${ayatNum}`;
+        if (Object.prototype.hasOwnProperty.call(state.perAyatTranslationOverride, key)) {
+          return state.perAyatTranslationOverride[key];
+        }
+        return state.settings.showTranslation;
+      }
+
+      function isTafsirOpenFor(surahNum, ayatNum) {
+        const key = `${surahNum}:${ayatNum}`;
+        if (Object.prototype.hasOwnProperty.call(state.perAyatTafsirOpen, key)) {
+          return state.perAyatTafsirOpen[key];
+        }
+        return state.settings.showTafsirAll;
+      }
+
+      function isBookmarked(surahNum, ayatNum) {
+        return state.bookmarks.some(b => Number(b.surah) === Number(surahNum) && Number(b.ayat) === Number(ayatNum));
+      }
+
+      function isLastReadAyat(surahNum, ayatNum) {
+        return !!(state.lastRead && Number(state.lastRead.surah) === Number(surahNum) && Number(state.lastRead.ayat) === Number(ayatNum));
+      }
+
+      function isPureMushafMode(surah) {
+        if (state.settings.showTranslation || state.settings.showLatin || state.settings.showTafsirAll) {
+          return false;
+        }
+        const sNum = surah.nomor;
+        const anyOverrideOn = surah.ayat.some(a =>
+          isTranslationVisibleFor(sNum, a.nomorAyat) || isTafsirOpenFor(sNum, a.nomorAyat)
+        );
+        return !anyOverrideOn;
+      }
+
+      function renderAyatList(surah) {
+        const sNum = surah.nomor;
+
+        // Mode 1: Pure Continuous Inline Mushaf (when Terjemahan, Latin, & Tafsir are hidden)
+        if (isPureMushafMode(surah)) {
+          const inlineVerses = surah.ayat.map(ayat => {
+            const aNum = ayat.nomorAyat;
+            const isSelected = Number(state.selectedMushafAyat) === Number(aNum);
+            const isLast = isLastReadAyat(sNum, aNum);
+            return `<span id="ayat-item-${aNum}" data-action="select-mushaf-ayat" data-ayat="${aNum}" class="mushaf-verse-span ${isSelected ? 'is-selected' : ''} ${isLast ? 'is-last-read' : ''}">${escapeHtml(ayat.teksArab)} <span class="inline-block text-2xl mx-0.5" style="color: var(--gold);">﴿${toArabicDigits(aNum)}﴾</span></span> `;
+          }).join('');
+
+          const activeAyatNum = state.selectedMushafAyat || 1;
+          const activeAyat = surah.ayat.find(a => Number(a.nomorAyat) === Number(activeAyatNum)) || surah.ayat[0];
+          const isLastActive = isLastReadAyat(sNum, activeAyat.nomorAyat);
+          const isBmActive = isBookmarked(sNum, activeAyat.nomorAyat);
+          const playingThis = state.playingKey === `${sNum}:${activeAyat.nomorAyat}`;
+
+          els.ayatContainer.innerHTML = `
+            <div class="mb-3 flex items-center justify-between text-[11px] text-muted">
+              <span>Mode Mushaf Berlanjut — ketuk ayat mana saja untuk menandai terakhir dibaca atau membuka terjemahan/tafsir.</span>
+            </div>
+            <div class="mushaf-flow select-text pb-5">
+              ${inlineVerses}
+            </div>
+            <div class="pt-4 border-t border-theme flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold surface-tafsir" style="color: var(--accent-text);">
+                  Ayat Dipilih: ${sNum}:${activeAyat.nomorAyat}
+                </span>
+                ${isLastActive ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">Terakhir Dibaca</span>' : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-action="mark-last-read" data-ayat="${activeAyat.nomorAyat}"
+                  class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${isLastActive ? 'pill-active' : 'pill-inactive'}">
+                  <i data-lucide="book-marked" class="w-3 h-3"></i>
+                  <span>${isLastActive ? 'Tersimpan' : 'Tandai Terakhir Dibaca'}</span>
+                </button>
+                <button type="button" data-action="toggle-ayat-trans" data-ayat="${activeAyat.nomorAyat}"
+                  class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border pill-inactive transition">
+                  <i data-lucide="eye" class="w-3 h-3"></i>
+                  <span>Lihat Terjemahan</span>
+                </button>
+                <button type="button" data-action="toggle-ayat-tafsir" data-ayat="${activeAyat.nomorAyat}"
+                  class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border pill-inactive transition">
+                  <i data-lucide="book-open-text" class="w-3 h-3"></i>
+                  <span>Lihat Tafsir</span>
+                </button>
+                <button type="button" data-action="play-ayat" data-ayat="${activeAyat.nomorAyat}" title="Putar Audio Ayat"
+                  class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                  <i data-lucide="${playingThis ? 'pause' : 'volume-2'}" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
+                </button>
+                <button type="button" data-action="bookmark-ayat" data-ayat="${activeAyat.nomorAyat}" title="Bookmark"
+                  class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBmActive ? 'fill-current' : ''}" style="color: ${isBmActive ? 'var(--gold)' : 'var(--text-muted)'};"></i>
+                </button>
+                <button type="button" data-action="copy-ayat" data-ayat="${activeAyat.nomorAyat}" title="Salin Ayat"
+                  class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-muted"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          refreshIcons();
+          return;
+        }
+
+        // Mode 2: Continuous Single-Sheet Flow (with Terjemahan / Latin / Tafsir, no separated cards)
+        const html = surah.ayat.map((ayat, index) => {
+          const aNum = ayat.nomorAyat;
+          const showTrans = isTranslationVisibleFor(sNum, aNum);
+          const showTafsir = isTafsirOpenFor(sNum, aNum);
+          const bookmarked = isBookmarked(sNum, aNum);
+          const isLast = isLastReadAyat(sNum, aNum);
+          const playingThis = state.playingKey === `${sNum}:${aNum}`;
+          const tafsirText = state.currentTafsirMap[aNum];
+          const dividerClass = index < surah.ayat.length - 1 ? 'border-b border-theme' : '';
+
+          return `
+            <div id="ayat-item-${aNum}" data-ayat-num="${aNum}"
+              class="ayat-row py-5 first:pt-1 last:pb-1 ${dividerClass} ${playingThis ? 'is-playing' : ''} ${isLast ? 'is-last-read-row' : ''}">
+
+              <!-- Compact Inline Controls Strip -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-bold surface-tafsir" style="color: var(--accent-text);">
+                    ${sNum}:${aNum}
+                  </span>
+                  ${isLast ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                      <i data-lucide="book-marked" class="w-3 h-3"></i>
+                      Terakhir Dibaca
+                    </span>
+                  ` : ''}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1">
+                  <!-- Explicit Save Last Read Button -->
+                  <button type="button" data-action="mark-last-read" data-ayat="${aNum}"
+                    title="Simpan sebagai ayat terakhir dibaca"
+                    class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${isLast ? 'pill-active' : 'pill-inactive'}">
+                    <i data-lucide="book-marked" class="w-3 h-3"></i>
+                    <span class="hidden sm:inline">${isLast ? 'Terakhir Dibaca' : 'Tandai Terakhir'}</span>
+                  </button>
+
+                  <!-- Toggle Translation per Ayat -->
+                  <button type="button" data-action="toggle-ayat-trans" data-ayat="${aNum}"
+                    title="${showTrans ? 'Sembunyikan Terjemahan' : 'Tampilkan Terjemahan'}"
+                    class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${showTrans ? 'pill-active' : 'pill-inactive'}">
+                    <i data-lucide="${showTrans ? 'eye' : 'eye-off'}" class="w-3 h-3"></i>
+                    <span>Terjemahan</span>
+                  </button>
+
+                  <!-- Toggle Tafsir per Ayat -->
+                  <button type="button" data-action="toggle-ayat-tafsir" data-ayat="${aNum}"
+                    title="${showTafsir ? 'Sembunyikan Tafsir' : 'Tampilkan Tafsir'}"
+                    class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${showTafsir ? 'pill-active' : 'pill-inactive'}">
+                    <i data-lucide="book-open-text" class="w-3 h-3"></i>
+                    <span>Tafsir</span>
+                  </button>
+
+                  <!-- Play Audio Ayat -->
+                  <button type="button" data-action="play-ayat" data-ayat="${aNum}" title="Putar Audio Ayat"
+                    class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                    <i data-lucide="${playingThis ? 'pause' : 'volume-2'}" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
+                  </button>
+
+                  <!-- Bookmark Ayat -->
+                  <button type="button" data-action="bookmark-ayat" data-ayat="${aNum}" title="${bookmarked ? 'Hapus Bookmark' : 'Tandai Bookmark'}"
+                    class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}" style="color: ${bookmarked ? 'var(--gold)' : 'var(--text-muted)'};"></i>
+                  </button>
+
+                  <!-- Copy Ayat -->
+                  <button type="button" data-action="copy-ayat" data-ayat="${aNum}" title="Salin Ayat & Terjemahan"
+                    class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-muted"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Arabic Verse Text -->
+              <div class="font-arabic select-text mb-3">
+                ${escapeHtml(ayat.teksArab)}
+                <span class="inline-block mr-1.5 text-2xl" style="color: var(--gold);">﴿${toArabicDigits(aNum)}﴾</span>
+              </div>
+
+              <!-- Latin Transliteration -->
+              ${state.settings.showLatin ? `
+                <p class="text-xs sm:text-sm italic mb-2.5 leading-relaxed" style="color: var(--accent-text);">
+                  ${escapeHtml(ayat.teksLatin)}
+                </p>
+              ` : ''}
+
+              <!-- Indonesian Translation (Toggleable) -->
+              ${showTrans ? `
+                <div class="font-body-dynamic text-secondary">
+                  ${escapeHtml(ayat.teksIndonesia)}
+                </div>
+              ` : ''}
+
+              <!-- Tafsir Panel (Toggleable) -->
+              ${showTafsir ? `
+                <div class="tafsir-panel mt-3.5 p-4 rounded-xl surface-tafsir">
+                  <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-theme">
+                    <div class="flex items-center gap-1.5 text-xs font-bold" style="color: var(--accent-text);">
+                      <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                      <span>Tafsir Kemenag — ${escapeHtml(surah.namaLatin)} Ayat ${aNum}</span>
+                    </div>
+                    <button type="button" data-action="toggle-ayat-tafsir" data-ayat="${aNum}"
+                      class="text-[11px] font-medium text-muted hover:underline">
+                      Sembunyikan
+                    </button>
+                  </div>
+                  <div data-tafsir-body="${aNum}" class="font-body-dynamic text-secondary text-justify">
+                    ${state.tafsirLoadedFor === sNum || tafsirText ? formatTafsirParagraphs(tafsirText) : '<p class="text-xs text-muted italic">Memuat tafsir ayat...</p>'}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        els.ayatContainer.innerHTML = html;
+        refreshIcons();
+      }
+
+      // ============================================================
+      // 10. BOOKMARKS, LAST READ & OFFLINE STORAGE
+      // ============================================================
+      function saveLastRead(surahNum, namaLatin, ayatNum, notify) {
+        state.lastRead = { surah: Number(surahNum), namaLatin, ayat: Number(ayatNum) };
+        storageSet(STORAGE_KEYS.LAST_READ, state.lastRead);
+        renderLastReadBanner();
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+        if (notify) {
+          showToast(`Terakhir dibaca disimpan: ${namaLatin} ayat ${ayatNum}`);
+        }
+      }
+
+      function renderLastReadBanner() {
+        if (!state.lastRead) {
+          els.lastReadBanner.classList.add('hidden');
+          return;
+        }
+        els.lastReadBanner.classList.remove('hidden');
+        els.lastReadBanner.classList.add('flex');
+        els.lastReadText.textContent = `${state.lastRead.namaLatin} • Ayat ${state.lastRead.ayat}`;
+      }
+
+      function toggleBookmark(surahData, ayatObj) {
+        const idx = state.bookmarks.findIndex(
+          b => Number(b.surah) === Number(surahData.nomor) && Number(b.ayat) === Number(ayatObj.nomorAyat)
+        );
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+          showToast('Bookmark dihapus');
+        } else {
+          state.bookmarks.unshift({
+            surah: surahData.nomor,
+            namaLatin: surahData.namaLatin,
+            ayat: ayatObj.nomorAyat,
+            teksArabSnippet: ayatObj.teksArab,
+            timestamp: Date.now()
+          });
+          showToast(`${surahData.namaLatin} ayat ${ayatObj.nomorAyat} ditandai`);
+        }
+        storageSet(STORAGE_KEYS.BOOKMARKS, state.bookmarks);
+        renderBookmarksList();
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+      }
+
+      function updateOfflineButtonState() {
+        const saved = getCachedSurahNumbers().has(state.currentSurahNumber);
+        els.btnSaveOfflineLabel.textContent = saved ? 'Tersimpan Offline' : 'Simpan Offline';
+      }
+
+      function updateOfflineCacheCount() {
+        const count = getCachedSurahNumbers().size;
+        els.offlineCacheCount.textContent = `${count} Surah`;
+      }
+
+      async function saveCurrentSurahOffline() {
+        if (!state.currentSurahData) return;
+        const num = state.currentSurahData.nomor;
+        storageSet(STORAGE_KEYS.SURAH_PREFIX + num, state.currentSurahData);
+
+        if (state.tafsirLoadedFor !== num) {
+          await fetchTafsirForSurah(num);
+        }
+        updateOfflineButtonState();
+        updateOfflineCacheCount();
+        renderSurahList();
+        showToast(`Surah ${state.currentSurahData.namaLatin} & tafsir disimpan untuk mode offline`);
+      }
+
+      // ============================================================
+      // 11. AUDIO PLAYER (EQURAN.ID CDN)
+      // ============================================================
+      function playAudio(url, title, playingKey) {
+        if (!url) {
+          showToast('Audio murottal membutuhkan koneksi internet');
+          return;
+        }
+
+        if (state.playingKey === playingKey && !els.audioEl.paused) {
+          els.audioEl.pause();
+          updateAudioUI(false);
+          return;
+        }
+
+        state.playingKey = playingKey;
+        els.audioTitle.textContent = title;
+        els.audioSubtitle.textContent = `Qari: ${QARI_NAMES[state.settings.qariId] || 'Misyari Rasyid Al-Afasy'}`;
+        els.audioBar.classList.remove('hidden');
+
+        els.audioEl.src = url;
+        els.audioEl.play().then(() => {
+          updateAudioUI(true);
+          if (state.currentSurahData) renderAyatList(state.currentSurahData);
+        }).catch(() => {
+          showToast('Tidak dapat memutar audio saat ini');
+          updateAudioUI(false);
+        });
+      }
+
+      function updateAudioUI(isPlaying) {
+        els.audioPlayPauseIcon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+        refreshIcons();
+      }
+
+      function stopAudio() {
+        els.audioEl.pause();
+        els.audioEl.removeAttribute('src');
+        state.playingKey = null;
+        els.audioBar.classList.add('hidden');
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+      }
+
+      // ============================================================
+      // 12. SURAH PICKER MODAL HELPERS & EVENT LISTENERS
+      // ============================================================
+      function openSurahPicker(tab) {
+        els.modalSurahPicker.classList.remove('hidden');
+        switchPickerTab(tab || 'surah');
+        if ((tab || 'surah') === 'surah') {
+          setTimeout(() => els.inputSearchSurah.focus(), 60);
+        }
+      }
+
+      function closeSurahPicker() {
+        els.modalSurahPicker.classList.add('hidden');
+      }
+
+      function switchPickerTab(tab) {
+        state.sidebarTab = tab;
+        const isSurah = tab === 'surah';
+        els.tabSurah.classList.toggle('pill-active', isSurah);
+        els.tabSurah.classList.toggle('text-secondary', !isSurah);
+        els.tabBookmarks.classList.toggle('pill-active', !isSurah);
+        els.tabBookmarks.classList.toggle('text-secondary', isSurah);
+        els.panelSurah.classList.toggle('hidden', !isSurah);
+        els.panelBookmarks.classList.toggle('hidden', isSurah);
+        if (!isSurah) renderBookmarksList();
+      }
+
+      function toggleTopMenu(forceCollapsed) {
+        state.settings.menuCollapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !state.settings.menuCollapsed;
+        saveSettings();
+        applySettingsToDOM();
+      }
+
+      els.btnToggleTopMenu.addEventListener('click', () => toggleTopMenu());
+      els.btnCollapseTopMenu.addEventListener('click', () => {
+        toggleTopMenu(true);
+        showToast('Menu disembunyikan — klik tombol Menu di atas untuk menampilkan lagi');
+      });
+
+      els.btnOpenSurahPicker.addEventListener('click', () => openSurahPicker('surah'));
+      els.btnOpenBookmarksTop.addEventListener('click', () => openSurahPicker('bookmarks'));
+      els.btnCloseSurahPicker.addEventListener('click', closeSurahPicker);
+      els.modalSurahPicker.addEventListener('click', (e) => {
+        if (e.target === els.modalSurahPicker) closeSurahPicker();
+      });
+
+      els.tabSurah.addEventListener('click', () => switchPickerTab('surah'));
+      els.tabBookmarks.addEventListener('click', () => switchPickerTab('bookmarks'));
+
+      // Last Read jump
+      els.btnJumpLastRead.addEventListener('click', () => {
+        if (!state.lastRead) return;
+        if (state.currentSurahNumber === Number(state.lastRead.surah) && state.currentSurahData) {
+          state.selectedMushafAyat = state.lastRead.ayat;
+          renderAyatList(state.currentSurahData);
+          const targetEl = document.getElementById(`ayat-item-${state.lastRead.ayat}`);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          loadSurah(state.lastRead.surah, state.lastRead.ayat);
+        }
+      });
+
+      // Search & Filter Surah
+      els.inputSearchSurah.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderSurahList();
+      });
+
+      els.surahFilterGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        state.filterType = btn.getAttribute('data-filter');
+        els.surahFilterGroup.querySelectorAll('.filter-chip').forEach(chip => {
+          const active = chip === btn;
+          chip.classList.toggle('pill-active', active);
+          chip.classList.toggle('pill-inactive', !active);
+        });
+        renderSurahList();
+      });
+
+      // Surah list click delegation
+      els.surahList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-surah-num]');
+        if (!btn) return;
+        const num = Number(btn.getAttribute('data-surah-num'));
+        closeSurahPicker();
+        loadSurah(num);
+      });
+
+      // Bookmarks panel click delegation
+      els.panelBookmarks.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-open-bookmark]');
+        if (openBtn) {
+          const [s, a] = openBtn.getAttribute('data-open-bookmark').split(':').map(Number);
+          closeSurahPicker();
+          loadSurah(s, a);
+          return;
+        }
+        const delBtn = e.target.closest('[data-remove-bookmark]');
+        if (delBtn) {
+          const [s, a] = delBtn.getAttribute('data-remove-bookmark').split(':').map(Number);
+          state.bookmarks = state.bookmarks.filter(b => !(Number(b.surah) === s && Number(b.ayat) === a));
+          storageSet(STORAGE_KEYS.BOOKMARKS, state.bookmarks);
+          renderBookmarksList();
+          if (state.currentSurahData) renderAyatList(state.currentSurahData);
+          showToast('Bookmark dihapus');
+        }
+      });
+
+      // Global Reading Toggles
+      els.toggleTranslation.addEventListener('click', () => {
+        state.settings.showTranslation = !state.settings.showTranslation;
+        state.perAyatTranslationOverride = {};
+        saveSettings();
+        applySettingsToDOM();
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+        showToast(state.settings.showTranslation ? 'Terjemahan ditampilkan' : 'Terjemahan disembunyikan');
+      });
+
+      els.toggleTafsirAll.addEventListener('click', () => {
+        state.settings.showTafsirAll = !state.settings.showTafsirAll;
+        state.perAyatTafsirOpen = {};
+        saveSettings();
+        applySettingsToDOM();
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+        showToast(state.settings.showTafsirAll ? 'Tafsir semua ayat ditampilkan' : 'Tafsir semua ayat disembunyikan');
+      });
+
+      els.toggleLatin.addEventListener('click', () => {
+        state.settings.showLatin = !state.settings.showLatin;
+        saveSettings();
+        applySettingsToDOM();
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+      });
+
+      // Quick Arabic Font Size buttons
+      els.btnFontDec.addEventListener('click', () => {
+        state.settings.arabicFontSize = Math.max(24, state.settings.arabicFontSize - 2);
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      els.btnFontInc.addEventListener('click', () => {
+        state.settings.arabicFontSize = Math.min(48, state.settings.arabicFontSize + 2);
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      // Quick Theme Cycle
+      els.btnCycleTheme.addEventListener('click', () => {
+        const order = ['light', 'sepia', 'dark'];
+        const nextIdx = (order.indexOf(state.settings.theme) + 1) % order.length;
+        state.settings.theme = order[nextIdx];
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      // Surah Hero Buttons
+      els.btnPlaySurah.addEventListener('click', () => {
+        if (!state.currentSurahData) return;
+        const audioMap = state.currentSurahData.audioFull || {};
+        const url = audioMap[state.settings.qariId] || audioMap['05'] || Object.values(audioMap)[0];
+        playAudio(url, `Surah ${state.currentSurahData.namaLatin} (Lengkap)`, 'full');
+      });
+
+      els.btnSaveOffline.addEventListener('click', saveCurrentSurahOffline);
+
+      els.btnToggleSurahDesc.addEventListener('click', () => {
+        els.surahDescBox.classList.toggle('hidden');
+      });
+
+      els.jumpAyatSelect.addEventListener('change', (e) => {
+        const ayatNum = Number(e.target.value);
+        state.selectedMushafAyat = ayatNum;
+        if (state.currentSurahData && isPureMushafMode(state.currentSurahData)) {
+          renderAyatList(state.currentSurahData);
+        }
+        const target = document.getElementById(`ayat-item-${ayatNum}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      els.btnRetryFetch.addEventListener('click', () => {
+        fetchSurahList();
+        loadSurah(state.currentSurahNumber);
+      });
+
+      // Prev / Next Surah
+      els.btnPrevSurah.addEventListener('click', () => {
+        const target = Number(els.btnPrevSurah.getAttribute('data-target-surah'));
+        if (target) loadSurah(target);
+      });
+
+      els.btnNextSurah.addEventListener('click', () => {
+        const target = Number(els.btnNextSurah.getAttribute('data-target-surah'));
+        if (target) loadSurah(target);
+      });
+
+      // Ayat Container Action Delegation
+      els.ayatContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn || !state.currentSurahData) return;
+
+        const action = btn.getAttribute('data-action');
+        const ayatNum = Number(btn.getAttribute('data-ayat'));
+        const sNum = state.currentSurahData.nomor;
+        const key = `${sNum}:${ayatNum}`;
+        const ayatObj = state.currentSurahData.ayat.find(a => Number(a.nomorAyat) === ayatNum);
+        if (!ayatObj) return;
+
+        if (action === 'select-mushaf-ayat') {
+          state.selectedMushafAyat = ayatNum;
+          renderAyatList(state.currentSurahData);
+        } else if (action === 'mark-last-read') {
+          saveLastRead(sNum, state.currentSurahData.namaLatin, ayatNum, true);
+        } else if (action === 'toggle-ayat-trans') {
+          const currentlyVisible = isTranslationVisibleFor(sNum, ayatNum);
+          state.perAyatTranslationOverride[key] = !currentlyVisible;
+          renderAyatList(state.currentSurahData);
+        } else if (action === 'toggle-ayat-tafsir') {
+          const currentlyOpen = isTafsirOpenFor(sNum, ayatNum);
+          state.perAyatTafsirOpen[key] = !currentlyOpen;
+          renderAyatList(state.currentSurahData);
+          if (!currentlyOpen && state.tafsirLoadedFor !== sNum) {
+            fetchTafsirForSurah(sNum);
+          }
+        } else if (action === 'play-ayat') {
+          const audioMap = ayatObj.audio || {};
+          const url = audioMap[state.settings.qariId] || audioMap['05'] || Object.values(audioMap)[0];
+          playAudio(url, `${state.currentSurahData.namaLatin} — Ayat ${ayatNum}`, key);
+        } else if (action === 'bookmark-ayat') {
+          toggleBookmark(state.currentSurahData, ayatObj);
+        } else if (action === 'copy-ayat') {
+          const copyText = `${ayatObj.teksArab}\n\n"${ayatObj.teksIndonesia}"\n(QS. ${state.currentSurahData.namaLatin} [${sNum}]: ${ayatNum})`;
+          copyToClipboard(copyText);
+        }
+      });
+
+      // Audio Controls
+      els.btnAudioPlayPause.addEventListener('click', () => {
+        if (els.audioEl.paused) {
+          els.audioEl.play().then(() => updateAudioUI(true)).catch(() => {});
+        } else {
+          els.audioEl.pause();
+          updateAudioUI(false);
+        }
+      });
+
+      els.btnAudioClose.addEventListener('click', stopAudio);
+
+      els.audioEl.addEventListener('timeupdate', () => {
+        els.audioTime.textContent = `${formatTime(els.audioEl.currentTime)} / ${formatTime(els.audioEl.duration)}`;
+      });
+
+      els.audioEl.addEventListener('ended', () => {
+        updateAudioUI(false);
+        if (state.playingKey && state.playingKey.includes(':') && state.currentSurahData) {
+          const [sNum, aNum] = state.playingKey.split(':').map(Number);
+          const nextAyat = state.currentSurahData.ayat.find(a => Number(a.nomorAyat) === aNum + 1);
+          if (nextAyat && sNum === state.currentSurahData.nomor) {
+            const audioMap = nextAyat.audio || {};
+            const url = audioMap[state.settings.qariId] || audioMap['05'] || Object.values(audioMap)[0];
+            if (url) {
+              playAudio(url, `${state.currentSurahData.namaLatin} — Ayat ${nextAyat.nomorAyat}`, `${sNum}:${nextAyat.nomorAyat}`);
+              const nextEl = document.getElementById(`ayat-item-${nextAyat.nomorAyat}`);
+              if (nextEl) nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+        }
+      });
+
+      // Settings Modal Events
+      els.btnOpenSettings.addEventListener('click', () => els.modalSettings.classList.remove('hidden'));
+      els.btnCloseSettings.addEventListener('click', () => els.modalSettings.classList.add('hidden'));
+      els.btnDoneSettings.addEventListener('click', () => els.modalSettings.classList.add('hidden'));
+      els.modalSettings.addEventListener('click', (e) => {
+        if (e.target === els.modalSettings) els.modalSettings.classList.add('hidden');
+      });
+
+      els.themeSelector.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-choice]');
+        if (!btn) return;
+        state.settings.theme = btn.getAttribute('data-theme-choice');
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      els.rangeArabicSize.addEventListener('input', (e) => {
+        state.settings.arabicFontSize = Number(e.target.value);
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      els.rangeBodySize.addEventListener('input', (e) => {
+        state.settings.bodyFontSize = Number(e.target.value);
+        saveSettings();
+        applySettingsToDOM();
+      });
+
+      els.selectQari.addEventListener('change', (e) => {
+        state.settings.qariId = e.target.value;
+        saveSettings();
+        showToast(`Qari diubah ke ${QARI_NAMES[state.settings.qariId]}`);
+      });
+
+      // PWA Modal Events
+      els.btnOpenPwaModal.addEventListener('click', () => {
+        updateOfflineCacheCount();
+        els.modalPwa.classList.remove('hidden');
+      });
+      els.btnClosePwa.addEventListener('click', () => els.modalPwa.classList.add('hidden'));
+      els.btnDonePwa.addEventListener('click', () => els.modalPwa.classList.add('hidden'));
+      els.modalPwa.addEventListener('click', (e) => {
+        if (e.target === els.modalPwa) els.modalPwa.classList.add('hidden');
+      });
+
+      els.btnInstallPwa.addEventListener('click', async () => {
+        if (!state.deferredInstallPrompt) return;
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        els.btnInstallPwa.classList.add('hidden');
+      });
+
+      els.btnClearCache.addEventListener('click', () => {
+        try {
+          const toDelete = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith(STORAGE_KEYS.SURAH_PREFIX) || k.startsWith(STORAGE_KEYS.TAFSIR_PREFIX))) {
+              toDelete.push(k);
+            }
+          }
+          toDelete.forEach(k => storageRemove(k));
+        } catch (e) { /* ignore */ }
+        updateOfflineCacheCount();
+        updateOfflineButtonState();
+        renderSurahList();
+        showToast('Cache surah offline dibersihkan');
+      });
+
+      els.btnDownloadManifest.addEventListener('click', () => {
+        triggerDownloadFile('manifest.json', JSON.stringify(buildManifestObject(), null, 2), 'application/manifest+json');
+      });
+
+      els.btnDownloadSw.addEventListener('click', () => {
+        triggerDownloadFile('sw.js', buildServiceWorkerSource(), 'application/javascript');
+      });
+
+      // ============================================================
+      // 13. INITIALIZE APPLICATION
+      // ============================================================
+      function init() {
+        initPWA();
+        applySettingsToDOM();
+        renderBookmarksList();
+        renderLastReadBanner();
+        updateOfflineCacheCount();
+        refreshIcons();
+
+        const initialSurah = (state.lastRead && state.lastRead.surah) ? state.lastRead.surah : 1;
+        const initialAyat = (state.lastRead && state.lastRead.ayat) ? state.lastRead.ayat : null;
+        fetchSurahList();
+        loadSurah(initialSurah, initialAyat);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
