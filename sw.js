@@ -1,8 +1,10 @@
-const CACHE_NAME = 'muslim-hanaut-pwa-v2';
+const CACHE_NAME = 'muslim-hanaut-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,8 +34,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Stale-while-revalidate untuk API EQuran.id (surat, ayat, dan tafsir)
-  if (url.hostname === 'equran.id') {
+  // Stale-while-revalidate untuk API Al-Qur'an & Jadwal Sholat Kemenag
+  if (
+    url.hostname === 'equran.id' ||
+    url.hostname === 'api.myquran.com' ||
+    url.hostname === 'api.aladhan.com'
+  ) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(event.request).then((cached) => {
@@ -52,7 +58,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First untuk halaman HTML / navigasi agar pembaruan index.html langsung tampil saat online
+  // Network-First untuk HTML agar pembaruan GitHub langsung aktif
   const isHtmlNav =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
@@ -73,7 +79,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First untuk aset statis lain
+  // Cache-First untuk aset statis & ikon PNG
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

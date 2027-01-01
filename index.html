@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Muslim Hanaut — Al-Qur'an, Terjemahan & Tafsir</title>
-  <meta name="description" content="Aplikasi web PWA untuk membaca Al-Qur'an 114 surah secara berlanjut, dilengkapi terjemahan Bahasa Indonesia, tafsir Kemenag, dan penanda terakhir dibaca." />
+  <title>Muslim Hanaut — Al-Qur'an, Jadwal Sholat Kemenag, Dzikir &amp; Tasbih</title>
+  <meta name="description" content="Aplikasi PWA Muslim Hanaut: Al-Qur'an 114 surah berlanjut dengan terjemahan & tafsir Kemenag, navigasi Juz 1-30, Jadwal Sholat Kemenag RI, Dzikir Pagi & Petang, serta Tasbih Digital." />
   <meta name="theme-color" content="#0F5132" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Muslim Hanaut" />
 
-  <!-- Inline SVG App Icon & Apple Touch Icon -->
+  <!-- App Icon & Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%23D4AF37' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="apple-icon-link" href="./icon-192.png" />
   <link rel="manifest" id="pwa-manifest-link" href="./manifest.json" />
 
   <!-- Fonts -->
@@ -226,6 +226,13 @@
       }
     }
 
+    .tasbih-tap-btn {
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+    .tasbih-tap-btn:active {
+      transform: scale(0.95);
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -302,7 +309,7 @@
             <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             <span id="network-label">Online</span>
             <span>•</span>
-            <span>PWA v2</span>
+            <span>PWA v3</span>
           </div>
         </div>
       </div>
@@ -329,7 +336,7 @@
         <button id="btn-open-pwa-modal" type="button" title="Mode Offline & Pengaturan PWA"
           class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-theme surface-subtle hover:opacity-90 transition">
           <i data-lucide="smartphone" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
-          <span class="hidden sm:inline">PWA &amp; Offline</span>
+          <span class="hidden sm:inline">Offline</span>
         </button>
 
         <button id="btn-open-settings" type="button" title="Pengaturan Tampilan & Qari"
@@ -338,196 +345,402 @@
         </button>
       </div>
     </div>
+
+    <!-- Primary Feature Navigation Tabs (Al-Qur'an, Jadwal Sholat, Dzikir, Tasbih) -->
+    <div class="border-t border-theme surface-card">
+      <div class="max-w-4xl mx-auto px-2 sm:px-6 grid grid-cols-4 gap-1 py-1.5" id="main-nav-tabs">
+        <button data-nav-view="quran" type="button"
+          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition pill-active">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Al-Qur'an</span>
+        </button>
+        <button data-nav-view="sholat" type="button"
+          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Sholat</span>
+        </button>
+        <button data-nav-view="dzikir" type="button"
+          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Dzikir</span>
+        </button>
+        <button data-nav-view="tasbih" type="button"
+          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          <i data-lucide="circle-dot" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Tasbih</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <!-- Main Content (Centered, Menu di Atas Bagian Surah) -->
+  <!-- Main Content -->
   <main class="flex-1 w-full pb-28">
     <div class="max-w-4xl mx-auto px-3 sm:px-6 pt-4 space-y-4">
 
-      <!-- Top Menu Bar (Di Atas Bagian Surah, Bisa Disembunyikan) -->
-      <section id="top-reading-menu" class="sticky top-14 z-20 surface-card rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5 transition-all">
-        <!-- Baris 1: Pilih Surah + Lanjutkan Terakhir Dibaca + Tombol Sembunyikan -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <button id="btn-open-surah-picker" type="button"
-            class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-theme surface-subtle hover:opacity-90 transition text-xs sm:text-sm font-bold min-w-0">
-            <i data-lucide="list-ordered" class="w-4 h-4 shrink-0" style="color: var(--accent-text);"></i>
-            <span id="current-surah-btn-label" class="truncate">1. Al-Fatihah</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0"></i>
-          </button>
+      <!-- ============================================================ -->
+      <!-- VIEW 1: AL-QUR'AN                                            -->
+      <!-- ============================================================ -->
+      <div id="view-quran" class="space-y-4">
 
-          <!-- Last Read Quick Resume Button -->
-          <div id="last-read-banner" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme surface-tafsir">
-            <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0" style="color: var(--gold);"></i>
-            <span id="last-read-text" class="text-xs font-semibold truncate max-w-[160px] sm:max-w-[220px]">Al-Fatihah • Ayat 1</span>
-            <button id="btn-jump-last-read" type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold btn-accent shrink-0 transition">
-              Lanjutkan
-            </button>
-          </div>
-          </div>
+        <!-- Collapsible Top Reading Menu (Di Atas Bagian Surah) -->
+        <section id="top-reading-menu" class="sticky top-[102px] z-20 surface-card rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5 transition-all">
+          <!-- Baris 1: Pilih Surah/Juz + Lanjutkan Terakhir Dibaca + Tombol Sembunyikan -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <button id="btn-open-surah-picker" type="button"
+                class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-theme surface-subtle hover:opacity-90 transition text-xs sm:text-sm font-bold min-w-0">
+                <i data-lucide="list-ordered" class="w-4 h-4 shrink-0" style="color: var(--accent-text);"></i>
+                <span id="current-surah-btn-label" class="truncate">1. Al-Fatihah</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0"></i>
+              </button>
 
-          <button id="btn-collapse-top-menu" type="button" title="Sembunyikan menu agar layar baca lebih luas"
-            class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-muted hover:text-emerald-700 hover:bg-black/5 transition shrink-0">
-            <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-            <span>Sembunyikan</span>
-          </button>
-        </div>
-
-        <!-- Baris 2: Toggle Terjemahan, Tafsir, Latin + Font & Tema -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-theme">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="toggle-translation" type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
-              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
-              <span>Terjemahan</span>
-            </button>
-
-            <button id="toggle-tafsir-all" type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-inactive">
-              <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i>
-              <span>Tafsir Semua</span>
-            </button>
-
-            <button id="toggle-latin" type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
-              <i data-lucide="type" class="w-3.5 h-3.5"></i>
-              <span>Latin</span>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <div class="flex items-center rounded-lg border border-theme surface-subtle overflow-hidden">
-              <button id="btn-font-dec" type="button" title="Perkecil Teks Arab"
-                class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A-</button>
-              <span id="font-size-badge" class="px-1.5 text-[11px] text-muted font-medium">32</span>
-              <button id="btn-font-inc" type="button" title="Perbesar Teks Arab"
-                class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A+</button>
+              <!-- Last Read Quick Resume Button -->
+              <div id="last-read-banner" class="hidden flex items-center gap-2 px-3 py-1.5 rounded-xl border border-theme surface-tafsir">
+                <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0" style="color: var(--gold);"></i>
+                <span id="last-read-text" class="text-xs font-semibold truncate max-w-[140px] sm:max-w-[200px]">Al-Fatihah • Ayat 1</span>
+                <button id="btn-jump-last-read" type="button"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold btn-accent shrink-0 transition">
+                  Lanjutkan
+                </button>
+              </div>
             </div>
 
-            <button id="btn-cycle-theme" type="button" title="Ganti Tema (Terang / Sepia / Gelap)"
-              class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-90 transition" aria-label="Ganti Tema">
-              <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+            <button id="btn-collapse-top-menu" type="button" title="Sembunyikan menu agar layar baca lebih luas"
+              class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-muted hover:text-emerald-700 hover:bg-black/5 transition shrink-0">
+              <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+              <span>Sembunyikan</span>
             </button>
           </div>
-        </div>
-      </section>
 
-      <!-- Surah Hero Banner -->
-      <section id="surah-hero" class="surah-hero rounded-2xl p-5 sm:p-7 text-white shadow-md">
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 text-xs text-emerald-200 font-medium">
-              <span id="hero-surah-num">Surah ke-1</span>
-              <span>•</span>
-              <span id="hero-revelation">Mekah</span>
-              <span>•</span>
-              <span id="hero-ayat-count">7 Ayat</span>
+          <!-- Baris 2: Toggle Terjemahan, Tafsir, Latin + Wake Lock + Auto-Scroll + Font & Tema -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-theme">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="toggle-translation" type="button"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
+                <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                <span>Terjemahan</span>
+              </button>
+
+              <button id="toggle-tafsir-all" type="button"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition pill-inactive">
+                <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i>
+                <span>Tafsir Semua</span>
+              </button>
+
+              <button id="toggle-latin" type="button"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition pill-active">
+                <i data-lucide="type" class="w-3.5 h-3.5"></i>
+                <span>Latin</span>
+              </button>
+
+              <button id="btn-wake-lock" type="button" title="Jaga layar tetap menyala saat membaca"
+                class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition pill-inactive">
+                <i data-lucide="sun-medium" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Layar Nyala</span>
+              </button>
+
+              <button id="btn-auto-scroll" type="button" title="Gulir otomatis perlahan"
+                class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition pill-inactive">
+                <i data-lucide="chevrons-down" class="w-3.5 h-3.5"></i>
+                <span id="auto-scroll-label" class="hidden sm:inline">Auto-Scroll</span>
+              </button>
             </div>
-            <h2 id="hero-latin-name" class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">Al-Fatihah</h2>
-            <p id="hero-arti" class="text-sm text-emerald-100/90 mt-0.5">Pembukaan</p>
-          </div>
-          <div class="text-left sm:text-right">
-            <div id="hero-arabic-name" class="font-arabic text-4xl sm:text-5xl text-amber-200 leading-none" style="font-size: 40px; line-height: 1.4;">الفاتحة</div>
-          </div>
-        </div>
 
-        <div class="relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-play-surah" type="button"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-sm">
-              <i data-lucide="play" class="w-3.5 h-3.5"></i>
-              <span>Putar Murottal Surah</span>
-            </button>
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center rounded-lg border border-theme surface-subtle overflow-hidden">
+                <button id="btn-font-dec" type="button" title="Perkecil Teks Arab"
+                  class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A-</button>
+                <span id="font-size-badge" class="px-1.5 text-[11px] text-muted font-medium">32</span>
+                <button id="btn-font-inc" type="button" title="Perbesar Teks Arab"
+                  class="px-2 py-1 text-xs font-bold hover:bg-black/5 transition">A+</button>
+              </div>
 
-            <button id="btn-save-offline" type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
-              <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
-              <span id="btn-save-offline-label">Simpan Offline</span>
-            </button>
-
-            <button id="btn-toggle-surah-desc" type="button"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition">
-              <i data-lucide="info" class="w-3.5 h-3.5"></i>
-              <span>Info Surah</span>
-            </button>
+              <button id="btn-cycle-theme" type="button" title="Ganti Tema (Terang / Sepia / Gelap)"
+                class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-90 transition" aria-label="Ganti Tema">
+                <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <label for="jump-ayat-select" class="text-[11px] text-emerald-100">Ayat:</label>
-            <select id="jump-ayat-select"
-              class="text-xs bg-white/15 text-white border border-white/25 rounded-lg px-2 py-1 focus:outline-none">
-              <option value="1" class="text-slate-900">1</option>
+          <!-- Baris 3: Pencarian Kata di Surah Ini + Kecepatan Auto-Scroll -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-theme">
+            <div class="relative flex-1 min-w-[180px]">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="input-search-in-surah" type="text" placeholder="Cari kata dalam terjemahan surah ini (mis. sabar, rahmat)..."
+                class="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-theme surface-subtle focus:outline-none focus:ring-2 focus:ring-emerald-600/30" />
+              <button id="btn-clear-in-surah" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-red-500">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <span id="in-surah-match-count" class="hidden text-[11px] font-semibold px-2 py-1 rounded-lg surface-tafsir" style="color: var(--accent-text);"></span>
+            <select id="select-scroll-speed" title="Kecepatan Auto-Scroll"
+              class="hidden text-xs px-2.5 py-1.5 rounded-xl border border-theme surface-subtle focus:outline-none">
+              <option value="1">Pelan</option>
+              <option value="2" selected>Sedang</option>
+              <option value="3">Cepat</option>
             </select>
           </div>
+        </section>
+
+        <!-- Surah Hero Banner -->
+        <section id="surah-hero" class="surah-hero rounded-2xl p-5 sm:p-7 text-white shadow-md">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-emerald-200 font-medium">
+                <span id="hero-surah-num">Surah ke-1</span>
+                <span>•</span>
+                <span id="hero-revelation">Mekah</span>
+                <span>•</span>
+                <span id="hero-ayat-count">7 Ayat</span>
+              </div>
+              <h2 id="hero-latin-name" class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">Al-Fatihah</h2>
+              <p id="hero-arti" class="text-sm text-emerald-100/90 mt-0.5">Pembukaan</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <div id="hero-arabic-name" class="font-arabic text-4xl sm:text-5xl text-amber-200 leading-none" style="font-size: 40px; line-height: 1.4;">الفاتحة</div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-play-surah" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-sm">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Putar Murottal Surah</span>
+              </button>
+
+              <button id="btn-save-offline" type="button"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+                <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
+                <span id="btn-save-offline-label">Simpan Offline</span>
+              </button>
+
+              <button id="btn-toggle-surah-desc" type="button"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-white transition">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                <span>Info Surah</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <label for="jump-ayat-select" class="text-[11px] text-emerald-100">Ayat:</label>
+              <select id="jump-ayat-select"
+                class="text-xs bg-white/15 text-white border border-white/25 rounded-lg px-2 py-1 focus:outline-none">
+                <option value="1" class="text-slate-900">1</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Collapsible Surah Description -->
+          <div id="surah-desc-box" class="hidden relative z-10 mt-4 p-3.5 rounded-xl bg-black/25 text-xs leading-relaxed text-emerald-50/95 border border-white/10">
+          </div>
+        </section>
+
+        <!-- Status / Offline Fallback Notice -->
+        <div id="api-notice" class="hidden p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="wifi-off" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span id="api-notice-text">Menampilkan data dari penyimpanan lokal (mode offline).</span>
+          </div>
+          <button id="btn-retry-fetch" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold btn-accent shrink-0">
+            Muat Ulang
+          </button>
         </div>
 
-        <!-- Collapsible Surah Description -->
-        <div id="surah-desc-box" class="hidden relative z-10 mt-4 p-3.5 rounded-xl bg-black/25 text-xs leading-relaxed text-emerald-50/95 border border-white/10">
+        <!-- Loading Skeleton -->
+        <div id="loading-state" class="hidden surface-card rounded-2xl p-6 animate-pulse space-y-5">
+          <div class="h-8 w-3/4 ml-auto rounded surface-subtle"></div>
+          <div class="h-4 w-full rounded surface-subtle"></div>
+          <div class="h-8 w-4/5 ml-auto rounded surface-subtle"></div>
+          <div class="h-4 w-5/6 rounded surface-subtle"></div>
         </div>
-      </section>
 
-      <!-- Status / Offline Fallback Notice -->
-      <div id="api-notice" class="hidden p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <i data-lucide="wifi-off" class="w-4 h-4 text-amber-600 shrink-0"></i>
-          <span id="api-notice-text">Menampilkan data dari penyimpanan lokal (mode offline).</span>
-        </div>
-        <button id="btn-retry-fetch" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold btn-accent shrink-0">
-          Muat Ulang
-        </button>
+        <!-- Unified Continuous Surah Sheet -->
+        <section id="surah-sheet" class="surface-card rounded-2xl px-4 sm:px-8 py-5 sm:py-7 shadow-sm">
+          <div id="bismillah-banner" class="hidden text-center pb-5 mb-5 border-b border-theme">
+            <p class="font-arabic text-center" style="text-align: center; font-size: 30px; line-height: 1.8;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+            <p class="text-xs text-muted mt-1">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+          </div>
+
+          <div id="ayat-container"></div>
+        </section>
+
+        <!-- Prev / Next Surah Footer Navigation -->
+        <nav id="surah-nav-footer" class="pt-2 pb-4 flex items-center justify-between gap-3">
+          <button id="btn-prev-surah" type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span id="prev-surah-label">Sebelumnya</span>
+          </button>
+          <button id="btn-next-surah" type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
+            <span id="next-surah-label">Selanjutnya</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </nav>
+
+        <footer class="text-center text-[11px] text-muted pb-6">
+          Sumber data Al-Qur'an, Terjemahan &amp; Tafsir: Kementerian Agama RI melalui EQuran.id API v2.
+        </footer>
       </div>
 
-      <!-- Loading Skeleton -->
-      <div id="loading-state" class="hidden surface-card rounded-2xl p-6 animate-pulse space-y-5">
-        <div class="h-8 w-3/4 ml-auto rounded surface-subtle"></div>
-        <div class="h-4 w-full rounded surface-subtle"></div>
-        <div class="h-8 w-4/5 ml-auto rounded surface-subtle"></div>
-        <div class="h-4 w-5/6 rounded surface-subtle"></div>
+      <!-- ============================================================ -->
+      <!-- VIEW 2: JADWAL SHOLAT (RESMI KEMENAG RI)                     -->
+      <!-- ============================================================ -->
+      <div id="view-sholat" class="hidden space-y-4">
+        <!-- Sholat Hero & Countdown -->
+        <section class="surah-hero rounded-2xl p-5 sm:p-7 text-white shadow-md">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold text-emerald-100">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Standar Kemenag RI (Subuh 20° • Isya 18°)</span>
+              </div>
+              <h2 id="sholat-location-name" class="text-2xl sm:text-3xl font-bold mt-2 tracking-tight">Kab. Kotawaringin Timur</h2>
+              <p id="sholat-date-label" class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">Memuat tanggal...</p>
+            </div>
+            <div class="bg-black/25 border border-white/15 rounded-2xl px-4 py-3 text-left sm:text-right min-w-[180px]">
+              <div class="text-[11px] text-emerald-200 uppercase tracking-wider font-semibold">Menuju <span id="sholat-next-name">...</span></div>
+              <div id="sholat-countdown" class="text-2xl sm:text-3xl font-bold font-mono text-amber-200 mt-0.5">--:--:--</div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2">
+            <button id="btn-sholat-gps" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>Gunakan Lokasi GPS</span>
+            </button>
+            <button id="btn-sholat-refresh" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Perbarui</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pilih Kabupaten/Kota Kemenag RI -->
+        <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="input-search-kota" class="text-xs font-bold">Pilih Kabupaten / Kota (Data Kemenag RI)</label>
+            <span id="sholat-source-badge" class="text-[11px] text-muted">Sumber: Bimas Islam Kemenag RI</span>
+          </div>
+
+          <!-- Quick Kalimantan Tengah & Major Cities Presets -->
+          <div class="flex flex-wrap gap-1.5" id="sholat-preset-cities">
+            <button data-kota-id="2008" data-kota-name="KAB. KOTAWARINGIN TIMUR" data-lat="-2.5315" data-lon="112.9496" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-active">Kotawaringin Timur (Hanaut)</button>
+            <button data-kota-id="2014" data-kota-name="KOTA PALANGKARAYA" data-lat="-2.2096" data-lon="113.9137" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-inactive">Palangka Raya</button>
+            <button data-kota-id="2007" data-kota-name="KAB. KOTAWARINGIN BARAT" data-lat="-2.6832" data-lon="111.6259" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-inactive">Pangkalan Bun</button>
+            <button data-kota-id="1912" data-kota-name="KOTA BANJARMASIN" data-lat="-3.3194" data-lon="114.5908" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-inactive">Banjarmasin</button>
+            <button data-kota-id="1301" data-kota-name="KOTA JAKARTA" data-lat="-6.2088" data-lon="106.8456" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-inactive">Jakarta</button>
+            <button data-kota-id="1638" data-kota-name="KOTA SURABAYA" data-lat="-7.2575" data-lon="112.7521" type="button" class="kota-preset px-2.5 py-1 rounded-full text-[11px] font-semibold border pill-inactive">Surabaya</button>
+          </div>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="input-search-kota" type="text" placeholder="Cari kabupaten/kota lain di Indonesia (contoh: Sampit, Bandung, Makassar)..."
+              class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-theme surface-subtle focus:outline-none focus:ring-2 focus:ring-emerald-600/40" />
+          </div>
+          <div id="kota-search-results" class="hidden max-h-48 overflow-y-auto rounded-xl border border-theme divide-y divide-black/5"></div>
+        </section>
+
+        <!-- Prayer Times Grid -->
+        <section id="sholat-times-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Populated dynamically -->
+        </section>
       </div>
 
-      <!-- Unified Continuous Surah Sheet (Antar Ayat Berlanjut Tanpa Terpisah) -->
-      <section id="surah-sheet" class="surface-card rounded-2xl px-4 sm:px-8 py-5 sm:py-7 shadow-sm">
-        <!-- Bismillah Header inside Continuous Sheet -->
-        <div id="bismillah-banner" class="hidden text-center pb-5 mb-5 border-b border-theme">
-          <p class="font-arabic text-center" style="text-align: center; font-size: 30px; line-height: 1.8;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-          <p class="text-xs text-muted mt-1">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+      <!-- ============================================================ -->
+      <!-- VIEW 3: DZIKIR PAGI & PETANG                                 -->
+      <!-- ============================================================ -->
+      <div id="view-dzikir" class="hidden space-y-4">
+        <section class="surface-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Dzikir Pagi &amp; Petang</h2>
+            <p class="text-xs text-muted">Ketuk tombol hitungan di setiap dzikir untuk mencatat bacaan Anda.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex p-1 rounded-xl surface-subtle border border-theme">
+              <button id="btn-dzikir-pagi" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition pill-active">Pagi</button>
+              <button id="btn-dzikir-petang" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-secondary">Petang</button>
+            </div>
+            <button id="btn-reset-dzikir" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-theme surface-subtle hover:opacity-90">
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <div id="dzikir-list" class="space-y-3">
+          <!-- Populated dynamically -->
         </div>
+      </div>
 
-        <!-- Continuous Ayat Container -->
-        <div id="ayat-container">
-          <!-- Rendered continuously here -->
-        </div>
-      </section>
+      <!-- ============================================================ -->
+      <!-- VIEW 4: TASBIH DIGITAL                                       -->
+      <!-- ============================================================ -->
+      <div id="view-tasbih" class="hidden space-y-4">
+        <section class="surface-card rounded-2xl p-5 sm:p-8 text-center space-y-6">
+          <div class="flex flex-wrap items-center justify-center gap-1.5" id="tasbih-phrase-group">
+            <button data-phrase="Subhanallah|سُبْحَانَ اللَّهِ|Maha Suci Allah" type="button" class="tasbih-phrase px-3 py-1.5 rounded-full text-xs font-semibold border pill-active">Subhanallah</button>
+            <button data-phrase="Alhamdulillah|الْحَمْدُ لِلَّهِ|Segala puji bagi Allah" type="button" class="tasbih-phrase px-3 py-1.5 rounded-full text-xs font-semibold border pill-inactive">Alhamdulillah</button>
+            <button data-phrase="Allahu Akbar|اللَّهُ أَكْبَرُ|Allah Maha Besar" type="button" class="tasbih-phrase px-3 py-1.5 rounded-full text-xs font-semibold border pill-inactive">Allahu Akbar</button>
+            <button data-phrase="Istighfar|أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ|Aku memohon ampun kepada Allah Yang Maha Agung" type="button" class="tasbih-phrase px-3 py-1.5 rounded-full text-xs font-semibold border pill-inactive">Istighfar</button>
+            <button data-phrase="Shalawat|اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ|Ya Allah, limpahkan shalawat kepada Nabi Muhammad" type="button" class="tasbih-phrase px-3 py-1.5 rounded-full text-xs font-semibold border pill-inactive">Shalawat</button>
+          </div>
 
-      <!-- Prev / Next Surah Footer Navigation -->
-      <nav id="surah-nav-footer" class="pt-2 pb-4 flex items-center justify-between gap-3">
-        <button id="btn-prev-surah" type="button"
-          class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          <span id="prev-surah-label">Sebelumnya</span>
-        </button>
-        <button id="btn-next-surah" type="button"
-          class="flex items-center gap-2 px-4 py-2.5 rounded-xl surface-card hover:opacity-90 transition text-xs font-semibold disabled:opacity-40">
-          <span id="next-surah-label">Selanjutnya</span>
-          <i data-lucide="chevron-right" class="w-4 h-4"></i>
-        </button>
-      </nav>
+          <div class="space-y-1">
+            <div id="tasbih-arabic" class="font-arabic text-center" style="text-align: center; font-size: 36px; line-height: 1.7;">سُبْحَانَ اللَّهِ</div>
+            <p id="tasbih-meaning" class="text-xs text-muted">Maha Suci Allah</p>
+          </div>
 
-      <footer class="text-center text-[11px] text-muted pb-6">
-        Sumber data Al-Qur'an, Terjemahan &amp; Tafsir: Kementerian Agama RI melalui EQuran.id API v2.
-      </footer>
+          <!-- Big Tap Circle -->
+          <div class="flex flex-col items-center justify-center space-y-4">
+            <button id="btn-tasbih-tap" type="button"
+              class="tasbih-tap-btn w-48 h-48 sm:w-56 sm:h-56 rounded-full btn-accent shadow-xl flex flex-col items-center justify-center select-none border-8 border-emerald-900/20">
+              <span id="tasbih-count" class="text-5xl sm:text-6xl font-bold font-mono tracking-tight">0</span>
+              <span id="tasbih-target-display" class="text-xs text-emerald-100 mt-1">Target: 33</span>
+            </button>
+
+            <!-- Progress Bar -->
+            <div class="w-full max-w-xs h-2 rounded-full surface-subtle overflow-hidden">
+              <div id="tasbih-progress-bar" class="h-full transition-all duration-150" style="width: 0%; background: var(--gold);"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-theme">
+            <div class="flex items-center gap-1.5">
+              <label for="select-tasbih-target" class="text-xs text-secondary font-medium">Target:</label>
+              <select id="select-tasbih-target" class="text-xs px-2.5 py-1.5 rounded-xl border border-theme surface-subtle focus:outline-none">
+                <option value="33" selected>33x</option>
+                <option value="99">99x</option>
+                <option value="100">100x</option>
+                <option value="0">Bebas</option>
+              </select>
+            </div>
+            <span class="text-xs text-muted">Total Hari Ini: <strong id="tasbih-total-today" style="color: var(--accent-text);">0</strong></span>
+            <button id="btn-tasbih-reset" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-theme surface-subtle hover:bg-red-500/10 hover:text-red-600 transition">
+              Reset Hitungan
+            </button>
+          </div>
+        </section>
+      </div>
+
     </div>
   </main>
 
-  <!-- Modal Daftar Surah & Bookmark (Dipicu dari Menu Atas) -->
-  <div id="modal-surah-picker" class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-16">
-    <div class="surface-card rounded-2xl max-w-lg w-full shadow-2xl flex flex-col max-h-[80vh] overflow-hidden">
-      <div class="p-4 border-b border-theme flex items-center justify-between gap-2">
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg surface-subtle flex-1">
+  <!-- Modal Daftar Surah, Juz 1-30 & Bookmark -->
+  <div id="modal-surah-picker" class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-3 sm:p-6 pt-10 sm:pt-14">
+    <div class="surface-card rounded-2xl max-w-lg w-full shadow-2xl flex flex-col max-h-[82vh] overflow-hidden">
+      <div class="p-3.5 border-b border-theme flex items-center justify-between gap-2">
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-lg surface-subtle flex-1">
           <button id="tab-surah" type="button"
             class="py-1.5 text-xs font-semibold rounded-md transition pill-active">
-            Daftar Surah
+            Surah (114)
+          </button>
+          <button id="tab-juz" type="button"
+            class="py-1.5 text-xs font-semibold rounded-md transition text-secondary">
+            Juz (1–30)
           </button>
           <button id="tab-bookmarks" type="button"
             class="py-1.5 text-xs font-semibold rounded-md transition text-secondary">
@@ -544,9 +757,28 @@
         <div class="p-3 space-y-2 border-b border-theme">
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="input-search-surah" type="text" placeholder="Cari surah (contoh: Yasin, Al-Kahfi, 36)..."
+            <input id="input-search-surah" type="text" placeholder="Cari surah (Yasin, 36) atau lompat ayat (2:255)..."
               class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-theme surface-subtle focus:outline-none focus:ring-2 focus:ring-emerald-600/40" />
           </div>
+
+          <!-- Quick Jump Surah:Ayat Banner -->
+          <button id="btn-quick-jump-ref" type="button"
+            class="hidden w-full py-2 px-3 rounded-xl text-xs font-bold btn-accent flex items-center justify-between">
+            <span id="quick-jump-ref-label">Lompat ke QS. 2:255</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+
+          <!-- Surah Pilihan Shortcuts -->
+          <div class="flex items-center gap-1 overflow-x-auto pb-0.5" id="surah-pilihan-chips">
+            <span class="text-[10px] font-bold uppercase text-muted shrink-0 mr-0.5">Pilihan:</span>
+            <button data-jump="36:1" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Yasin</button>
+            <button data-jump="18:1" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Al-Kahfi</button>
+            <button data-jump="67:1" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Al-Mulk</button>
+            <button data-jump="56:1" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Al-Waqi'ah</button>
+            <button data-jump="55:1" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Ar-Rahman</button>
+            <button data-jump="2:255" type="button" class="px-2 py-0.5 rounded-full text-[11px] font-semibold surface-tafsir border border-theme shrink-0" style="color: var(--accent-text);">Ayat Kursi</button>
+          </div>
+
           <div class="flex items-center gap-1 overflow-x-auto pb-0.5" id="surah-filter-group">
             <button data-filter="all" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-active shrink-0">Semua</button>
             <button data-filter="Mekah" type="button" class="filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium border pill-inactive shrink-0">Makkiyah</button>
@@ -555,15 +787,14 @@
           </div>
         </div>
 
-        <div id="surah-list" class="flex-1 overflow-y-auto p-2 space-y-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="surah-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
       </div>
 
+      <!-- Juz 1-30 Panel -->
+      <div id="panel-juz" class="hidden flex-1 overflow-y-auto p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 content-start"></div>
+
       <!-- Bookmarks Panel -->
-      <div id="panel-bookmarks" class="hidden flex-1 overflow-y-auto p-3 space-y-2">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="panel-bookmarks" class="hidden flex-1 overflow-y-auto p-3 space-y-2"></div>
     </div>
   </div>
 
@@ -602,7 +833,6 @@
         </button>
       </div>
 
-      <!-- Theme Selector -->
       <div class="space-y-2">
         <label class="text-xs font-semibold text-secondary">Tema Tampilan</label>
         <div class="grid grid-cols-3 gap-2" id="theme-selector">
@@ -618,7 +848,6 @@
         </div>
       </div>
 
-      <!-- Arabic Font Size -->
       <div class="space-y-1.5">
         <div class="flex justify-between text-xs font-semibold text-secondary">
           <label for="range-arabic-size">Ukuran Huruf Arab</label>
@@ -627,7 +856,6 @@
         <input id="range-arabic-size" type="range" min="24" max="48" step="2" value="32" class="w-full accent-emerald-700" />
       </div>
 
-      <!-- Translation / Tafsir Font Size -->
       <div class="space-y-1.5">
         <div class="flex justify-between text-xs font-semibold text-secondary">
           <label for="range-body-size">Ukuran Terjemahan &amp; Tafsir</label>
@@ -636,7 +864,6 @@
         <input id="range-body-size" type="range" min="13" max="20" step="1" value="15" class="w-full accent-emerald-700" />
       </div>
 
-      <!-- Qari Selector -->
       <div class="space-y-1.5">
         <label for="select-qari" class="text-xs font-semibold text-secondary">Pilih Qari (Audio Murottal)</label>
         <select id="select-qari" class="w-full px-3 py-2 text-xs rounded-xl border border-theme surface-subtle focus:outline-none">
@@ -670,16 +897,46 @@
         </button>
       </div>
 
-      <!-- Offline Cache Stats -->
-      <div class="p-3.5 rounded-xl surface-tafsir space-y-2">
+      <!-- Offline Cache Stats + Bulk Download -->
+      <div class="p-3.5 rounded-xl surface-tafsir space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold">Surah Tersimpan di Perangkat</span>
           <span id="offline-cache-count" class="text-xs font-bold px-2 py-0.5 rounded-full btn-accent">2 Surah</span>
         </div>
         <p class="text-xs text-secondary leading-relaxed">
-          Surah yang Anda buka atau simpan dengan tombol <strong>Simpan Offline</strong> akan disimpan secara lokal (beserta terjemahan &amp; tafsirnya) agar tetap bisa dibaca saat tidak ada koneksi internet.
+          Unduh kumpulan surah sekali klik beserta terjemahan &amp; tafsirnya agar siap dibaca kapan saja tanpa sinyal internet.
         </p>
-        <div class="flex flex-wrap gap-2 pt-1">
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-bulk-pilihan" type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Unduh 5 Surah Pilihan</span>
+          </button>
+          <button id="btn-bulk-juz30" type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-theme surface-card hover:opacity-90 transition">
+            <i data-lucide="layers" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
+            <span>Unduh Juz 30 (37 Surah)</span>
+          </button>
+        </div>
+
+        <!-- Bulk Download Progress -->
+        <div id="bulk-progress-wrap" class="hidden space-y-1">
+          <div class="flex justify-between text-[11px] font-semibold">
+            <span id="bulk-progress-label">Mengunduh...</span>
+            <span id="bulk-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full surface-subtle overflow-hidden">
+            <div id="bulk-progress-bar" class="h-full transition-all duration-150" style="width: 0%; background: var(--accent);"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1 border-t border-theme">
+          <button id="btn-check-update" type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-theme surface-card hover:opacity-90 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
+            <span>Cek Pembaruan Aplikasi</span>
+          </button>
           <button id="btn-clear-cache" type="button"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-500/40 text-red-600 hover:bg-red-500/10 transition">
             Bersihkan Cache Surah
@@ -689,10 +946,7 @@
 
       <!-- Export PWA Deployment Files -->
       <div class="p-3.5 rounded-xl border border-theme surface-subtle space-y-2.5">
-        <div class="text-xs font-bold">Pasang sebagai Aplikasi Penuh (Self-Host PWA)</div>
-        <p class="text-xs text-secondary leading-relaxed">
-          Aplikasi ini sudah menyertakan Web App Manifest dinamis. Untuk memasangnya di layar utama ponsel (Android/iOS) melalui hosting HTTPS (GitHub Pages, Netlify, atau Vercel), unduh dua file pendamping PWA berikut dan letakkan di folder yang sama dengan file HTML ini:
-        </p>
+        <div class="text-xs font-bold">File Pendamping PWA (Hosting HTTPS)</div>
         <div class="flex flex-wrap gap-2">
           <button id="btn-download-manifest" type="button"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent">
@@ -702,7 +956,7 @@
           <button id="btn-download-sw" type="button"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-theme surface-card hover:opacity-90">
             <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
-            Unduh sw.js (Service Worker)
+            Unduh sw.js
           </button>
         </div>
       </div>
@@ -715,7 +969,7 @@
     </div>
   </div>
 
-  <!-- Floating Ayat Action Sheet (Muncul langsung saat ayat diklik, tanpa perlu scroll ke akhir surah) -->
+  <!-- Floating Ayat Action Sheet (Muncul langsung saat ayat diklik) -->
   <div id="ayat-action-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-black/45 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div id="ayat-action-sheet" class="surface-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border-t sm:border border-theme max-h-[82vh] flex flex-col overflow-hidden">
       <div class="px-5 pt-4 pb-3 border-b border-theme flex items-center justify-between gap-2">
@@ -730,14 +984,12 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
-        <!-- Primary Action: Tandai Terakhir Dibaca -->
         <button id="btn-sheet-last-read" type="button"
           class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold btn-accent shadow-sm flex items-center justify-center gap-2 transition">
           <i data-lucide="book-marked" class="w-4 h-4"></i>
           <span id="sheet-last-read-label">Tandai sebagai Terakhir Dibaca</span>
         </button>
 
-        <!-- Secondary Actions Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button id="btn-sheet-bookmark" type="button"
             class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-semibold border border-theme surface-subtle hover:opacity-90 transition">
@@ -764,20 +1016,17 @@
           </button>
         </div>
 
-        <!-- Inline Translation Box inside Sheet -->
         <div id="sheet-trans-box" class="hidden p-3.5 rounded-xl surface-subtle border border-theme space-y-1.5">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-text);">Terjemahan</div>
           <p id="sheet-latin-text" class="text-xs italic leading-relaxed" style="color: var(--accent-text);"></p>
           <p id="sheet-trans-text" class="text-xs sm:text-sm text-secondary leading-relaxed"></p>
         </div>
 
-        <!-- Inline Tafsir Box inside Sheet -->
         <div id="sheet-tafsir-box" class="hidden p-3.5 rounded-xl surface-tafsir space-y-1.5">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-text);">Tafsir Kemenag</div>
           <div id="sheet-tafsir-text" class="text-xs sm:text-sm text-secondary leading-relaxed text-justify"></div>
         </div>
 
-        <!-- Copy Button -->
         <div class="pt-1 flex justify-end">
           <button id="btn-sheet-copy" type="button"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-emerald-700 hover:bg-black/5 transition">
@@ -798,7 +1047,7 @@
       'use strict';
 
       // ============================================================
-      // 1. CONSTANTS & GROUNDED FALLBACK DATA (OFFLINE READY)
+      // 1. CONSTANTS, JUZ 1-30 INDEX, DZIKIR & FALLBACK DATA
       // ============================================================
       const STORAGE_KEYS = {
         SETTINGS: 'alquran_pwa_settings_v1',
@@ -806,7 +1055,10 @@
         LAST_READ: 'alquran_pwa_lastread_v1',
         SURAH_LIST: 'alquran_pwa_surahlist_v1',
         SURAH_PREFIX: 'alquran_pwa_surah_',
-        TAFSIR_PREFIX: 'alquran_pwa_tafsir_'
+        TAFSIR_PREFIX: 'alquran_pwa_tafsir_',
+        SHOLAT_CITY: 'muslim_hanaut_sholat_city_v1',
+        SHOLAT_CACHE: 'muslim_hanaut_sholat_cache_v1',
+        TASBIH: 'muslim_hanaut_tasbih_v1'
       };
 
       const QARI_NAMES = {
@@ -816,6 +1068,136 @@
         '04': 'Ibrahim Al-Dossari',
         '05': 'Misyari Rasyid Al-Afasy',
         '06': 'Yasser Al-Dosari'
+      };
+
+      // Standard 30-Juz start mapping (Surah & Ayat)
+      const JUZ_LIST = [
+        { juz: 1, surah: 1, ayat: 1, label: 'Al-Fatihah 1' },
+        { juz: 2, surah: 2, ayat: 142, label: 'Al-Baqarah 142' },
+        { juz: 3, surah: 2, ayat: 253, label: 'Al-Baqarah 253' },
+        { juz: 4, surah: 3, ayat: 93, label: 'Ali \'Imran 93' },
+        { juz: 5, surah: 4, ayat: 24, label: 'An-Nisa\' 24' },
+        { juz: 6, surah: 4, ayat: 148, label: 'An-Nisa\' 148' },
+        { juz: 7, surah: 5, ayat: 82, label: 'Al-Ma\'idah 82' },
+        { juz: 8, surah: 6, ayat: 111, label: 'Al-An\'am 111' },
+        { juz: 9, surah: 7, ayat: 88, label: 'Al-A\'raf 88' },
+        { juz: 10, surah: 8, ayat: 41, label: 'Al-Anfal 41' },
+        { juz: 11, surah: 9, ayat: 93, label: 'At-Taubah 93' },
+        { juz: 12, surah: 11, ayat: 6, label: 'Hud 6' },
+        { juz: 13, surah: 12, ayat: 53, label: 'Yusuf 53' },
+        { juz: 14, surah: 15, ayat: 1, label: 'Al-Hijr 1' },
+        { juz: 15, surah: 17, ayat: 1, label: 'Al-Isra\' 1' },
+        { juz: 16, surah: 18, ayat: 75, label: 'Al-Kahfi 75' },
+        { juz: 17, surah: 21, ayat: 1, label: 'Al-Anbiya\' 1' },
+        { juz: 18, surah: 23, ayat: 1, label: 'Al-Mu\'minun 1' },
+        { juz: 19, surah: 25, ayat: 21, label: 'Al-Furqan 21' },
+        { juz: 20, surah: 27, ayat: 56, label: 'An-Naml 56' },
+        { juz: 21, surah: 29, ayat: 46, label: 'Al-\'Ankabut 46' },
+        { juz: 22, surah: 33, ayat: 31, label: 'Al-Ahzab 31' },
+        { juz: 23, surah: 36, ayat: 28, label: 'Yasin 28' },
+        { juz: 24, surah: 39, ayat: 32, label: 'Az-Zumar 32' },
+        { juz: 25, surah: 41, ayat: 47, label: 'Fussilat 47' },
+        { juz: 26, surah: 46, ayat: 1, label: 'Al-Ahqaf 1' },
+        { juz: 27, surah: 51, ayat: 31, label: 'Az-Zariyat 31' },
+        { juz: 28, surah: 58, ayat: 1, label: 'Al-Mujadalah 1' },
+        { juz: 29, surah: 67, ayat: 1, label: 'Al-Mulk 1' },
+        { juz: 30, surah: 78, ayat: 1, label: 'An-Naba\' 1' }
+      ];
+
+      // Curated Dzikir Pagi & Petang
+      const DZIKIR_DATA = {
+        pagi: [
+          {
+            id: 'p1',
+            title: 'Ayat Kursi (QS. Al-Baqarah: 255)',
+            target: 1,
+            arab: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+            latin: 'Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta\'khużuhū sinatuw wa lā naum...',
+            arti: 'Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus makhluk-Nya, tidak mengantuk dan tidak tidur...'
+          },
+          {
+            id: 'p2',
+            title: 'Sayyidul Istighfar',
+            target: 1,
+            arab: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+            latin: 'Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa anā \'abduka, wa anā \'alā \'ahdika wa wa\'dika mastaṭa\'tu, a\'ūżu bika min syarri mā ṣana\'tu, abū\'u laka bini\'matika \'alayya wa abū\'u biżambī fagfir lī fa innahū lā yagfiruż-żunūba illā anta.',
+            arti: 'Ya Allah, Engkau adalah Tuhanku, tidak ada tuhan yang berhak disembah selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu... ampunilah aku, sesungguhnya tidak ada yang mengampuni dosa selain Engkau.'
+          },
+          {
+            id: 'p3',
+            title: 'Dzikir Memasuki Pagi',
+            target: 1,
+            arab: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+            latin: 'Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa \'alā kulli syai\'in qadīr.',
+            arti: 'Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya.'
+          },
+          {
+            id: 'p4',
+            title: 'Dzikir Perlindungan',
+            target: 3,
+            arab: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+            latin: 'Bismillāhillażī lā yaḍurru ma\'asmihī syai\'un fil-arḍi wa lā fis-samā\'i wa huwas-samī\'ul-\'alīm.',
+            arti: 'Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya, Dialah Yang Maha Mendengar lagi Maha Mengetahui.'
+          },
+          {
+            id: 'p5',
+            title: 'Keridhaan kepada Allah, Islam & Nabi',
+            target: 3,
+            arab: 'رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا',
+            latin: 'Raḍītu billāhi rabbā, wa bil-islāmi dīnā, wa bi Muḥammadin ṣallallāhu \'alaihi wa sallama nabiyyā.',
+            arti: 'Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad shallallahu \'alaihi wa sallam sebagai nabiku.'
+          },
+          {
+            id: 'p6',
+            title: 'Tasbih & Tahmid',
+            target: 100,
+            arab: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+            latin: 'Subḥānallāhi wa biḥamdih.',
+            arti: 'Maha Suci Allah dan segala puji bagi-Nya.'
+          }
+        ],
+        petang: [
+          {
+            id: 's1',
+            title: 'Ayat Kursi (QS. Al-Baqarah: 255)',
+            target: 1,
+            arab: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+            latin: 'Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta\'khużuhū sinatuw wa lā naum...',
+            arti: 'Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus makhluk-Nya...'
+          },
+          {
+            id: 's2',
+            title: 'Dzikir Memasuki Petang',
+            target: 1,
+            arab: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+            latin: 'Amsainā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa \'alā kulli syai\'in qadīr.',
+            arti: 'Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada tuhan selain Allah Yang Maha Esa.'
+          },
+          {
+            id: 's3',
+            title: 'Perlindungan di Waktu Petang',
+            target: 3,
+            arab: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+            latin: 'A\'ūżu bikalimātillāhit-tāmmāti min syarri mā khalaq.',
+            arti: 'Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang diciptakan-Nya.'
+          },
+          {
+            id: 's4',
+            title: 'Dzikir Perlindungan',
+            target: 3,
+            arab: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+            latin: 'Bismillāhillażī lā yaḍurru ma\'asmihī syai\'un fil-arḍi wa lā fis-samā\'i wa huwas-samī\'ul-\'alīm.',
+            arti: 'Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya, Dialah Yang Maha Mendengar lagi Maha Mengetahui.'
+          },
+          {
+            id: 's5',
+            title: 'Tasbih & Tahmid',
+            target: 100,
+            arab: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+            latin: 'Subḥānallāhi wa biḥamdih.',
+            arti: 'Maha Suci Allah dan segala puji bagi-Nya.'
+          }
+        ]
       };
 
       const FALLBACK_SURAH_DETAILS = {
@@ -878,10 +1260,7 @@
         ]
       };
 
-      const FALLBACK_SURAH_LIST = [
-        FALLBACK_SURAH_DETAILS[1],
-        FALLBACK_SURAH_DETAILS[112]
-      ];
+      const FALLBACK_SURAH_LIST = [FALLBACK_SURAH_DETAILS[1], FALLBACK_SURAH_DETAILS[112]];
 
       // ============================================================
       // 2. SAFE STORAGE HELPERS
@@ -938,10 +1317,19 @@
         qariId: '05'
       };
 
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const savedTasbih = storageGet(STORAGE_KEYS.TASBIH, { count: 0, total: 0, date: todayKey, target: 33 });
+      if (savedTasbih.date !== todayKey) {
+        savedTasbih.total = 0;
+        savedTasbih.date = todayKey;
+      }
+
       const state = {
+        activeView: 'quran',
         surahList: [],
         filterType: 'all',
         searchQuery: '',
+        inSurahSearch: '',
         sidebarTab: 'surah',
         currentSurahNumber: 1,
         currentSurahData: null,
@@ -957,18 +1345,52 @@
         sheetShowTrans: false,
         sheetShowTafsir: false,
         playingKey: null,
-        deferredInstallPrompt: null
+        deferredInstallPrompt: null,
+        swRegistration: null,
+        wakeLockSentinel: null,
+        autoScrollTimer: null,
+        autoScrollActive: false,
+        // Sholat state
+        sholatCity: storageGet(STORAGE_KEYS.SHOLAT_CITY, {
+          mode: 'kota',
+          id: '2008',
+          name: 'KAB. KOTAWARINGIN TIMUR',
+          lat: -2.5315,
+          lon: 112.9496
+        }),
+        allKotaList: [],
+        currentSholatTimes: null,
+        countdownTimer: null,
+        // Dzikir state
+        dzikirPeriod: new Date().getHours() >= 15 ? 'petang' : 'pagi',
+        dzikirCounts: {},
+        // Tasbih state
+        tasbih: savedTasbih
       };
 
       // ============================================================
       // 4. DOM REFERENCES
       // ============================================================
       const els = {
+        pwaInstallGate: document.getElementById('pwa-install-gate'),
+        btnGateInstall: document.getElementById('btn-gate-install'),
+        pwaGateGuideTitle: document.getElementById('pwa-gate-guide-title'),
+        pwaGateGuideSteps: document.getElementById('pwa-gate-guide-steps'),
+        pwaGateStatus: document.getElementById('pwa-gate-status'),
+        btnInstallPwa: document.getElementById('btn-install-pwa'),
+
+        mainNavTabs: document.getElementById('main-nav-tabs'),
+        viewQuran: document.getElementById('view-quran'),
+        viewSholat: document.getElementById('view-sholat'),
+        viewDzikir: document.getElementById('view-dzikir'),
+        viewTasbih: document.getElementById('view-tasbih'),
+
         topReadingMenu: document.getElementById('top-reading-menu'),
         btnToggleTopMenu: document.getElementById('btn-toggle-top-menu'),
         btnCollapseTopMenu: document.getElementById('btn-collapse-top-menu'),
         toggleMenuHeaderIcon: document.getElementById('toggle-menu-header-icon'),
         toggleMenuHeaderLabel: document.getElementById('toggle-menu-header-label'),
+
         modalSurahPicker: document.getElementById('modal-surah-picker'),
         btnOpenSurahPicker: document.getElementById('btn-open-surah-picker'),
         btnCloseSurahPicker: document.getElementById('btn-close-surah-picker'),
@@ -976,21 +1398,33 @@
         currentSurahBtnLabel: document.getElementById('current-surah-btn-label'),
 
         tabSurah: document.getElementById('tab-surah'),
+        tabJuz: document.getElementById('tab-juz'),
         tabBookmarks: document.getElementById('tab-bookmarks'),
         bookmarkCount: document.getElementById('bookmark-count'),
         bookmarkCountModal: document.getElementById('bookmark-count-modal'),
         panelSurah: document.getElementById('panel-surah'),
+        panelJuz: document.getElementById('panel-juz'),
         panelBookmarks: document.getElementById('panel-bookmarks'),
         lastReadBanner: document.getElementById('last-read-banner'),
         lastReadText: document.getElementById('last-read-text'),
         btnJumpLastRead: document.getElementById('btn-jump-last-read'),
         inputSearchSurah: document.getElementById('input-search-surah'),
+        btnQuickJumpRef: document.getElementById('btn-quick-jump-ref'),
+        quickJumpRefLabel: document.getElementById('quick-jump-ref-label'),
+        surahPilihanChips: document.getElementById('surah-pilihan-chips'),
         surahFilterGroup: document.getElementById('surah-filter-group'),
         surahList: document.getElementById('surah-list'),
 
         toggleTranslation: document.getElementById('toggle-translation'),
         toggleTafsirAll: document.getElementById('toggle-tafsir-all'),
         toggleLatin: document.getElementById('toggle-latin'),
+        btnWakeLock: document.getElementById('btn-wake-lock'),
+        btnAutoScroll: document.getElementById('btn-auto-scroll'),
+        autoScrollLabel: document.getElementById('auto-scroll-label'),
+        selectScrollSpeed: document.getElementById('select-scroll-speed'),
+        inputSearchInSurah: document.getElementById('input-search-in-surah'),
+        btnClearInSurah: document.getElementById('btn-clear-in-surah'),
+        inSurahMatchCount: document.getElementById('in-surah-match-count'),
         btnFontDec: document.getElementById('btn-font-dec'),
         btnFontInc: document.getElementById('btn-font-inc'),
         fontSizeBadge: document.getElementById('font-size-badge'),
@@ -1023,6 +1457,38 @@
         prevSurahLabel: document.getElementById('prev-surah-label'),
         nextSurahLabel: document.getElementById('next-surah-label'),
 
+        // Sholat DOM
+        sholatLocationName: document.getElementById('sholat-location-name'),
+        sholatDateLabel: document.getElementById('sholat-date-label'),
+        sholatNextName: document.getElementById('sholat-next-name'),
+        sholatCountdown: document.getElementById('sholat-countdown'),
+        btnSholatGps: document.getElementById('btn-sholat-gps'),
+        btnSholatRefresh: document.getElementById('btn-sholat-refresh'),
+        sholatSourceBadge: document.getElementById('sholat-source-badge'),
+        sholatPresetCities: document.getElementById('sholat-preset-cities'),
+        inputSearchKota: document.getElementById('input-search-kota'),
+        kotaSearchResults: document.getElementById('kota-search-results'),
+        sholatTimesGrid: document.getElementById('sholat-times-grid'),
+
+        // Dzikir DOM
+        btnDzikirPagi: document.getElementById('btn-dzikir-pagi'),
+        btnDzikirPetang: document.getElementById('btn-dzikir-petang'),
+        btnResetDzikir: document.getElementById('btn-reset-dzikir'),
+        dzikirList: document.getElementById('dzikir-list'),
+
+        // Tasbih DOM
+        tasbihPhraseGroup: document.getElementById('tasbih-phrase-group'),
+        tasbihArabic: document.getElementById('tasbih-arabic'),
+        tasbihMeaning: document.getElementById('tasbih-meaning'),
+        btnTasbihTap: document.getElementById('btn-tasbih-tap'),
+        tasbihCount: document.getElementById('tasbih-count'),
+        tasbihTargetDisplay: document.getElementById('tasbih-target-display'),
+        tasbihProgressBar: document.getElementById('tasbih-progress-bar'),
+        selectTasbihTarget: document.getElementById('select-tasbih-target'),
+        tasbihTotalToday: document.getElementById('tasbih-total-today'),
+        btnTasbihReset: document.getElementById('btn-tasbih-reset'),
+
+        // Audio DOM
         audioBar: document.getElementById('audio-bar'),
         audioEl: document.getElementById('quran-audio'),
         btnAudioPlayPause: document.getElementById('btn-audio-playpause'),
@@ -1032,6 +1498,7 @@
         audioTime: document.getElementById('audio-time'),
         btnAudioClose: document.getElementById('btn-audio-close'),
 
+        // Settings Modal
         modalSettings: document.getElementById('modal-settings'),
         btnOpenSettings: document.getElementById('btn-open-settings'),
         btnCloseSettings: document.getElementById('btn-close-settings'),
@@ -1043,23 +1510,24 @@
         labelBodySize: document.getElementById('label-body-size'),
         selectQari: document.getElementById('select-qari'),
 
+        // PWA Modal
         modalPwa: document.getElementById('modal-pwa'),
-        pwaInstallGate: document.getElementById('pwa-install-gate'),
-        btnGateInstall: document.getElementById('btn-gate-install'),
-        pwaGateGuideTitle: document.getElementById('pwa-gate-guide-title'),
-        pwaGateGuideSteps: document.getElementById('pwa-gate-guide-steps'),
-        pwaGateStatus: document.getElementById('pwa-gate-status'),
-        btnInstallPwa: document.getElementById('btn-install-pwa'),
         btnOpenPwaModal: document.getElementById('btn-open-pwa-modal'),
         btnClosePwa: document.getElementById('btn-close-pwa'),
         btnDonePwa: document.getElementById('btn-done-pwa'),
         offlineCacheCount: document.getElementById('offline-cache-count'),
+        btnBulkPilihan: document.getElementById('btn-bulk-pilihan'),
+        btnBulkJuz30: document.getElementById('btn-bulk-juz30'),
+        bulkProgressWrap: document.getElementById('bulk-progress-wrap'),
+        bulkProgressLabel: document.getElementById('bulk-progress-label'),
+        bulkProgressPct: document.getElementById('bulk-progress-pct'),
+        bulkProgressBar: document.getElementById('bulk-progress-bar'),
+        btnCheckUpdate: document.getElementById('btn-check-update'),
         btnClearCache: document.getElementById('btn-clear-cache'),
         btnDownloadManifest: document.getElementById('btn-download-manifest'),
         btnDownloadSw: document.getElementById('btn-download-sw'),
 
-        networkDot: document.getElementById('network-dot'),
-        networkLabel: document.getElementById('network-label'),
+        // Ayat Sheet
         ayatSheetBackdrop: document.getElementById('ayat-action-sheet-backdrop'),
         btnCloseAyatSheet: document.getElementById('btn-close-ayat-sheet'),
         sheetAyatBadge: document.getElementById('sheet-ayat-badge'),
@@ -1079,6 +1547,9 @@
         sheetTafsirBox: document.getElementById('sheet-tafsir-box'),
         sheetTafsirText: document.getElementById('sheet-tafsir-text'),
         btnSheetCopy: document.getElementById('btn-sheet-copy'),
+
+        networkDot: document.getElementById('network-dot'),
+        networkLabel: document.getElementById('network-label'),
         toast: document.getElementById('toast')
       };
 
@@ -1094,7 +1565,7 @@
         toastTimer = setTimeout(() => {
           els.toast.classList.remove('opacity-100');
           els.toast.classList.add('opacity-0');
-        }, 2600);
+        }, 2800);
       }
 
       function toArabicDigits(num) {
@@ -1157,7 +1628,7 @@
       }
 
       // ============================================================
-      // 6. PWA MANIFEST, SERVICE WORKER & DOWNLOAD HELPERS
+      // 6. PWA MANIFEST, SERVICE WORKER & MANDATORY GATE
       // ============================================================
       const PWA_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F5132"/><circle cx="256" cy="256" r="176" fill="none" stroke="#D4AF37" stroke-width="10" opacity="0.55"/><path d="M288 144a112 112 0 1 0 85 184 90 90 0 1 1-85-184z" fill="#FAF8F3"/><polygon points="330,165 341,192 368,192 346,208 354,235 330,219 306,235 314,208 292,192 319,192" fill="#D4AF37"/></svg>`;
       const PWA_ICON_DATA_URI = 'data:image/svg+xml;base64,' + btoa(PWA_ICON_SVG);
@@ -1166,23 +1637,25 @@
         return {
           name: "Muslim Hanaut",
           short_name: "Muslim Hanaut",
-          description: "Aplikasi web PWA membaca Al-Qur'an 114 surah lengkap dengan terjemahan Bahasa Indonesia dan tafsir Kemenag.",
-          start_url: "./",
+          description: "Aplikasi PWA Muslim Hanaut: Al-Qur'an 114 surah dengan terjemahan & tafsir Kemenag, Jadwal Sholat Kemenag RI, Dzikir Pagi & Petang, serta Tasbih Digital.",
+          start_url: "./index.html",
+          scope: "./",
           display: "standalone",
           orientation: "portrait-primary",
           background_color: "#FAF8F3",
           theme_color: "#0F5132",
           lang: "id",
           icons: [
-            { src: PWA_ICON_DATA_URI, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: PWA_ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
+            { src: PWA_ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
           ]
         };
       }
 
       function buildServiceWorkerSource() {
-        return `const CACHE_NAME = 'muslim-hanaut-pwa-v2';
-const APP_SHELL = ['./', './alquran_pwa.html', './manifest.json'];
+        return `const CACHE_NAME = 'muslim-hanaut-pwa-v3';
+const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -1201,10 +1674,10 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
 
-  if (url.hostname === 'equran.id') {
+  if (url.hostname === 'equran.id' || url.hostname === 'api.myquran.com' || url.hostname === 'api.aladhan.com') {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(event.request).then((cached) => {
@@ -1215,6 +1688,20 @@ self.addEventListener('fetch', (event) => {
           return cached || networkFetch;
         })
       )
+    );
+    return;
+  }
+
+  const isHtmlNav = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(event.request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
@@ -1238,6 +1725,7 @@ self.addEventListener('fetch', (event) => {
         try {
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
             navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+              state.swRegistration = reg;
               reg.update().catch(() => {});
             }).catch(() => {});
             let swReloaded = false;
@@ -1288,7 +1776,7 @@ self.addEventListener('fetch', (event) => {
         if (window.matchMedia) {
           try {
             window.matchMedia('(display-mode: standalone)').addEventListener('change', updatePWAGateVisibility);
-          } catch (e) { /* ignore older browsers */ }
+          } catch (e) { /* ignore */ }
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -1348,7 +1836,48 @@ self.addEventListener('fetch', (event) => {
       }
 
       // ============================================================
-      // 7. THEME & SETTINGS MANAGEMENT
+      // 7. VIEW SWITCHER (AL-QUR'AN / SHOLAT / DZIKIR / TASBIH)
+      // ============================================================
+      function switchMainView(viewName) {
+        state.activeView = viewName;
+        stopAutoScroll();
+
+        els.viewQuran.classList.toggle('hidden', viewName !== 'quran');
+        els.viewSholat.classList.toggle('hidden', viewName !== 'sholat');
+        els.viewDzikir.classList.toggle('hidden', viewName !== 'dzikir');
+        els.viewTasbih.classList.toggle('hidden', viewName !== 'tasbih');
+
+        // Show menu toggle button in header only on Quran view
+        els.btnToggleTopMenu.classList.toggle('hidden', viewName !== 'quran');
+
+        els.mainNavTabs.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-nav-view') === viewName;
+          btn.classList.toggle('pill-active', active);
+          btn.classList.toggle('text-secondary', !active);
+          btn.classList.toggle('hover:bg-black/5', !active);
+        });
+
+        if (viewName === 'sholat') {
+          loadSholatSchedule();
+          loadAllKotaList();
+        } else if (viewName === 'dzikir') {
+          renderDzikirList();
+        } else if (viewName === 'tasbih') {
+          renderTasbihUI();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshIcons();
+      }
+
+      els.mainNavTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-nav-view]');
+        if (!btn) return;
+        switchMainView(btn.getAttribute('data-nav-view'));
+      });
+
+      // ============================================================
+      // 8. THEME, WAKE LOCK, AUTO-SCROLL & SETTINGS
       // ============================================================
       function applySettingsToDOM() {
         const s = state.settings;
@@ -1399,8 +1928,69 @@ self.addEventListener('fetch', (event) => {
         storageSet(STORAGE_KEYS.SETTINGS, state.settings);
       }
 
+      async function toggleWakeLock() {
+        if (state.wakeLockSentinel) {
+          try { await state.wakeLockSentinel.release(); } catch (e) { /* ignore */ }
+          state.wakeLockSentinel = null;
+          setPillState(els.btnWakeLock, false);
+          showToast('Layar tetap menyala dimatikan');
+          return;
+        }
+        if ('wakeLock' in navigator && navigator.wakeLock.request) {
+          try {
+            state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+            setPillState(els.btnWakeLock, true);
+            showToast('Layar dijaga tetap menyala saat mengaji');
+            state.wakeLockSentinel.addEventListener('release', () => {
+              state.wakeLockSentinel = null;
+              setPillState(els.btnWakeLock, false);
+            });
+          } catch (e) {
+            showToast('Perangkat tidak mengizinkan Wake Lock saat ini');
+          }
+        } else {
+          showToast('Browser ini belum mendukung fitur Layar Tetap Menyala');
+        }
+      }
+
+      function startAutoScroll() {
+        stopAutoScroll();
+        state.autoScrollActive = true;
+        setPillState(els.btnAutoScroll, true);
+        els.selectScrollSpeed.classList.remove('hidden');
+        els.autoScrollLabel.textContent = 'Stop Scroll';
+
+        const speedPx = Number(els.selectScrollSpeed.value) || 2;
+        state.autoScrollTimer = setInterval(() => {
+          window.scrollBy(0, speedPx);
+          if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) {
+            stopAutoScroll();
+          }
+        }, 55);
+      }
+
+      function stopAutoScroll() {
+        if (state.autoScrollTimer) {
+          clearInterval(state.autoScrollTimer);
+          state.autoScrollTimer = null;
+        }
+        state.autoScrollActive = false;
+        setPillState(els.btnAutoScroll, false);
+        els.selectScrollSpeed.classList.add('hidden');
+        els.autoScrollLabel.textContent = 'Auto-Scroll';
+      }
+
+      els.btnWakeLock.addEventListener('click', toggleWakeLock);
+      els.btnAutoScroll.addEventListener('click', () => {
+        if (state.autoScrollActive) stopAutoScroll();
+        else startAutoScroll();
+      });
+      els.selectScrollSpeed.addEventListener('change', () => {
+        if (state.autoScrollActive) startAutoScroll();
+      });
+
       // ============================================================
-      // 8. DATA FETCHING (EQURAN.ID API V2 + OFFLINE CACHE)
+      // 9. QURAN DATA FETCHING & BULK OFFLINE DOWNLOAD
       // ============================================================
       async function fetchSurahList() {
         const cached = storageGet(STORAGE_KEYS.SURAH_LIST, null);
@@ -1428,10 +2018,15 @@ self.addEventListener('fetch', (event) => {
       }
 
       async function loadSurah(surahNumber, scrollToAyat) {
+        stopAutoScroll();
         state.currentSurahNumber = Number(surahNumber);
         state.perAyatTranslationOverride = {};
         state.perAyatTafsirOpen = {};
         state.selectedMushafAyat = scrollToAyat || null;
+        state.inSurahSearch = '';
+        els.inputSearchInSurah.value = '';
+        els.btnClearInSurah.classList.add('hidden');
+        els.inSurahMatchCount.classList.add('hidden');
         state.currentTafsirMap = {};
         state.tafsirLoadedFor = null;
 
@@ -1521,6 +2116,52 @@ self.addEventListener('fetch', (event) => {
         }
       }
 
+      async function bulkDownloadSurahs(surahNumbers, label) {
+        if (!navigator.onLine) {
+          showToast('Hubungkan ke internet terlebih dahulu untuk mengunduh surah');
+          return;
+        }
+        els.bulkProgressWrap.classList.remove('hidden');
+        els.btnBulkPilihan.disabled = true;
+        els.btnBulkJuz30.disabled = true;
+
+        let done = 0;
+        let successCount = 0;
+        const total = surahNumbers.length;
+
+        for (const num of surahNumbers) {
+          els.bulkProgressLabel.textContent = `Mengunduh ${label} (${done + 1}/${total})...`;
+          try {
+            const [sRes, tRes] = await Promise.all([
+              fetch('https://equran.id/api/v2/surat/' + num),
+              fetch('https://equran.id/api/v2/tafsir/' + num)
+            ]);
+            if (sRes.ok) {
+              const sJson = await sRes.json();
+              if (sJson && sJson.data) storageSet(STORAGE_KEYS.SURAH_PREFIX + num, sJson.data);
+            }
+            if (tRes.ok) {
+              const tJson = await tRes.json();
+              if (tJson && tJson.data && Array.isArray(tJson.data.tafsir)) {
+                storageSet(STORAGE_KEYS.TAFSIR_PREFIX + num, tJson.data.tafsir);
+              }
+            }
+            successCount++;
+          } catch (e) { /* continue */ }
+          done++;
+          const pct = Math.round((done / total) * 100);
+          els.bulkProgressPct.textContent = pct + '%';
+          els.bulkProgressBar.style.width = pct + '%';
+        }
+
+        els.btnBulkPilihan.disabled = false;
+        els.btnBulkJuz30.disabled = false;
+        updateOfflineCacheCount();
+        updateOfflineButtonState();
+        renderSurahList();
+        showToast(`${successCount} dari ${total} surah (${label}) berhasil disimpan offline!`);
+      }
+
       function populateTafsirMap(surahNumber, tafsirArray) {
         if (state.currentSurahNumber !== Number(surahNumber)) return;
         const map = {};
@@ -1551,11 +2192,42 @@ self.addEventListener('fetch', (event) => {
       }
 
       // ============================================================
-      // 9. RENDERING FUNCTIONS
+      // 10. QURAN RENDERING FUNCTIONS
       // ============================================================
+      function renderJuzList() {
+        els.panelJuz.innerHTML = JUZ_LIST.map(item => `
+          <button type="button" data-juz-jump="${item.surah}:${item.ayat}"
+            class="text-left p-3 rounded-xl border border-theme surface-subtle hover:border-emerald-600/50 transition flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg btn-accent text-xs font-bold flex items-center justify-center shrink-0">
+              ${item.juz}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold">Juz ${item.juz}</div>
+              <div class="text-[11px] text-muted truncate">Mulai: ${escapeHtml(item.label)}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+
       function renderSurahList() {
         const cachedSet = getCachedSurahNumbers();
         const q = state.searchQuery.trim().toLowerCase();
+
+        // Check surah:ayat direct jump format (e.g. "2:255")
+        const refMatch = q.match(/^(\d{1,3})\s*[:.\s]\s*(\d{1,3})$/);
+        if (refMatch) {
+          const sNum = Number(refMatch[1]);
+          const aNum = Number(refMatch[2]);
+          if (sNum >= 1 && sNum <= 114 && aNum >= 1) {
+            els.btnQuickJumpRef.classList.remove('hidden');
+            els.btnQuickJumpRef.setAttribute('data-jump-target', `${sNum}:${aNum}`);
+            els.quickJumpRefLabel.textContent = `Lompat langsung ke QS. Surah ${sNum} : Ayat ${aNum}`;
+          } else {
+            els.btnQuickJumpRef.classList.add('hidden');
+          }
+        } else {
+          els.btnQuickJumpRef.classList.add('hidden');
+        }
 
         const filtered = state.surahList.filter(s => {
           if (state.filterType === 'Mekah' && s.tempatTurun !== 'Mekah') return false;
@@ -1607,7 +2279,7 @@ self.addEventListener('fetch', (event) => {
           els.panelBookmarks.innerHTML = `
             <div class="p-6 text-center space-y-2">
               <i data-lucide="bookmark" class="w-8 h-8 mx-auto text-muted opacity-50"></i>
-              <p class="text-xs text-muted">Belum ada ayat yang ditandai. Klik ikon bookmark pada ayat mana saja untuk menyimpannya di sini.</p>
+              <p class="text-xs text-muted">Belum ada ayat yang ditandai. Ketuk ayat mana saja lalu pilih Bookmark untuk menyimpannya di sini.</p>
             </div>
           `;
           refreshIcons();
@@ -1700,6 +2372,7 @@ self.addEventListener('fetch', (event) => {
       }
 
       function isPureMushafMode(surah) {
+        if (state.inSurahSearch.trim().length > 0) return false;
         if (state.settings.showTranslation || state.settings.showLatin || state.settings.showTafsirAll) {
           return false;
         }
@@ -1712,10 +2385,31 @@ self.addEventListener('fetch', (event) => {
 
       function renderAyatList(surah) {
         const sNum = surah.nomor;
+        const keyword = state.inSurahSearch.trim().toLowerCase();
 
-        // Mode 1: Pure Continuous Inline Mushaf (when Terjemahan, Latin, & Tafsir are hidden)
+        const ayatList = keyword
+          ? surah.ayat.filter(a =>
+              (a.teksIndonesia && a.teksIndonesia.toLowerCase().includes(keyword)) ||
+              (a.teksLatin && a.teksLatin.toLowerCase().includes(keyword)) ||
+              String(a.nomorAyat) === keyword
+            )
+          : surah.ayat;
+
+        if (keyword) {
+          els.inSurahMatchCount.classList.remove('hidden');
+          els.inSurahMatchCount.textContent = `${ayatList.length} ayat cocok`;
+        } else {
+          els.inSurahMatchCount.classList.add('hidden');
+        }
+
+        if (ayatList.length === 0) {
+          els.ayatContainer.innerHTML = `<div class="py-10 text-center text-xs text-muted">Tidak ditemukan ayat yang mengandung kata "<strong>${escapeHtml(state.inSurahSearch)}</strong>" pada surah ini.</div>`;
+          return;
+        }
+
+        // Mode 1: Pure Continuous Inline Mushaf
         if (isPureMushafMode(surah)) {
-          const inlineVerses = surah.ayat.map(ayat => {
+          const inlineVerses = ayatList.map(ayat => {
             const aNum = ayat.nomorAyat;
             const isSelected = Number(state.selectedMushafAyat) === Number(aNum);
             const isLast = isLastReadAyat(sNum, aNum);
@@ -1734,22 +2428,21 @@ self.addEventListener('fetch', (event) => {
           return;
         }
 
-        // Mode 2: Continuous Single-Sheet Flow (with Terjemahan / Latin / Tafsir, no separated cards)
-        const html = surah.ayat.map((ayat, index) => {
+        // Mode 2: Continuous Single-Sheet Flow
+        const html = ayatList.map((ayat, index) => {
           const aNum = ayat.nomorAyat;
-          const showTrans = isTranslationVisibleFor(sNum, aNum);
+          const showTrans = keyword ? true : isTranslationVisibleFor(sNum, aNum);
           const showTafsir = isTafsirOpenFor(sNum, aNum);
           const bookmarked = isBookmarked(sNum, aNum);
           const isLast = isLastReadAyat(sNum, aNum);
           const playingThis = state.playingKey === `${sNum}:${aNum}`;
           const tafsirText = state.currentTafsirMap[aNum];
-          const dividerClass = index < surah.ayat.length - 1 ? 'border-b border-theme' : '';
+          const dividerClass = index < ayatList.length - 1 ? 'border-b border-theme' : '';
 
           return `
             <div id="ayat-item-${aNum}" data-ayat-num="${aNum}"
               class="ayat-row py-5 first:pt-1 last:pb-1 ${dividerClass} ${playingThis ? 'is-playing' : ''} ${isLast ? 'is-last-read-row' : ''}">
 
-              <!-- Compact Inline Controls Strip -->
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded-md text-xs font-bold surface-tafsir" style="color: var(--accent-text);">
@@ -1764,7 +2457,6 @@ self.addEventListener('fetch', (event) => {
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1">
-                  <!-- Explicit Save Last Read Button -->
                   <button type="button" data-action="mark-last-read" data-ayat="${aNum}"
                     title="Simpan sebagai ayat terakhir dibaca"
                     class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${isLast ? 'pill-active' : 'pill-inactive'}">
@@ -1772,7 +2464,6 @@ self.addEventListener('fetch', (event) => {
                     <span class="hidden sm:inline">${isLast ? 'Terakhir Dibaca' : 'Tandai Terakhir'}</span>
                   </button>
 
-                  <!-- Toggle Translation per Ayat -->
                   <button type="button" data-action="toggle-ayat-trans" data-ayat="${aNum}"
                     title="${showTrans ? 'Sembunyikan Terjemahan' : 'Tampilkan Terjemahan'}"
                     class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${showTrans ? 'pill-active' : 'pill-inactive'}">
@@ -1780,7 +2471,6 @@ self.addEventListener('fetch', (event) => {
                     <span>Terjemahan</span>
                   </button>
 
-                  <!-- Toggle Tafsir per Ayat -->
                   <button type="button" data-action="toggle-ayat-tafsir" data-ayat="${aNum}"
                     title="${showTafsir ? 'Sembunyikan Tafsir' : 'Tampilkan Tafsir'}"
                     class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${showTafsir ? 'pill-active' : 'pill-inactive'}">
@@ -1788,19 +2478,16 @@ self.addEventListener('fetch', (event) => {
                     <span>Tafsir</span>
                   </button>
 
-                  <!-- Play Audio Ayat -->
                   <button type="button" data-action="play-ayat" data-ayat="${aNum}" title="Putar Audio Ayat"
                     class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
                     <i data-lucide="${playingThis ? 'pause' : 'volume-2'}" class="w-3.5 h-3.5" style="color: var(--accent-text);"></i>
                   </button>
 
-                  <!-- Bookmark Ayat -->
                   <button type="button" data-action="bookmark-ayat" data-ayat="${aNum}" title="${bookmarked ? 'Hapus Bookmark' : 'Tandai Bookmark'}"
                     class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
                     <i data-lucide="bookmark" class="w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}" style="color: ${bookmarked ? 'var(--gold)' : 'var(--text-muted)'};"></i>
                   </button>
 
-                  <!-- Copy Ayat -->
                   <button type="button" data-action="copy-ayat" data-ayat="${aNum}" title="Salin Ayat & Terjemahan"
                     class="p-1.5 rounded-lg border border-theme surface-subtle hover:opacity-85 transition">
                     <i data-lucide="copy" class="w-3.5 h-3.5 text-muted"></i>
@@ -1808,27 +2495,23 @@ self.addEventListener('fetch', (event) => {
                 </div>
               </div>
 
-              <!-- Arabic Verse Text (klik ayat untuk membuka pilihan cepat) -->
               <div data-action="select-mushaf-ayat" data-ayat="${aNum}" title="Klik ayat untuk pilihan cepat" class="font-arabic select-text mb-3 cursor-pointer hover:opacity-90 transition">
                 ${escapeHtml(ayat.teksArab)}
                 <span class="inline-block mr-1.5 text-2xl" style="color: var(--gold);">﴿${toArabicDigits(aNum)}﴾</span>
               </div>
 
-              <!-- Latin Transliteration -->
               ${state.settings.showLatin ? `
                 <p class="text-xs sm:text-sm italic mb-2.5 leading-relaxed" style="color: var(--accent-text);">
                   ${escapeHtml(ayat.teksLatin)}
                 </p>
               ` : ''}
 
-              <!-- Indonesian Translation (Toggleable) -->
               ${showTrans ? `
                 <div class="font-body-dynamic text-secondary">
                   ${escapeHtml(ayat.teksIndonesia)}
                 </div>
               ` : ''}
 
-              <!-- Tafsir Panel (Toggleable) -->
               ${showTafsir ? `
                 <div class="tafsir-panel mt-3.5 p-4 rounded-xl surface-tafsir">
                   <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-theme">
@@ -1855,7 +2538,419 @@ self.addEventListener('fetch', (event) => {
       }
 
       // ============================================================
-      // 10. BOOKMARKS, LAST READ & OFFLINE STORAGE
+      // 11. JADWAL SHOLAT KEMENAG RI (MyQuran API v2 + Aladhan Method 20 + Offline Fallback)
+      // ============================================================
+      function computeOfflineKemenagTimes(dateObj, lat, lon) {
+        // Offline astronomical approximation using Kemenag RI angles (Fajr 20°, Isha 18°, Ashar Shafi'i, +2 min ihtiyati)
+        const rad = Math.PI / 180;
+        const deg = 180 / Math.PI;
+        const tzOffset = -dateObj.getTimezoneOffset() / 60;
+        const start = new Date(dateObj.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((dateObj - start) / 86400000);
+
+        const gamma = (2 * Math.PI / 365) * (dayOfYear - 1);
+        const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+        const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma);
+
+        const solarNoon = 12 + tzOffset - (lon / 15) - (eqTime / 60);
+
+        function hourAngle(altDeg) {
+          const cosH = (Math.sin(altDeg * rad) - Math.sin(lat * rad) * Math.sin(decl)) / (Math.cos(lat * rad) * Math.cos(decl));
+          if (cosH < -1 || cosH > 1) return 0;
+          return Math.acos(cosH) * deg / 15;
+        }
+
+        const subuhH = solarNoon - hourAngle(-20) + (2 / 60);
+        const imsakH = subuhH - (10 / 60);
+        const terbitH = solarNoon - hourAngle(-0.833) - (2 / 60);
+        const dhuhaH = solarNoon - hourAngle(4.5);
+        const dzuhurH = solarNoon + (2 / 60);
+
+        // Shafi'i Asr: shadow factor = 1 + tan(|lat - decl|)
+        const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(lat * rad - decl)))) * deg;
+        const asharH = solarNoon + hourAngle(asrAlt) + (2 / 60);
+        const maghribH = solarNoon + hourAngle(-0.833) + (2 / 60);
+        const isyaH = solarNoon + hourAngle(-18) + (2 / 60);
+
+        function fmtH(h) {
+          const totalMin = Math.round(((h % 24) + 24) % 24 * 60);
+          const hh = Math.floor(totalMin / 60) % 24;
+          const mm = totalMin % 60;
+          return `${hh < 10 ? '0' : ''}${hh}:${mm < 10 ? '0' : ''}${mm}`;
+        }
+
+        return {
+          imsak: fmtH(imsakH),
+          subuh: fmtH(subuhH),
+          terbit: fmtH(terbitH),
+          dhuha: fmtH(dhuhaH),
+          dzuhur: fmtH(dzuhurH),
+          ashar: fmtH(asharH),
+          maghrib: fmtH(maghribH),
+          isya: fmtH(isyaH)
+        };
+      }
+
+      async function loadAllKotaList() {
+        if (state.allKotaList.length > 0) return;
+        try {
+          const res = await fetch('https://api.myquran.com/v2/sholat/kota/semua');
+          if (!res.ok) return;
+          const json = await res.json();
+          if (json && json.status && Array.isArray(json.data)) {
+            state.allKotaList = json.data;
+          }
+        } catch (e) { /* offline fallback uses presets */ }
+      }
+
+      async function loadSholatSchedule() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const isoDate = `${yyyy}-${mm}-${dd}`;
+        const city = state.sholatCity;
+
+        els.sholatLocationName.textContent = city.name;
+        els.sholatDateLabel.textContent = now.toLocaleDateString('id-ID', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+
+        let times = null;
+        let sourceText = 'Bimas Islam Kemenag RI';
+
+        // Try online API first
+        try {
+          if (city.mode === 'gps' && isFinite(city.lat) && isFinite(city.lon)) {
+            const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${city.lat}&longitude=${city.lon}&method=20`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const json = await res.json();
+            if (json && json.data && json.data.timings) {
+              const t = json.data.timings;
+              const clean = v => String(v || '').slice(0, 5);
+              times = {
+                imsak: clean(t.Imsak),
+                subuh: clean(t.Fajr),
+                terbit: clean(t.Sunrise),
+                dhuha: computeOfflineKemenagTimes(now, city.lat, city.lon).dhuha,
+                dzuhur: clean(t.Dhuhr),
+                ashar: clean(t.Asr),
+                maghrib: clean(t.Maghrib),
+                isya: clean(t.Isha)
+              };
+              sourceText = 'Aladhan Method 20 (Kemenag RI • GPS)';
+            }
+          } else {
+            const url = `https://api.myquran.com/v2/sholat/jadwal/${city.id}/${isoDate}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const json = await res.json();
+            if (json && json.status && json.data && json.data.jadwal) {
+              const j = json.data.jadwal;
+              times = {
+                imsak: j.imsak,
+                subuh: j.subuh,
+                terbit: j.terbit,
+                dhuha: j.dhuha,
+                dzuhur: j.dzuhur,
+                ashar: j.ashar,
+                maghrib: j.maghrib,
+                isya: j.isya
+              };
+              sourceText = 'Kemenag RI (MyQuran API v2)';
+            }
+          }
+          if (times) {
+            storageSet(STORAGE_KEYS.SHOLAT_CACHE, { date: isoDate, cityId: city.id, times, sourceText });
+          }
+        } catch (err) {
+          const cached = storageGet(STORAGE_KEYS.SHOLAT_CACHE, null);
+          if (cached && cached.date === isoDate && cached.cityId === city.id && cached.times) {
+            times = cached.times;
+            sourceText = cached.sourceText + ' (Offline Cache)';
+          } else {
+            times = computeOfflineKemenagTimes(now, city.lat || -2.5315, city.lon || 112.9496);
+            sourceText = 'Perhitungan Offline Standar Kemenag RI (20°/18°)';
+          }
+        }
+
+        state.currentSholatTimes = times;
+        els.sholatSourceBadge.textContent = 'Sumber: ' + sourceText;
+        renderSholatGrid(times);
+        startSholatCountdown();
+      }
+
+      function renderSholatGrid(times) {
+        if (!times) return;
+        const items = [
+          { key: 'imsak', label: 'Imsak', icon: 'moon-star' },
+          { key: 'subuh', label: 'Subuh', icon: 'sunrise' },
+          { key: 'terbit', label: 'Terbit', icon: 'sun' },
+          { key: 'dhuha', label: 'Dhuha', icon: 'sun-medium' },
+          { key: 'dzuhur', label: 'Dzuhur', icon: 'sun' },
+          { key: 'ashar', label: 'Ashar', icon: 'cloud-sun' },
+          { key: 'maghrib', label: 'Maghrib', icon: 'sunset' },
+          { key: 'isya', label: 'Isya', icon: 'moon' }
+        ];
+
+        const nextInfo = getNextPrayerInfo(times);
+        els.sholatTimesGrid.innerHTML = items.map(it => {
+          const isNext = nextInfo && nextInfo.key === it.key;
+          return `
+            <div class="rounded-2xl p-4 border transition ${isNext ? 'pill-active shadow-md' : 'surface-card'}">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold ${isNext ? 'text-emerald-100' : 'text-muted'}">${it.label}</span>
+                <i data-lucide="${it.icon}" class="w-4 h-4 ${isNext ? 'text-amber-300' : ''}" style="${isNext ? '' : 'color: var(--accent-text);'}"></i>
+              </div>
+              <div class="text-xl sm:text-2xl font-bold font-mono mt-2">${escapeHtml(times[it.key] || '--:--')}</div>
+              ${isNext ? '<div class="text-[10px] font-semibold uppercase tracking-wider text-amber-200 mt-1">Berikutnya</div>' : ''}
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      function getNextPrayerInfo(times) {
+        const order = [
+          { key: 'subuh', label: 'Subuh' },
+          { key: 'dzuhur', label: 'Dzuhur' },
+          { key: 'ashar', label: 'Ashar' },
+          { key: 'maghrib', label: 'Maghrib' },
+          { key: 'isya', label: 'Isya' }
+        ];
+        const now = new Date();
+        for (const p of order) {
+          const str = times[p.key];
+          if (!str || !str.includes(':')) continue;
+          const [hh, mm] = str.split(':').map(Number);
+          const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+          if (target > now) {
+            return { key: p.key, label: p.label, target };
+          }
+        }
+        // Tomorrow's Subuh
+        const subuhStr = times.subuh || '04:30';
+        const [hh, mm] = subuhStr.split(':').map(Number);
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
+        return { key: 'subuh', label: 'Subuh', target };
+      }
+
+      function startSholatCountdown() {
+        if (state.countdownTimer) clearInterval(state.countdownTimer);
+        function tick() {
+          if (!state.currentSholatTimes) return;
+          const next = getNextPrayerInfo(state.currentSholatTimes);
+          els.sholatNextName.textContent = next.label;
+          const diffSec = Math.max(0, Math.floor((next.target - new Date()) / 1000));
+          const h = Math.floor(diffSec / 3600);
+          const m = Math.floor((diffSec % 3600) / 60);
+          const s = diffSec % 60;
+          els.sholatCountdown.textContent = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+        tick();
+        state.countdownTimer = setInterval(tick, 1000);
+      }
+
+      els.sholatPresetCities.addEventListener('click', (e) => {
+        const btn = e.target.closest('.kota-preset');
+        if (!btn) return;
+        state.sholatCity = {
+          mode: 'kota',
+          id: btn.getAttribute('data-kota-id'),
+          name: btn.getAttribute('data-kota-name'),
+          lat: Number(btn.getAttribute('data-lat')),
+          lon: Number(btn.getAttribute('data-lon'))
+        };
+        storageSet(STORAGE_KEYS.SHOLAT_CITY, state.sholatCity);
+        els.sholatPresetCities.querySelectorAll('.kota-preset').forEach(b => setPillState(b, b === btn));
+        loadSholatSchedule();
+      });
+
+      els.inputSearchKota.addEventListener('input', async (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (q.length < 2) {
+          els.kotaSearchResults.classList.add('hidden');
+          return;
+        }
+        if (state.allKotaList.length === 0) await loadAllKotaList();
+        const matches = state.allKotaList.filter(k => k.lokasi && k.lokasi.toLowerCase().includes(q)).slice(0, 20);
+        if (matches.length === 0) {
+          els.kotaSearchResults.innerHTML = '<div class="p-3 text-xs text-muted">Kota tidak ditemukan. Pastikan perangkat terhubung ke internet.</div>';
+        } else {
+          els.kotaSearchResults.innerHTML = matches.map(k => `
+            <button type="button" data-pick-kota-id="${escapeHtml(k.id)}" data-pick-kota-name="${escapeHtml(k.lokasi)}"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-medium hover:bg-black/5 transition flex items-center justify-between">
+              <span>${escapeHtml(k.lokasi)}</span>
+              <span class="text-[10px] text-muted">ID: ${escapeHtml(k.id)}</span>
+            </button>
+          `).join('');
+        }
+        els.kotaSearchResults.classList.remove('hidden');
+      });
+
+      els.kotaSearchResults.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-kota-id]');
+        if (!btn) return;
+        state.sholatCity = {
+          mode: 'kota',
+          id: btn.getAttribute('data-pick-kota-id'),
+          name: btn.getAttribute('data-pick-kota-name'),
+          lat: -2.5315,
+          lon: 112.9496
+        };
+        storageSet(STORAGE_KEYS.SHOLAT_CITY, state.sholatCity);
+        els.inputSearchKota.value = '';
+        els.kotaSearchResults.classList.add('hidden');
+        els.sholatPresetCities.querySelectorAll('.kota-preset').forEach(b => setPillState(b, false));
+        loadSholatSchedule();
+        showToast(`Lokasi diubah ke ${state.sholatCity.name}`);
+      });
+
+      els.btnSholatGps.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showToast('Perangkat ini tidak mendukung GPS');
+          return;
+        }
+        showToast('Mendeteksi lokasi GPS Anda...');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(4));
+            const lon = Number(pos.coords.longitude.toFixed(4));
+            state.sholatCity = {
+              mode: 'gps',
+              id: 'gps',
+              name: `Lokasi GPS (${lat}, ${lon})`,
+              lat,
+              lon
+            };
+            storageSet(STORAGE_KEYS.SHOLAT_CITY, state.sholatCity);
+            els.sholatPresetCities.querySelectorAll('.kota-preset').forEach(b => setPillState(b, false));
+            loadSholatSchedule();
+            showToast('Jadwal sholat disesuaikan dengan koordinat GPS (Kemenag RI)');
+          },
+          () => showToast('Izin lokasi ditolak. Pilih kota secara manual di bawah.')
+        );
+      });
+
+      els.btnSholatRefresh.addEventListener('click', () => {
+        loadSholatSchedule();
+        showToast('Jadwal sholat diperbarui');
+      });
+
+      // ============================================================
+      // 12. DZIKIR PAGI & PETANG
+      // ============================================================
+      function renderDzikirList() {
+        const list = DZIKIR_DATA[state.dzikirPeriod] || DZIKIR_DATA.pagi;
+        setPillState(els.btnDzikirPagi, state.dzikirPeriod === 'pagi');
+        setPillState(els.btnDzikirPetang, state.dzikirPeriod === 'petang');
+
+        els.dzikirList.innerHTML = list.map(d => {
+          const cur = state.dzikirCounts[d.id] || 0;
+          const done = cur >= d.target;
+          return `
+            <article class="surface-card rounded-2xl p-4 sm:p-6 space-y-3 ${done ? 'opacity-80' : ''}">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-theme">
+                <h3 class="text-xs sm:text-sm font-bold" style="color: var(--accent-text);">${escapeHtml(d.title)}</h3>
+                <button type="button" data-dzikir-tap="${d.id}" data-dzikir-target="${d.target}"
+                  class="px-3 py-1 rounded-full text-xs font-bold transition ${done ? 'bg-amber-500 text-white' : 'btn-accent'}">
+                  ${done ? 'Selesai ✓' : `${cur} / ${d.target}x`}
+                </button>
+              </div>
+              <div class="font-arabic select-text">${escapeHtml(d.arab)}</div>
+              <p class="text-xs italic leading-relaxed" style="color: var(--accent-text);">${escapeHtml(d.latin)}</p>
+              <p class="text-xs sm:text-sm text-secondary leading-relaxed">${escapeHtml(d.arti)}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      els.btnDzikirPagi.addEventListener('click', () => {
+        state.dzikirPeriod = 'pagi';
+        renderDzikirList();
+      });
+      els.btnDzikirPetang.addEventListener('click', () => {
+        state.dzikirPeriod = 'petang';
+        renderDzikirList();
+      });
+      els.btnResetDzikir.addEventListener('click', () => {
+        state.dzikirCounts = {};
+        renderDzikirList();
+        showToast('Hitungan dzikir direset');
+      });
+      els.dzikirList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dzikir-tap]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-dzikir-tap');
+        const target = Number(btn.getAttribute('data-dzikir-target'));
+        const cur = state.dzikirCounts[id] || 0;
+        if (cur < target) {
+          state.dzikirCounts[id] = cur + 1;
+          if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) { /* ignore */ }
+          renderDzikirList();
+        }
+      });
+
+      // ============================================================
+      // 13. TASBIH DIGITAL
+      // ============================================================
+      function renderTasbihUI() {
+        els.tasbihCount.textContent = String(state.tasbih.count);
+        els.tasbihTotalToday.textContent = String(state.tasbih.total);
+        els.selectTasbihTarget.value = String(state.tasbih.target);
+
+        if (state.tasbih.target > 0) {
+          els.tasbihTargetDisplay.textContent = `Target: ${state.tasbih.target}`;
+          const pct = Math.min(100, Math.round((state.tasbih.count / state.tasbih.target) * 100));
+          els.tasbihProgressBar.style.width = pct + '%';
+        } else {
+          els.tasbihTargetDisplay.textContent = 'Mode Bebas';
+          els.tasbihProgressBar.style.width = '100%';
+        }
+      }
+
+      els.btnTasbihTap.addEventListener('click', () => {
+        state.tasbih.count += 1;
+        state.tasbih.total += 1;
+        if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) { /* ignore */ }
+
+        if (state.tasbih.target > 0 && state.tasbih.count === state.tasbih.target) {
+          if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) { /* ignore */ }
+          showToast(`Alhamdulillah! Target ${state.tasbih.target}x tercapai`);
+        }
+        storageSet(STORAGE_KEYS.TASBIH, state.tasbih);
+        renderTasbihUI();
+      });
+
+      els.selectTasbihTarget.addEventListener('change', (e) => {
+        state.tasbih.target = Number(e.target.value);
+        state.tasbih.count = 0;
+        storageSet(STORAGE_KEYS.TASBIH, state.tasbih);
+        renderTasbihUI();
+      });
+
+      els.btnTasbihReset.addEventListener('click', () => {
+        state.tasbih.count = 0;
+        storageSet(STORAGE_KEYS.TASBIH, state.tasbih);
+        renderTasbihUI();
+        showToast('Hitungan tasbih direset ke 0');
+      });
+
+      els.tasbihPhraseGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tasbih-phrase');
+        if (!btn) return;
+        const [, arab, arti] = btn.getAttribute('data-phrase').split('|');
+        els.tasbihArabic.textContent = arab;
+        els.tasbihMeaning.textContent = arti;
+        els.tasbihPhraseGroup.querySelectorAll('.tasbih-phrase').forEach(b => setPillState(b, b === btn));
+        state.tasbih.count = 0;
+        storageSet(STORAGE_KEYS.TASBIH, state.tasbih);
+        renderTasbihUI();
+      });
+
+      // ============================================================
+      // 14. BOOKMARKS, LAST READ & OFFLINE STORAGE
       // ============================================================
       function saveLastRead(surahNum, namaLatin, ayatNum, notify) {
         state.lastRead = { surah: Number(surahNum), namaLatin, ayat: Number(ayatNum) };
@@ -1924,7 +3019,7 @@ self.addEventListener('fetch', (event) => {
       }
 
       // ============================================================
-      // 11. AUDIO PLAYER (EQURAN.ID CDN)
+      // 15. AUDIO PLAYER
       // ============================================================
       function playAudio(url, title, playingKey) {
         if (!url) {
@@ -1967,7 +3062,7 @@ self.addEventListener('fetch', (event) => {
       }
 
       // ============================================================
-      // 12. SURAH PICKER MODAL HELPERS & EVENT LISTENERS
+      // 16. EVENT LISTENERS (SURAH PICKER, ACTION SHEET, MODALS)
       // ============================================================
       function openSurahPicker(tab) {
         els.modalSurahPicker.classList.remove('hidden');
@@ -1984,13 +3079,22 @@ self.addEventListener('fetch', (event) => {
       function switchPickerTab(tab) {
         state.sidebarTab = tab;
         const isSurah = tab === 'surah';
+        const isJuz = tab === 'juz';
+        const isBm = tab === 'bookmarks';
+
         els.tabSurah.classList.toggle('pill-active', isSurah);
         els.tabSurah.classList.toggle('text-secondary', !isSurah);
-        els.tabBookmarks.classList.toggle('pill-active', !isSurah);
-        els.tabBookmarks.classList.toggle('text-secondary', isSurah);
+        els.tabJuz.classList.toggle('pill-active', isJuz);
+        els.tabJuz.classList.toggle('text-secondary', !isJuz);
+        els.tabBookmarks.classList.toggle('pill-active', isBm);
+        els.tabBookmarks.classList.toggle('text-secondary', !isBm);
+
         els.panelSurah.classList.toggle('hidden', !isSurah);
-        els.panelBookmarks.classList.toggle('hidden', isSurah);
-        if (!isSurah) renderBookmarksList();
+        els.panelJuz.classList.toggle('hidden', !isJuz);
+        els.panelBookmarks.classList.toggle('hidden', !isBm);
+
+        if (isJuz) renderJuzList();
+        if (isBm) renderBookmarksList();
       }
 
       function toggleTopMenu(forceCollapsed) {
@@ -2013,9 +3117,36 @@ self.addEventListener('fetch', (event) => {
       });
 
       els.tabSurah.addEventListener('click', () => switchPickerTab('surah'));
+      els.tabJuz.addEventListener('click', () => switchPickerTab('juz'));
       els.tabBookmarks.addEventListener('click', () => switchPickerTab('bookmarks'));
 
-      // Last Read jump
+      els.panelJuz.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-juz-jump]');
+        if (!btn) return;
+        const [s, a] = btn.getAttribute('data-juz-jump').split(':').map(Number);
+        closeSurahPicker();
+        switchMainView('quran');
+        loadSurah(s, a);
+      });
+
+      els.surahPilihanChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        const [s, a] = btn.getAttribute('data-jump').split(':').map(Number);
+        closeSurahPicker();
+        switchMainView('quran');
+        loadSurah(s, a);
+      });
+
+      els.btnQuickJumpRef.addEventListener('click', () => {
+        const target = els.btnQuickJumpRef.getAttribute('data-jump-target');
+        if (!target) return;
+        const [s, a] = target.split(':').map(Number);
+        closeSurahPicker();
+        switchMainView('quran');
+        loadSurah(s, a);
+      });
+
       els.btnJumpLastRead.addEventListener('click', () => {
         if (!state.lastRead) return;
         if (state.currentSurahNumber === Number(state.lastRead.surah) && state.currentSurahData) {
@@ -2028,10 +3159,22 @@ self.addEventListener('fetch', (event) => {
         }
       });
 
-      // Search & Filter Surah
       els.inputSearchSurah.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderSurahList();
+      });
+
+      els.inputSearchInSurah.addEventListener('input', (e) => {
+        state.inSurahSearch = e.target.value;
+        els.btnClearInSurah.classList.toggle('hidden', !state.inSurahSearch);
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
+      });
+
+      els.btnClearInSurah.addEventListener('click', () => {
+        state.inSurahSearch = '';
+        els.inputSearchInSurah.value = '';
+        els.btnClearInSurah.classList.add('hidden');
+        if (state.currentSurahData) renderAyatList(state.currentSurahData);
       });
 
       els.surahFilterGroup.addEventListener('click', (e) => {
@@ -2046,21 +3189,21 @@ self.addEventListener('fetch', (event) => {
         renderSurahList();
       });
 
-      // Surah list click delegation
       els.surahList.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-surah-num]');
         if (!btn) return;
         const num = Number(btn.getAttribute('data-surah-num'));
         closeSurahPicker();
+        switchMainView('quran');
         loadSurah(num);
       });
 
-      // Bookmarks panel click delegation
       els.panelBookmarks.addEventListener('click', (e) => {
         const openBtn = e.target.closest('[data-open-bookmark]');
         if (openBtn) {
           const [s, a] = openBtn.getAttribute('data-open-bookmark').split(':').map(Number);
           closeSurahPicker();
+          switchMainView('quran');
           loadSurah(s, a);
           return;
         }
@@ -2075,7 +3218,6 @@ self.addEventListener('fetch', (event) => {
         }
       });
 
-      // Global Reading Toggles
       els.toggleTranslation.addEventListener('click', () => {
         state.settings.showTranslation = !state.settings.showTranslation;
         state.perAyatTranslationOverride = {};
@@ -2101,7 +3243,6 @@ self.addEventListener('fetch', (event) => {
         if (state.currentSurahData) renderAyatList(state.currentSurahData);
       });
 
-      // Quick Arabic Font Size buttons
       els.btnFontDec.addEventListener('click', () => {
         state.settings.arabicFontSize = Math.max(24, state.settings.arabicFontSize - 2);
         saveSettings();
@@ -2114,7 +3255,6 @@ self.addEventListener('fetch', (event) => {
         applySettingsToDOM();
       });
 
-      // Quick Theme Cycle
       els.btnCycleTheme.addEventListener('click', () => {
         const order = ['light', 'sepia', 'dark'];
         const nextIdx = (order.indexOf(state.settings.theme) + 1) % order.length;
@@ -2123,7 +3263,6 @@ self.addEventListener('fetch', (event) => {
         applySettingsToDOM();
       });
 
-      // Surah Hero Buttons
       els.btnPlaySurah.addEventListener('click', () => {
         if (!state.currentSurahData) return;
         const audioMap = state.currentSurahData.audioFull || {};
@@ -2132,10 +3271,7 @@ self.addEventListener('fetch', (event) => {
       });
 
       els.btnSaveOffline.addEventListener('click', saveCurrentSurahOffline);
-
-      els.btnToggleSurahDesc.addEventListener('click', () => {
-        els.surahDescBox.classList.toggle('hidden');
-      });
+      els.btnToggleSurahDesc.addEventListener('click', () => els.surahDescBox.classList.toggle('hidden'));
 
       els.jumpAyatSelect.addEventListener('change', (e) => {
         const ayatNum = Number(e.target.value);
@@ -2152,7 +3288,6 @@ self.addEventListener('fetch', (event) => {
         loadSurah(state.currentSurahNumber);
       });
 
-      // Prev / Next Surah
       els.btnPrevSurah.addEventListener('click', () => {
         const target = Number(els.btnPrevSurah.getAttribute('data-target-surah'));
         if (target) loadSurah(target);
@@ -2163,7 +3298,6 @@ self.addEventListener('fetch', (event) => {
         if (target) loadSurah(target);
       });
 
-      // Ayat Container Action Delegation
       els.ayatContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn || !state.currentSurahData) return;
@@ -2204,7 +3338,7 @@ self.addEventListener('fetch', (event) => {
         }
       });
 
-      // Floating Ayat Action Sheet Functions & Events
+      // Floating Ayat Action Sheet Functions
       function renderAyatActionSheet() {
         if (!state.currentSurahData || !state.sheetAyatNum) return;
         const sNum = state.currentSurahData.nomor;
@@ -2314,10 +3448,7 @@ self.addEventListener('fetch', (event) => {
         const aNum = state.sheetAyatNum;
         const ayatObj = state.currentSurahData.ayat.find(a => Number(a.nomorAyat) === Number(aNum));
         if (!ayatObj) return;
-        const copyText = `${ayatObj.teksArab}
-
-"${ayatObj.teksIndonesia}"
-(QS. ${state.currentSurahData.namaLatin} [${sNum}]: ${aNum})`;
+        const copyText = `${ayatObj.teksArab}\n\n"${ayatObj.teksIndonesia}"\n(QS. ${state.currentSurahData.namaLatin} [${sNum}]: ${aNum})`;
         copyToClipboard(copyText);
       });
 
@@ -2407,6 +3538,29 @@ self.addEventListener('fetch', (event) => {
         els.btnInstallPwa.classList.add('hidden');
       });
 
+      els.btnBulkPilihan.addEventListener('click', () => {
+        bulkDownloadSurahs([36, 18, 67, 56, 55], '5 Surah Pilihan');
+      });
+
+      els.btnBulkJuz30.addEventListener('click', () => {
+        const juz30 = [];
+        for (let i = 78; i <= 114; i++) juz30.push(i);
+        bulkDownloadSurahs(juz30, 'Juz 30');
+      });
+
+      els.btnCheckUpdate.addEventListener('click', async () => {
+        if (state.swRegistration) {
+          try {
+            await state.swRegistration.update();
+            showToast('Pemeriksaan pembaruan selesai. Jika ada versi baru, aplikasi akan memuat ulang.');
+          } catch (e) {
+            showToast('Tidak dapat memeriksa pembaruan saat offline');
+          }
+        } else {
+          showToast('Fitur cek pembaruan aktif saat dibuka dari PWA HTTPS');
+        }
+      });
+
       els.btnClearCache.addEventListener('click', () => {
         try {
           const toDelete = [];
@@ -2433,13 +3587,15 @@ self.addEventListener('fetch', (event) => {
       });
 
       // ============================================================
-      // 13. INITIALIZE APPLICATION
+      // 17. INITIALIZE APPLICATION
       // ============================================================
       function init() {
         initPWA();
         applySettingsToDOM();
         renderBookmarksList();
         renderLastReadBanner();
+        renderJuzList();
+        renderTasbihUI();
         updateOfflineCacheCount();
         refreshIcons();
 
