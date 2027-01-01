@@ -12,8 +12,8 @@
 
   <!-- App Icon & Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%23D4AF37' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" id="apple-icon-link" href="./icon-192.png" />
-  <link rel="manifest" id="pwa-manifest-link" href="./manifest.json" />
+  <link rel="apple-touch-icon" id="apple-icon-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest-link" href="" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -309,7 +309,7 @@
             <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             <span id="network-label">Online</span>
             <span>•</span>
-            <span>PWA v4</span>
+            <span>PWA v5</span>
           </div>
         </div>
       </div>
@@ -346,26 +346,31 @@
       </div>
     </div>
 
-    <!-- Primary Feature Navigation Tabs (Al-Qur'an, Jadwal Sholat, Dzikir, Tasbih) -->
+    <!-- Primary Feature Navigation Tabs (Al-Qur'an, Sholat, Kiblat, Dzikir, Tasbih) -->
     <div class="border-t border-theme surface-card">
-      <div class="max-w-4xl mx-auto px-2 sm:px-6 grid grid-cols-4 gap-1 py-1.5" id="main-nav-tabs">
+      <div class="max-w-4xl mx-auto px-1.5 sm:px-6 grid grid-cols-5 gap-1 py-1.5" id="main-nav-tabs">
         <button data-nav-view="quran" type="button"
-          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition pill-active">
+          class="nav-tab-btn flex items-center justify-center gap-1 py-1.5 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition pill-active">
           <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="truncate">Al-Qur'an</span>
         </button>
         <button data-nav-view="sholat" type="button"
-          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          class="nav-tab-btn flex items-center justify-center gap-1 py-1.5 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-secondary hover:bg-black/5">
           <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="truncate">Sholat</span>
         </button>
+        <button data-nav-view="kiblat" type="button"
+          class="nav-tab-btn flex items-center justify-center gap-1 py-1.5 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-secondary hover:bg-black/5">
+          <i data-lucide="compass" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Kiblat</span>
+        </button>
         <button data-nav-view="dzikir" type="button"
-          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          class="nav-tab-btn flex items-center justify-center gap-1 py-1.5 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-secondary hover:bg-black/5">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="truncate">Dzikir</span>
         </button>
         <button data-nav-view="tasbih" type="button"
-          class="nav-tab-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition text-secondary hover:bg-black/5">
+          class="nav-tab-btn flex items-center justify-center gap-1 py-1.5 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-semibold transition text-secondary hover:bg-black/5">
           <i data-lucide="circle-dot" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="truncate">Tasbih</span>
         </button>
@@ -381,6 +386,56 @@
       <!-- VIEW 1: AL-QUR'AN                                            -->
       <!-- ============================================================ -->
       <div id="view-quran" class="space-y-4">
+
+        <!-- Mini-Widget Jadwal Sholat Ringkas (Bisa Dilipat/Disembunyikan) -->
+        <section id="mini-sholat-widget" class="surface-card rounded-2xl shadow-sm overflow-hidden transition-all">
+          <!-- Mode Terbuka -->
+          <div id="mini-sholat-expanded" class="p-3 sm:p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-mini-open-sholat" type="button" class="flex items-center gap-2 min-w-0 text-left group">
+                <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 surface-tafsir" style="color: var(--accent-text);">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span id="mini-sholat-city" class="text-xs font-bold truncate max-w-[160px] sm:max-w-[260px]">KAB. KOTAWARINGIN TIMUR</span>
+                    <span id="mini-azan-dot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="Pengingat Azan Aktif"></span>
+                  </div>
+                  <div class="text-[11px] text-muted flex items-center gap-1.5">
+                    <span>Menuju <strong id="mini-sholat-next-name" style="color: var(--accent-text);">...</strong></span>
+                    <span>•</span>
+                    <span id="mini-sholat-countdown" class="font-mono font-semibold">--:--:--</span>
+                  </div>
+                </div>
+              </button>
+              <button id="btn-collapse-mini-sholat" type="button" title="Lipat widget jadwal sholat"
+                class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-muted hover:text-emerald-700 hover:bg-black/5 transition shrink-0">
+                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                <span>Lipat</span>
+              </button>
+            </div>
+            <div id="mini-sholat-strip" class="grid grid-cols-5 gap-1.5">
+              <!-- Populated dynamically: Subuh, Dzuhur, Ashar, Maghrib, Isya -->
+            </div>
+          </div>
+
+          <!-- Mode Dilipat / Ringkas 1 Baris -->
+          <div id="mini-sholat-collapsed" class="hidden px-3 py-2 flex items-center justify-between gap-2">
+            <button id="btn-mini-open-sholat-slim" type="button" class="flex items-center gap-2 min-w-0 text-left">
+              <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-text);"></i>
+              <span class="text-xs font-semibold truncate">
+                <span id="mini-slim-next-name">Sholat</span>
+                <span id="mini-slim-next-time" class="font-mono font-bold ml-1">--:--</span>
+                <span class="text-muted font-mono text-[11px] ml-1">(<span id="mini-slim-countdown">--:--:--</span>)</span>
+              </span>
+            </button>
+            <button id="btn-expand-mini-sholat" type="button"
+              class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-theme surface-subtle hover:opacity-90 transition shrink-0">
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              <span>Tampilkan</span>
+            </button>
+          </div>
+        </section>
 
         <!-- Collapsible Top Reading Menu (Di Atas Bagian Surah) -->
         <section id="top-reading-menu" class="sticky top-[102px] z-20 surface-card rounded-2xl p-3 sm:p-3.5 shadow-sm space-y-2.5 transition-all">
@@ -647,6 +702,234 @@
         <!-- Prayer Times Grid -->
         <section id="sholat-times-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <!-- Populated dynamically -->
+        </section>
+
+        <!-- Notifikasi & Alarm Azan -->
+        <section id="azan-settings-card" class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 surface-tafsir" style="color: var(--accent-text);">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold">Notifikasi &amp; Suara Azan</h3>
+                <p class="text-[11px] text-muted mt-0.5">Pengingat otomatis saat waktu sholat tiba sesuai pilihan Anda.</p>
+              </div>
+            </div>
+            <button id="btn-toggle-azan-master" type="button" role="switch" aria-checked="false"
+              class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-theme transition-colors bg-black/10">
+              <span id="azan-master-knob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-1"></span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl surface-subtle border border-theme text-[11px]">
+            <span id="azan-notif-status" class="text-secondary font-medium">Pengingat azan belum diaktifkan.</span>
+            <button id="btn-request-notif-perm" type="button" class="hidden px-2.5 py-1 rounded-lg font-semibold btn-accent">
+              Izinkan Notifikasi
+            </button>
+          </div>
+
+          <!-- Pilih Waktu Sholat yang Ada Notifikasi -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold">Pilih Waktu Sholat</div>
+            <div id="azan-prayer-toggles" class="grid grid-cols-5 gap-1.5">
+              <button type="button" data-azan-prayer="subuh" class="azan-prayer-btn py-2 px-1 rounded-xl text-[11px] font-semibold border transition flex flex-col items-center gap-0.5 pill-active">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i><span>Subuh</span>
+              </button>
+              <button type="button" data-azan-prayer="dzuhur" class="azan-prayer-btn py-2 px-1 rounded-xl text-[11px] font-semibold border transition flex flex-col items-center gap-0.5 pill-active">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i><span>Dzuhur</span>
+              </button>
+              <button type="button" data-azan-prayer="ashar" class="azan-prayer-btn py-2 px-1 rounded-xl text-[11px] font-semibold border transition flex flex-col items-center gap-0.5 pill-active">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i><span>Ashar</span>
+              </button>
+              <button type="button" data-azan-prayer="maghrib" class="azan-prayer-btn py-2 px-1 rounded-xl text-[11px] font-semibold border transition flex flex-col items-center gap-0.5 pill-active">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i><span>Maghrib</span>
+              </button>
+              <button type="button" data-azan-prayer="isya" class="azan-prayer-btn py-2 px-1 rounded-xl text-[11px] font-semibold border transition flex flex-col items-center gap-0.5 pill-active">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i><span>Isya</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilihan Mode: Azan Penuh / Takbir Saja / Hening -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold">Pilihan Peringatan (Azan / Takbir)</div>
+            <div id="azan-mode-selector" class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-azan-mode="azan" class="azan-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border transition pill-active">
+                Azan Penuh
+              </button>
+              <button type="button" data-azan-mode="takbir" class="azan-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border transition pill-inactive">
+                Takbir Saja
+              </button>
+              <button type="button" data-azan-mode="silent" class="azan-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border transition pill-inactive">
+                Hening
+              </button>
+            </div>
+          </div>
+
+          <!-- Pilihan Jenis Suara Azan -->
+          <div id="azan-voice-row" class="space-y-1.5">
+            <label for="select-azan-voice" class="text-xs font-bold block">Jenis Suara Muadzin / Azan</label>
+            <select id="select-azan-voice" class="w-full px-3 py-2.5 text-xs rounded-xl border border-theme surface-subtle focus:outline-none focus:ring-2 focus:ring-emerald-600/40 font-medium">
+              <option value="a9">Misyari Rasyid Al-Afasy (Merdu • Online)</option>
+              <option value="a1">Ahmad Al-Nafees (Khusyuk • Online)</option>
+              <option value="a2">Hafiz Mustafa Özcan (Turki • Online)</option>
+              <option value="a11">Mansour Al-Zahrani (Makkah • Online)</option>
+              <option value="synth">Nada Takbir / Peringatan Offline (Tanpa Internet)</option>
+            </select>
+          </div>
+
+          <!-- Tombol Tes & Stop -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btn-test-azan" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold btn-accent transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Tes Suara</span>
+            </button>
+            <button id="btn-stop-azan" type="button"
+              class="hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+              <span>Hentikan Suara</span>
+            </button>
+            <button id="btn-test-notif" type="button"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-theme surface-subtle hover:opacity-90 transition">
+              <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+              <span>Tes Notifikasi</span>
+            </button>
+          </div>
+
+          <p class="text-[11px] text-muted leading-relaxed">
+            Catatan: Karena berjalan sebagai aplikasi web (PWA), suara azan dan notifikasi bekerja paling akurat saat aplikasi terbuka atau aktif di latar belakang. Audio online bersumber dari AlAdhan CDN dengan cadangan otomatis nada offline.
+          </p>
+        </section>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- VIEW 2B: KOMPAS ARAH KIBLAT                                  -->
+      <!-- ============================================================ -->
+      <div id="view-kiblat" class="hidden space-y-4">
+        <section class="surah-hero rounded-2xl p-5 sm:p-6 text-white shadow-md">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold text-emerald-100">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Arah Ka'bah • Masjidil Haram</span>
+              </div>
+              <h2 id="kiblat-location-name" class="text-xl sm:text-2xl font-bold mt-2 tracking-tight">Kab. Kotawaringin Timur</h2>
+              <p id="kiblat-coords-label" class="text-xs text-emerald-100/90 mt-0.5">Koordinat: -2.5315°, 112.9496°</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 sm:min-w-[230px]">
+              <div class="bg-black/25 border border-white/15 rounded-xl px-3 py-2.5 text-center">
+                <div class="text-[10px] text-emerald-200 uppercase font-semibold">Sudut Kiblat</div>
+                <div id="kiblat-bearing-deg" class="text-lg sm:text-xl font-bold font-mono text-amber-200 mt-0.5">292.8°</div>
+                <div id="kiblat-cardinal-label" class="text-[10px] text-emerald-100">Barat Laut</div>
+              </div>
+              <div class="bg-black/25 border border-white/15 rounded-xl px-3 py-2.5 text-center">
+                <div class="text-[10px] text-emerald-200 uppercase font-semibold">Jarak Ka'bah</div>
+                <div id="kiblat-distance-km" class="text-lg sm:text-xl font-bold font-mono text-white mt-0.5">8.260 km</div>
+                <div class="text-[10px] text-emerald-100">Garis Lurus</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-4 pt-3.5 border-t border-white/15 flex flex-wrap items-center gap-2">
+            <button id="btn-kiblat-sensor" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-emerald-900 hover:bg-emerald-50 transition shadow-sm">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              <span id="btn-kiblat-sensor-label">Aktifkan Sensor Kompas</span>
+            </button>
+            <button id="btn-kiblat-gps" type="button"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>Gunakan GPS Akurat</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Interactive Compass Dial Card -->
+        <section class="surface-card rounded-2xl p-5 sm:p-6 flex flex-col items-center space-y-4">
+          <div id="kiblat-align-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-theme surface-subtle text-secondary transition">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span id="kiblat-align-text">Putar HP perlahan hingga panah emas tepat di atas</span>
+          </div>
+
+          <!-- Compass Visual -->
+          <div class="relative w-full max-w-[280px] aspect-square flex items-center justify-center select-none">
+            <!-- Fixed Top Phone Direction Indicator -->
+            <div class="absolute -top-1 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+              <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[13px] border-t-emerald-600 drop-shadow"></div>
+            </div>
+
+            <svg id="kiblat-compass-svg" viewBox="0 0 280 280" class="w-full h-full drop-shadow-sm">
+              <defs>
+                <radialGradient id="dialGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--bg-card)" />
+                  <stop offset="100%" stop-color="var(--bg-subtle)" />
+                </radialGradient>
+              </defs>
+              <!-- Static outer bezel -->
+              <circle cx="140" cy="140" r="130" fill="url(#dialGrad)" stroke="var(--border)" stroke-width="3" />
+              <circle cx="140" cy="140" r="118" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- Rotating Compass Rose Group -->
+              <g id="kiblat-dial-ring" style="transform-origin: 140px 140px; transition: transform 0.12s ease-out;">
+                <!-- Degree Ticks -->
+                <line x1="140" y1="16" x2="140" y2="28" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+                <line x1="264" y1="140" x2="252" y2="140" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" />
+                <line x1="140" y1="264" x2="140" y2="252" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" />
+                <line x1="16" y1="140" x2="28" y2="140" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Diagonal ticks -->
+                <line x1="227" y1="53" x2="220" y2="60" stroke="var(--border)" stroke-width="1.5" />
+                <line x1="227" y1="227" x2="220" y2="220" stroke="var(--border)" stroke-width="1.5" />
+                <line x1="53" y1="227" x2="60" y2="220" stroke="var(--border)" stroke-width="1.5" />
+                <line x1="53" y1="53" x2="60" y2="60" stroke="var(--border)" stroke-width="1.5" />
+
+                <!-- Cardinal Labels -->
+                <text x="140" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">U</text>
+                <text x="239" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">T</text>
+                <text x="140" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">S</text>
+                <text x="41" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">B</text>
+
+                <!-- Golden Qibla Pointer Group (rotated to exact qiblaBearing) -->
+                <g id="kiblat-qibla-pointer" style="transform-origin: 140px 140px;">
+                  <line x1="140" y1="140" x2="140" y2="46" stroke="#d97706" stroke-width="4" stroke-linecap="round" />
+                  <polygon points="140,26 131,48 149,48" fill="#d97706" />
+                  <!-- Ka'bah mini icon at tip -->
+                  <rect x="131" y="54" width="18" height="18" rx="3" fill="#1c1917" stroke="#f59e0b" stroke-width="1.5" />
+                  <line x1="132" y1="60" x2="148" y2="60" stroke="#fbbf24" stroke-width="2" />
+                </g>
+              </g>
+
+              <!-- Center Hub -->
+              <circle cx="140" cy="140" r="30" fill="var(--bg-card)" stroke="var(--border)" stroke-width="2" />
+              <text id="kiblat-heading-readout" x="140" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text-primary)">0°</text>
+              <text x="140" y="153" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-muted)">ARAH HP</text>
+            </svg>
+          </div>
+
+          <div id="kiblat-sensor-status" class="text-[11px] text-muted text-center">
+            Ketuk "Aktifkan Sensor Kompas" untuk membaca arah kompas otomatis di HP Anda.
+          </div>
+
+          <!-- Manual Simulation / Calibration Slider -->
+          <div class="w-full max-w-sm pt-2 border-t border-theme space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-secondary">Simulasi Putar Arah HP (Jika tanpa sensor)</span>
+              <span id="kiblat-manual-val" class="font-mono font-bold">0°</span>
+            </div>
+            <input id="input-kiblat-manual" type="range" min="0" max="359" value="0" class="w-full accent-emerald-700" />
+          </div>
+        </section>
+
+        <section class="surface-card rounded-2xl p-4 text-xs text-secondary space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4" style="color: var(--accent-text);"></i>
+            <span>Tips Akurasi Kompas Kiblat</span>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">
+            Pegang HP secara mendatar (sejajar tanah), jauhkan dari benda logam atau casing bermagnet, dan gerakkan HP membentuk angka 8 selama beberapa detik untuk kalibrasi sensor magnetometer.
+          </p>
         </section>
       </div>
 
@@ -1038,6 +1321,31 @@
     </div>
   </div>
 
+  <!-- Popup Alarm Waktu Sholat Tiba -->
+  <div id="azan-alert-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden text-center">
+      <div class="surah-hero p-6 text-white">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center mb-3">
+          <i data-lucide="bell-ring" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div class="text-[11px] uppercase tracking-wider font-semibold text-emerald-200">Waktu Sholat Telah Tiba</div>
+        <h3 id="azan-alert-title" class="text-2xl font-bold mt-1">Waktu Maghrib</h3>
+        <div id="azan-alert-time" class="text-lg font-mono font-bold text-amber-200 mt-1">18:00</div>
+        <p id="azan-alert-city" class="text-xs text-emerald-100/90 mt-1">Kab. Kotawaringin Timur</p>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="azan-alert-sub" class="text-xs text-secondary">Memutar suara azan sesuai pengaturan Anda.</p>
+        <button id="btn-close-azan-alert" type="button"
+          class="w-full py-2.5 rounded-xl text-xs font-bold btn-accent transition">
+          Matikan Suara &amp; Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Azan Audio Element -->
+  <audio id="azan-audio-player" preload="none"></audio>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
   </div>
@@ -1058,7 +1366,16 @@
         TAFSIR_PREFIX: 'alquran_pwa_tafsir_',
         SHOLAT_CITY: 'muslim_hanaut_sholat_city_v1',
         SHOLAT_CACHE: 'muslim_hanaut_sholat_cache_v1',
-        TASBIH: 'muslim_hanaut_tasbih_v1'
+        TASBIH: 'muslim_hanaut_tasbih_v1',
+        AZAN_SETTINGS: 'muslim_hanaut_azan_v1'
+      };
+
+      const ADHAN_VOICES = {
+        a9: { name: 'Misyari Rasyid Al-Afasy', url: 'https://cdn.aladhan.com/audio/adhans/a9.mp3' },
+        a1: { name: 'Ahmad Al-Nafees', url: 'https://cdn.aladhan.com/audio/adhans/a1.mp3' },
+        a2: { name: 'Hafiz Mustafa Özcan', url: 'https://cdn.aladhan.com/audio/adhans/a2.mp3' },
+        a11: { name: 'Mansour Al-Zahrani', url: 'https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3' },
+        synth: { name: 'Nada Offline (Web Audio)', url: null }
       };
 
       const QARI_NAMES = {
@@ -1314,7 +1631,15 @@
         theme: 'light',
         arabicFontSize: 32,
         bodyFontSize: 15,
-        qariId: '05'
+        qariId: '05',
+        miniSholatCollapsed: false
+      };
+
+      const defaultAzanSettings = {
+        enabled: false,
+        prayers: { subuh: true, dzuhur: true, ashar: true, maghrib: true, isya: true },
+        mode: 'azan',
+        voice: 'a9'
       };
 
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -1365,7 +1690,18 @@
         dzikirPeriod: new Date().getHours() >= 15 ? 'petang' : 'pagi',
         dzikirCounts: {},
         // Tasbih state
-        tasbih: savedTasbih
+        tasbih: savedTasbih,
+        // Azan & Notification state
+        azanSettings: Object.assign({}, defaultAzanSettings, storageGet(STORAGE_KEYS.AZAN_SETTINGS, {})),
+        lastTriggeredPrayerKey: null,
+        azanTakbirStopTimer: null,
+        isAzanPlaying: false,
+        // Kiblat state
+        qiblaBearing: 292.8,
+        qiblaDistanceKm: 8260,
+        compassHeading: 0,
+        compassSensorActive: false,
+        compassAlignedVibrated: false
       };
 
       // ============================================================
@@ -1382,8 +1718,63 @@
         mainNavTabs: document.getElementById('main-nav-tabs'),
         viewQuran: document.getElementById('view-quran'),
         viewSholat: document.getElementById('view-sholat'),
+        viewKiblat: document.getElementById('view-kiblat'),
         viewDzikir: document.getElementById('view-dzikir'),
         viewTasbih: document.getElementById('view-tasbih'),
+
+        // Mini Sholat Widget
+        miniSholatExpanded: document.getElementById('mini-sholat-expanded'),
+        miniSholatCollapsed: document.getElementById('mini-sholat-collapsed'),
+        miniSholatCity: document.getElementById('mini-sholat-city'),
+        miniAzanDot: document.getElementById('mini-azan-dot'),
+        miniSholatNextName: document.getElementById('mini-sholat-next-name'),
+        miniSholatCountdown: document.getElementById('mini-sholat-countdown'),
+        miniSholatStrip: document.getElementById('mini-sholat-strip'),
+        miniSlimNextName: document.getElementById('mini-slim-next-name'),
+        miniSlimNextTime: document.getElementById('mini-slim-next-time'),
+        miniSlimCountdown: document.getElementById('mini-slim-countdown'),
+        btnMiniOpenSholat: document.getElementById('btn-mini-open-sholat'),
+        btnMiniOpenSholatSlim: document.getElementById('btn-mini-open-sholat-slim'),
+        btnCollapseMiniSholat: document.getElementById('btn-collapse-mini-sholat'),
+        btnExpandMiniSholat: document.getElementById('btn-expand-mini-sholat'),
+
+        // Azan & Notifications
+        btnToggleAzanMaster: document.getElementById('btn-toggle-azan-master'),
+        azanMasterKnob: document.getElementById('azan-master-knob'),
+        azanNotifStatus: document.getElementById('azan-notif-status'),
+        btnRequestNotifPerm: document.getElementById('btn-request-notif-perm'),
+        azanPrayerToggles: document.getElementById('azan-prayer-toggles'),
+        azanModeSelector: document.getElementById('azan-mode-selector'),
+        azanVoiceRow: document.getElementById('azan-voice-row'),
+        selectAzanVoice: document.getElementById('select-azan-voice'),
+        btnTestAzan: document.getElementById('btn-test-azan'),
+        btnStopAzan: document.getElementById('btn-stop-azan'),
+        btnTestNotif: document.getElementById('btn-test-notif'),
+        azanAudioPlayer: document.getElementById('azan-audio-player'),
+        azanAlertModal: document.getElementById('azan-alert-modal'),
+        azanAlertTitle: document.getElementById('azan-alert-title'),
+        azanAlertTime: document.getElementById('azan-alert-time'),
+        azanAlertCity: document.getElementById('azan-alert-city'),
+        azanAlertSub: document.getElementById('azan-alert-sub'),
+        btnCloseAzanAlert: document.getElementById('btn-close-azan-alert'),
+
+        // Kiblat
+        kiblatLocationName: document.getElementById('kiblat-location-name'),
+        kiblatCoordsLabel: document.getElementById('kiblat-coords-label'),
+        kiblatBearingDeg: document.getElementById('kiblat-bearing-deg'),
+        kiblatCardinalLabel: document.getElementById('kiblat-cardinal-label'),
+        kiblatDistanceKm: document.getElementById('kiblat-distance-km'),
+        btnKiblatSensor: document.getElementById('btn-kiblat-sensor'),
+        btnKiblatSensorLabel: document.getElementById('btn-kiblat-sensor-label'),
+        btnKiblatGps: document.getElementById('btn-kiblat-gps'),
+        kiblatAlignBadge: document.getElementById('kiblat-align-badge'),
+        kiblatAlignText: document.getElementById('kiblat-align-text'),
+        kiblatDialRing: document.getElementById('kiblat-dial-ring'),
+        kiblatQiblaPointer: document.getElementById('kiblat-qibla-pointer'),
+        kiblatHeadingReadout: document.getElementById('kiblat-heading-readout'),
+        kiblatSensorStatus: document.getElementById('kiblat-sensor-status'),
+        inputKiblatManual: document.getElementById('input-kiblat-manual'),
+        kiblatManualVal: document.getElementById('kiblat-manual-val'),
 
         topReadingMenu: document.getElementById('top-reading-menu'),
         btnToggleTopMenu: document.getElementById('btn-toggle-top-menu'),
@@ -1684,7 +2075,7 @@
       }
 
       function buildServiceWorkerSource() {
-        return `const CACHE_NAME = 'muslim-hanaut-pwa-v4';
+        return `const CACHE_NAME = 'muslim-hanaut-pwa-v5';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -1707,7 +2098,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  if (url.hostname === 'equran.id' || url.hostname === 'api.myquran.com' || url.hostname === 'api.aladhan.com') {
+  if (url.hostname === 'equran.id' || url.hostname === 'api.myquran.com' || url.hostname === 'api.aladhan.com' || url.hostname === 'cdn.aladhan.com') {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(event.request).then((cached) => {
@@ -1874,6 +2265,7 @@ self.addEventListener('fetch', (event) => {
 
         els.viewQuran.classList.toggle('hidden', viewName !== 'quran');
         els.viewSholat.classList.toggle('hidden', viewName !== 'sholat');
+        els.viewKiblat.classList.toggle('hidden', viewName !== 'kiblat');
         els.viewDzikir.classList.toggle('hidden', viewName !== 'dzikir');
         els.viewTasbih.classList.toggle('hidden', viewName !== 'tasbih');
 
@@ -1890,6 +2282,10 @@ self.addEventListener('fetch', (event) => {
         if (viewName === 'sholat') {
           loadSholatSchedule();
           loadAllKotaList();
+          renderAzanSettingsUI();
+        } else if (viewName === 'kiblat') {
+          updateQiblaMetrics();
+          renderCompassHeading(state.compassHeading);
         } else if (viewName === 'dzikir') {
           renderDzikirList();
         } else if (viewName === 'tasbih') {
@@ -2708,6 +3104,8 @@ self.addEventListener('fetch', (event) => {
         state.currentSholatTimes = times;
         els.sholatSourceBadge.textContent = 'Sumber: ' + sourceText;
         renderSholatGrid(times);
+        renderMiniSholatWidget(times);
+        updateQiblaMetrics();
         startSholatCountdown();
       }
 
@@ -2776,7 +3174,14 @@ self.addEventListener('fetch', (event) => {
           const h = Math.floor(diffSec / 3600);
           const m = Math.floor((diffSec % 3600) / 60);
           const s = diffSec % 60;
-          els.sholatCountdown.textContent = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+          const formatted = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+          els.sholatCountdown.textContent = formatted;
+          if (els.miniSholatNextName) els.miniSholatNextName.textContent = next.label;
+          if (els.miniSholatCountdown) els.miniSholatCountdown.textContent = formatted;
+          if (els.miniSlimNextName) els.miniSlimNextName.textContent = next.label;
+          if (els.miniSlimNextTime) els.miniSlimNextTime.textContent = state.currentSholatTimes[next.key] || '--:--';
+          if (els.miniSlimCountdown) els.miniSlimCountdown.textContent = formatted;
+          checkAzanAlarmTrigger();
         }
         tick();
         state.countdownTimer = setInterval(tick, 1000);
@@ -2866,6 +3271,467 @@ self.addEventListener('fetch', (event) => {
       els.btnSholatRefresh.addEventListener('click', () => {
         loadSholatSchedule();
         showToast('Jadwal sholat diperbarui');
+      });
+
+      // ============================================================
+      // 11B. MINI-WIDGET JADWAL SHOLAT (DI ATAS HALAMAN AL-QUR'AN)
+      // ============================================================
+      function applyMiniSholatCollapseState() {
+        const collapsed = Boolean(state.settings.miniSholatCollapsed);
+        els.miniSholatExpanded.classList.toggle('hidden', collapsed);
+        els.miniSholatCollapsed.classList.toggle('hidden', !collapsed);
+      }
+
+      function renderMiniSholatWidget(times) {
+        if (!times) return;
+        els.miniSholatCity.textContent = state.sholatCity.name;
+        els.miniAzanDot.classList.toggle('hidden', !state.azanSettings.enabled);
+        const items = [
+          { key: 'subuh', label: 'Subuh' },
+          { key: 'dzuhur', label: 'Dzuhur' },
+          { key: 'ashar', label: 'Ashar' },
+          { key: 'maghrib', label: 'Maghrib' },
+          { key: 'isya', label: 'Isya' }
+        ];
+        const nextInfo = getNextPrayerInfo(times);
+        els.miniSholatStrip.innerHTML = items.map(it => {
+          const isNext = nextInfo && nextInfo.key === it.key;
+          return `
+            <div class="rounded-xl py-1.5 px-1 text-center border transition ${isNext ? 'pill-active shadow-sm' : 'surface-subtle border-theme'}">
+              <div class="text-[10px] font-semibold ${isNext ? 'text-emerald-100' : 'text-muted'}">${it.label}</div>
+              <div class="text-xs font-bold font-mono mt-0.5">${escapeHtml(times[it.key] || '--:--')}</div>
+            </div>
+          `;
+        }).join('');
+        applyMiniSholatCollapseState();
+      }
+
+      els.btnCollapseMiniSholat.addEventListener('click', () => {
+        state.settings.miniSholatCollapsed = true;
+        storageSet(STORAGE_KEYS.SETTINGS, state.settings);
+        applyMiniSholatCollapseState();
+      });
+
+      els.btnExpandMiniSholat.addEventListener('click', () => {
+        state.settings.miniSholatCollapsed = false;
+        storageSet(STORAGE_KEYS.SETTINGS, state.settings);
+        applyMiniSholatCollapseState();
+      });
+
+      els.btnMiniOpenSholat.addEventListener('click', () => switchMainView('sholat'));
+      els.btnMiniOpenSholatSlim.addEventListener('click', () => switchMainView('sholat'));
+
+      // ============================================================
+      // 11C. NOTIFIKASI & ALARM AZAN / TAKBIR
+      // ============================================================
+      function saveAzanSettings() {
+        storageSet(STORAGE_KEYS.AZAN_SETTINGS, state.azanSettings);
+        renderAzanSettingsUI();
+        if (els.miniAzanDot) els.miniAzanDot.classList.toggle('hidden', !state.azanSettings.enabled);
+      }
+
+      function renderAzanSettingsUI() {
+        const cfg = state.azanSettings;
+        if (!cfg.prayers) cfg.prayers = Object.assign({}, defaultAzanSettings.prayers);
+
+        // Master switch visual
+        els.btnToggleAzanMaster.setAttribute('aria-checked', String(cfg.enabled));
+        els.btnToggleAzanMaster.classList.toggle('bg-emerald-600', cfg.enabled);
+        els.btnToggleAzanMaster.classList.toggle('bg-black/10', !cfg.enabled);
+        els.azanMasterKnob.classList.toggle('translate-x-6', cfg.enabled);
+        els.azanMasterKnob.classList.toggle('translate-x-1', !cfg.enabled);
+
+        // Permission status
+        const notifSupported = ('Notification' in window);
+        const perm = notifSupported ? Notification.permission : 'unsupported';
+        if (!cfg.enabled) {
+          els.azanNotifStatus.textContent = 'Pengingat azan nonaktif. Geser tombol di atas untuk mengaktifkan.';
+          els.btnRequestNotifPerm.classList.add('hidden');
+        } else if (perm === 'granted') {
+          els.azanNotifStatus.textContent = 'Aktif • Notifikasi browser & suara siap berbunyi saat waktu sholat tiba.';
+          els.btnRequestNotifPerm.classList.add('hidden');
+        } else if (perm === 'denied') {
+          els.azanNotifStatus.textContent = 'Izin notifikasi ditolak browser. Popup & suara dalam aplikasi tetap aktif.';
+          els.btnRequestNotifPerm.classList.add('hidden');
+        } else if (notifSupported) {
+          els.azanNotifStatus.textContent = 'Aktif di dalam aplikasi. Izinkan notifikasi agar muncul di bilah status.';
+          els.btnRequestNotifPerm.classList.remove('hidden');
+        } else {
+          els.azanNotifStatus.textContent = 'Aktif di dalam aplikasi (popup & suara saat waktu sholat tiba).';
+          els.btnRequestNotifPerm.classList.add('hidden');
+        }
+
+        // Per-prayer buttons
+        els.azanPrayerToggles.querySelectorAll('.azan-prayer-btn').forEach(btn => {
+          const p = btn.getAttribute('data-azan-prayer');
+          setPillState(btn, Boolean(cfg.prayers[p]));
+        });
+
+        // Mode buttons
+        els.azanModeSelector.querySelectorAll('.azan-mode-btn').forEach(btn => {
+          const m = btn.getAttribute('data-azan-mode');
+          setPillState(btn, cfg.mode === m);
+        });
+
+        // Voice dropdown
+        els.selectAzanVoice.value = cfg.voice || 'a9';
+        els.azanVoiceRow.classList.toggle('hidden', cfg.mode === 'silent');
+        els.btnStopAzan.classList.toggle('hidden', !state.isAzanPlaying);
+      }
+
+      function playOfflineTakbirSynth(isFullMode) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          // Dignified serene melodic motif inspired by Takbir cadence
+          const notes = isFullMode
+            ? [329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 392.00]
+            : [329.63, 392.00, 440.00, 392.00];
+          const now = ctx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.55);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.55);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.55 + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.55 + 0.52);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.55);
+            osc.stop(now + idx * 0.55 + 0.54);
+          });
+          state.isAzanPlaying = true;
+          renderAzanSettingsUI();
+          const totalMs = notes.length * 550 + 300;
+          if (state.azanTakbirStopTimer) clearTimeout(state.azanTakbirStopTimer);
+          state.azanTakbirStopTimer = setTimeout(() => {
+            state.isAzanPlaying = false;
+            renderAzanSettingsUI();
+            try { ctx.close(); } catch (e) { /* ignore */ }
+          }, totalMs);
+        } catch (e) {
+          showToast('Tidak dapat memutar nada offline di perangkat ini');
+        }
+      }
+
+      function stopAzanAudio() {
+        if (state.azanTakbirStopTimer) {
+          clearTimeout(state.azanTakbirStopTimer);
+          state.azanTakbirStopTimer = null;
+        }
+        try {
+          els.azanAudioPlayer.pause();
+          els.azanAudioPlayer.currentTime = 0;
+        } catch (e) { /* ignore */ }
+        state.isAzanPlaying = false;
+        renderAzanSettingsUI();
+      }
+
+      function playAzanSound(overrideMode) {
+        stopAzanAudio();
+        // Pause Quran murottal if currently playing so audio doesn't overlap
+        if (els.audioPlayer && !els.audioPlayer.paused) {
+          try { els.audioPlayer.pause(); } catch (e) { /* ignore */ }
+        }
+        const mode = overrideMode || state.azanSettings.mode || 'azan';
+        if (mode === 'silent') {
+          showToast('Mode Hening aktif (hanya notifikasi tanpa suara)');
+          return;
+        }
+
+        const voiceKey = state.azanSettings.voice || 'a9';
+        const voiceObj = ADHAN_VOICES[voiceKey] || ADHAN_VOICES.a9;
+
+        if (voiceKey === 'synth' || !voiceObj.url) {
+          playOfflineTakbirSynth(mode === 'azan');
+          return;
+        }
+
+        try {
+          els.azanAudioPlayer.src = voiceObj.url;
+          els.azanAudioPlayer.currentTime = 0;
+          state.isAzanPlaying = true;
+          renderAzanSettingsUI();
+          const playPromise = els.azanAudioPlayer.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              state.isAzanPlaying = false;
+              renderAzanSettingsUI();
+              showToast('Audio online gagal dimuat, memutar nada offline...');
+              playOfflineTakbirSynth(mode === 'azan');
+            });
+          }
+          // For "Takbir Saja", stop gently after the opening Takbir (~14 seconds)
+          if (mode === 'takbir') {
+            state.azanTakbirStopTimer = setTimeout(() => {
+              stopAzanAudio();
+            }, 14000);
+          }
+        } catch (e) {
+          playOfflineTakbirSynth(mode === 'azan');
+        }
+      }
+
+      els.azanAudioPlayer.addEventListener('ended', () => {
+        state.isAzanPlaying = false;
+        renderAzanSettingsUI();
+      });
+
+      function firePrayerNotification(prayerLabel, prayerTime, isTest) {
+        const mode = state.azanSettings.mode || 'azan';
+        const voiceName = (ADHAN_VOICES[state.azanSettings.voice] || ADHAN_VOICES.a9).name;
+        const modeText = mode === 'azan' ? `Azan Penuh (${voiceName})` : mode === 'takbir' ? `Takbir Saja (${voiceName})` : 'Mode Hening (Notifikasi Saja)';
+
+        // 1. Browser Notification
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(`${isTest ? '[Tes] ' : ''}Waktu Sholat ${prayerLabel} Telah Tiba`, {
+              body: `${prayerTime} • ${state.sholatCity.name} (${modeText})`,
+              tag: 'muslim-hanaut-azan'
+            });
+          } catch (e) { /* ignore */ }
+        }
+
+        // 2. In-App Modal Banner
+        els.azanAlertTitle.textContent = `${isTest ? 'Tes ' : ''}Waktu ${prayerLabel}`;
+        els.azanAlertTime.textContent = prayerTime;
+        els.azanAlertCity.textContent = state.sholatCity.name;
+        els.azanAlertSub.textContent = modeText;
+        els.azanAlertModal.classList.remove('hidden');
+        refreshIcons();
+
+        // 3. Vibrate + Play Sound
+        if (navigator.vibrate) {
+          try { navigator.vibrate([200, 100, 200]); } catch (e) { /* ignore */ }
+        }
+        if (mode !== 'silent') {
+          playAzanSound(mode);
+        }
+      }
+
+      function checkAzanAlarmTrigger() {
+        if (!state.azanSettings.enabled || !state.currentSholatTimes) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const currentHHMM = `${hh}:${mm}`;
+        const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        const prayers = [
+          { key: 'subuh', label: 'Subuh' },
+          { key: 'dzuhur', label: 'Dzuhur' },
+          { key: 'ashar', label: 'Ashar' },
+          { key: 'maghrib', label: 'Maghrib' },
+          { key: 'isya', label: 'Isya' }
+        ];
+
+        for (const p of prayers) {
+          if (!state.azanSettings.prayers || !state.azanSettings.prayers[p.key]) continue;
+          const pTime = String(state.currentSholatTimes[p.key] || '').slice(0, 5);
+          if (pTime === currentHHMM) {
+            const triggerKey = `${dateKey}_${p.key}`;
+            if (state.lastTriggeredPrayerKey !== triggerKey) {
+              state.lastTriggeredPrayerKey = triggerKey;
+              firePrayerNotification(p.label, pTime, false);
+            }
+            break;
+          }
+        }
+      }
+
+      els.btnToggleAzanMaster.addEventListener('click', async () => {
+        state.azanSettings.enabled = !state.azanSettings.enabled;
+        if (state.azanSettings.enabled && 'Notification' in window && Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch (e) { /* ignore */ }
+        }
+        saveAzanSettings();
+        showToast(state.azanSettings.enabled ? 'Pengingat waktu sholat diaktifkan' : 'Pengingat waktu sholat dinonaktifkan');
+      });
+
+      els.btnRequestNotifPerm.addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        try {
+          await Notification.requestPermission();
+        } catch (e) { /* ignore */ }
+        renderAzanSettingsUI();
+      });
+
+      els.azanPrayerToggles.addEventListener('click', (e) => {
+        const btn = e.target.closest('.azan-prayer-btn');
+        if (!btn) return;
+        const p = btn.getAttribute('data-azan-prayer');
+        if (!state.azanSettings.prayers) state.azanSettings.prayers = Object.assign({}, defaultAzanSettings.prayers);
+        state.azanSettings.prayers[p] = !state.azanSettings.prayers[p];
+        saveAzanSettings();
+      });
+
+      els.azanModeSelector.addEventListener('click', (e) => {
+        const btn = e.target.closest('.azan-mode-btn');
+        if (!btn) return;
+        state.azanSettings.mode = btn.getAttribute('data-azan-mode');
+        stopAzanAudio();
+        saveAzanSettings();
+      });
+
+      els.selectAzanVoice.addEventListener('change', (e) => {
+        state.azanSettings.voice = e.target.value;
+        stopAzanAudio();
+        saveAzanSettings();
+      });
+
+      els.btnTestAzan.addEventListener('click', () => {
+        playAzanSound();
+      });
+
+      els.btnStopAzan.addEventListener('click', () => {
+        stopAzanAudio();
+        showToast('Suara azan dihentikan');
+      });
+
+      els.btnTestNotif.addEventListener('click', () => {
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        firePrayerNotification('Maghrib', hhmm, true);
+      });
+
+      els.btnCloseAzanAlert.addEventListener('click', () => {
+        stopAzanAudio();
+        els.azanAlertModal.classList.add('hidden');
+      });
+
+      // ============================================================
+      // 11D. KOMPAS ARAH KIBLAT
+      // ============================================================
+      function calculateQibla(latDeg, lonDeg) {
+        const KAABAH_LAT = 21.4225 * Math.PI / 180;
+        const KAABAH_LON = 39.8262 * Math.PI / 180;
+        const lat = latDeg * Math.PI / 180;
+        const lon = lonDeg * Math.PI / 180;
+        const dLon = KAABAH_LON - lon;
+
+        // Great-circle initial bearing
+        const y = Math.sin(dLon) * Math.cos(KAABAH_LAT);
+        const x = Math.cos(lat) * Math.sin(KAABAH_LAT) - Math.sin(lat) * Math.cos(KAABAH_LAT) * Math.cos(dLon);
+        let bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+
+        // Haversine distance in km
+        const R = 6371;
+        const dLat = KAABAH_LAT - lat;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat) * Math.cos(KAABAH_LAT) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const distKm = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+
+        return { bearing: Number(bearing.toFixed(1)), distKm };
+      }
+
+      function getCardinalDirectionId(deg) {
+        const dirs = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+        return dirs[Math.round(((deg % 360) / 45)) % 8];
+      }
+
+      function updateQiblaMetrics() {
+        const lat = isFinite(state.sholatCity.lat) ? state.sholatCity.lat : -2.5315;
+        const lon = isFinite(state.sholatCity.lon) ? state.sholatCity.lon : 112.9496;
+        const res = calculateQibla(lat, lon);
+        state.qiblaBearing = res.bearing;
+        state.qiblaDistanceKm = res.distKm;
+
+        els.kiblatLocationName.textContent = state.sholatCity.name;
+        els.kiblatCoordsLabel.textContent = `Koordinat: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+        els.kiblatBearingDeg.textContent = `${res.bearing.toFixed(1)}°`;
+        els.kiblatCardinalLabel.textContent = getCardinalDirectionId(res.bearing);
+        els.kiblatDistanceKm.textContent = `${res.distKm.toLocaleString('id-ID')} km`;
+        els.kiblatQiblaPointer.style.transform = `rotate(${res.bearing}deg)`;
+        renderCompassHeading(state.compassHeading);
+      }
+
+      function renderCompassHeading(headingDeg) {
+        const h = ((headingDeg % 360) + 360) % 360;
+        state.compassHeading = h;
+        els.kiblatDialRing.style.transform = `rotate(${-h}deg)`;
+        els.kiblatHeadingReadout.textContent = `${Math.round(h)}°`;
+
+        // Signed shortest angular difference to Qibla
+        let diff = (state.qiblaBearing - h + 540) % 360 - 180;
+        const absDiff = Math.abs(diff);
+        const isAligned = absDiff <= 5;
+
+        if (isAligned) {
+          els.kiblatAlignBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm transition';
+          els.kiblatAlignText.textContent = '✓ Tepat Menghadap Arah Kiblat';
+          if (!state.compassAlignedVibrated && navigator.vibrate) {
+            try { navigator.vibrate(40); } catch (e) { /* ignore */ }
+            state.compassAlignedVibrated = true;
+          }
+        } else {
+          state.compassAlignedVibrated = false;
+          els.kiblatAlignBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-theme surface-subtle text-secondary transition';
+          const turnDir = diff > 0 ? 'ke kanan' : 'ke kiri';
+          els.kiblatAlignText.textContent = `Putar ${Math.round(absDiff)}° ${turnDir} menuju Kiblat`;
+        }
+      }
+
+      function handleDeviceOrientation(event) {
+        let heading = null;
+        if (typeof event.webkitCompassHeading === 'number' && !isNaN(event.webkitCompassHeading)) {
+          heading = event.webkitCompassHeading;
+        } else if (typeof event.alpha === 'number' && !isNaN(event.alpha)) {
+          heading = (360 - event.alpha) % 360;
+        }
+        if (heading !== null) {
+          els.kiblatSensorStatus.textContent = "Sensor kompas aktif • Arahkan bagian atas HP ke panah emas Ka'bah.";
+          els.inputKiblatManual.value = Math.round(heading);
+          els.kiblatManualVal.textContent = `${Math.round(heading)}°`;
+          renderCompassHeading(heading);
+        }
+      }
+
+      els.btnKiblatSensor.addEventListener('click', async () => {
+        if (state.compassSensorActive) {
+          window.removeEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+          window.removeEventListener('deviceorientation', handleDeviceOrientation, true);
+          state.compassSensorActive = false;
+          els.btnKiblatSensorLabel.textContent = 'Aktifkan Sensor Kompas';
+          els.kiblatSensorStatus.textContent = 'Sensor kompas dimatikan.';
+          return;
+        }
+
+        if (typeof DeviceOrientationEvent === 'undefined') {
+          els.kiblatSensorStatus.textContent = 'Perangkat ini tidak memiliki sensor kompas. Gunakan slider simulasi di bawah.';
+          showToast('Sensor kompas tidak tersedia di perangkat ini');
+          return;
+        }
+
+        try {
+          if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const resp = await DeviceOrientationEvent.requestPermission();
+            if (resp !== 'granted') {
+              els.kiblatSensorStatus.textContent = 'Izin sensor kompas ditolak.';
+              showToast('Izin sensor kompas ditolak');
+              return;
+            }
+          }
+          window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+          window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+          state.compassSensorActive = true;
+          els.btnKiblatSensorLabel.textContent = 'Matikan Sensor Kompas';
+          els.kiblatSensorStatus.textContent = 'Menunggu pembacaan sensor kompas... Gerakkan HP perlahan.';
+          showToast('Sensor kompas diaktifkan');
+        } catch (e) {
+          els.kiblatSensorStatus.textContent = 'Gagal mengaktifkan sensor. Pastikan dibuka via HTTPS di HP.';
+        }
+      });
+
+      els.btnKiblatGps.addEventListener('click', () => {
+        els.btnSholatGps.click();
+      });
+
+      els.inputKiblatManual.addEventListener('input', (e) => {
+        const val = Number(e.target.value) || 0;
+        els.kiblatManualVal.textContent = `${val}°`;
+        renderCompassHeading(val);
       });
 
       // ============================================================
@@ -3626,6 +4492,9 @@ self.addEventListener('fetch', (event) => {
         renderLastReadBanner();
         renderJuzList();
         renderTasbihUI();
+        applyMiniSholatCollapseState();
+        renderAzanSettingsUI();
+        updateQiblaMetrics();
         updateOfflineCacheCount();
         refreshIcons();
 
@@ -3633,11 +4502,12 @@ self.addEventListener('fetch', (event) => {
         const initialAyat = (state.lastRead && state.lastRead.ayat) ? state.lastRead.ayat : null;
         fetchSurahList();
         loadSurah(initialSurah, initialAyat);
+        loadSholatSchedule();
 
-        // Handle PWA App Shortcuts (?view=sholat / dzikir / tasbih / quran)
+        // Handle PWA App Shortcuts (?view=sholat / kiblat / dzikir / tasbih / quran)
         try {
           const urlView = new URLSearchParams(window.location.search).get('view');
-          if (urlView && ['quran', 'sholat', 'dzikir', 'tasbih'].includes(urlView)) {
+          if (urlView && ['quran', 'sholat', 'kiblat', 'dzikir', 'tasbih'].includes(urlView)) {
             switchMainView(urlView);
           }
         } catch (e) { /* ignore */ }

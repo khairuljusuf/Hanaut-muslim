@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslim-hanaut-pwa-v4';
+const CACHE_NAME = 'muslim-hanaut-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,7 +38,8 @@ self.addEventListener('fetch', (event) => {
   if (
     url.hostname === 'equran.id' ||
     url.hostname === 'api.myquran.com' ||
-    url.hostname === 'api.aladhan.com'
+    url.hostname === 'api.aladhan.com' ||
+    url.hostname === 'cdn.aladhan.com'
   ) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
