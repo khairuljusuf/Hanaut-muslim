@@ -13,7 +13,7 @@
   <!-- Inline SVG App Icon & Apple Touch Icon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%23D4AF37' stroke-width='4' opacity='0.6'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F5132'/%3E%3Cpath d='M108 54a42 42 0 1 0 32 69 34 34 0 1 1-32-69z' fill='%23FAF8F3'/%3E%3Cpolygon points='124,62 128,72 138,72 130,78 133,88 124,82 115,88 118,78 110,72 120,72' fill='%23D4AF37'/%3E%3C/svg%3E" />
-  <link rel="manifest" id="pwa-manifest-link" href="" />
+  <link rel="manifest" id="pwa-manifest-link" href="./manifest.json" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -302,7 +302,7 @@
             <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             <span id="network-label">Online</span>
             <span>•</span>
-            <span>PWA</span>
+            <span>PWA v2</span>
           </div>
         </div>
       </div>
@@ -1181,7 +1181,7 @@
       }
 
       function buildServiceWorkerSource() {
-        return `const CACHE_NAME = 'muslim-hanaut-pwa-v1';
+        return `const CACHE_NAME = 'muslim-hanaut-pwa-v2';
 const APP_SHELL = ['./', './alquran_pwa.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -1228,15 +1228,25 @@ self.addEventListener('fetch', (event) => {
 
       function initPWA() {
         try {
-          const manifestBlob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
           const link = document.getElementById('pwa-manifest-link');
-          if (link) link.href = manifestUrl;
+          if (link && (!link.getAttribute('href') || location.protocol === 'blob:' || location.protocol === 'about:')) {
+            const manifestBlob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/manifest+json' });
+            link.href = URL.createObjectURL(manifestBlob);
+          }
         } catch (e) { /* ignore */ }
 
         try {
           if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+              reg.update().catch(() => {});
+            }).catch(() => {});
+            let swReloaded = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (!swReloaded) {
+                swReloaded = true;
+                window.location.reload();
+              }
+            });
           }
         } catch (e) { /* ignore */ }
 
