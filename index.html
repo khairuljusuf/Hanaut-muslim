@@ -309,7 +309,7 @@
             <span id="network-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             <span id="network-label">Online</span>
             <span>•</span>
-            <span>PWA v3</span>
+            <span>PWA v4</span>
           </div>
         </div>
       </div>
@@ -1649,12 +1649,42 @@
             { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
             { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
             { src: PWA_ICON_DATA_URI, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
+          ],
+          shortcuts: [
+            {
+              name: "Jadwal Sholat Kemenag",
+              short_name: "Jadwal Sholat",
+              description: "Lihat jadwal sholat resmi Kemenag RI hari ini",
+              url: "./index.html?view=sholat",
+              icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }]
+            },
+            {
+              name: "Lanjut Baca Al-Qur'an",
+              short_name: "Al-Qur'an",
+              description: "Lanjutkan bacaan Al-Qur'an terakhir",
+              url: "./index.html?view=quran",
+              icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }]
+            },
+            {
+              name: "Dzikir Pagi & Petang",
+              short_name: "Dzikir",
+              description: "Buka bacaan dzikir pagi dan petang",
+              url: "./index.html?view=dzikir",
+              icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }]
+            },
+            {
+              name: "Tasbih Digital",
+              short_name: "Tasbih",
+              description: "Buka penghitung tasbih digital",
+              url: "./index.html?view=tasbih",
+              icons: [{ src: "./icon-192.png", sizes: "192x192", type: "image/png" }]
+            }
           ]
         };
       }
 
       function buildServiceWorkerSource() {
-        return `const CACHE_NAME = 'muslim-hanaut-pwa-v3';
+        return `const CACHE_NAME = 'muslim-hanaut-pwa-v4';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -3603,6 +3633,14 @@ self.addEventListener('fetch', (event) => {
         const initialAyat = (state.lastRead && state.lastRead.ayat) ? state.lastRead.ayat : null;
         fetchSurahList();
         loadSurah(initialSurah, initialAyat);
+
+        // Handle PWA App Shortcuts (?view=sholat / dzikir / tasbih / quran)
+        try {
+          const urlView = new URLSearchParams(window.location.search).get('view');
+          if (urlView && ['quran', 'sholat', 'dzikir', 'tasbih'].includes(urlView)) {
+            switchMainView(urlView);
+          }
+        } catch (e) { /* ignore */ }
       }
 
       if (document.readyState === 'loading') {

@@ -28,5 +28,59 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jadwal Sholat Kemenag",
+      "short_name": "Jadwal Sholat",
+      "description": "Lihat jadwal sholat resmi Kemenag RI hari ini",
+      "url": "./index.html?view=sholat",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Lanjut Baca Al-Qur'an",
+      "short_name": "Al-Qur'an",
+      "description": "Lanjutkan bacaan Al-Qur'an terakhir",
+      "url": "./index.html?view=quran",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dzikir Pagi & Petang",
+      "short_name": "Dzikir",
+      "description": "Buka bacaan dzikir pagi dan petang",
+      "url": "./index.html?view=dzikir",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tasbih Digital",
+      "short_name": "Tasbih",
+      "description": "Buka penghitung tasbih digital",
+      "url": "./index.html?view=tasbih",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
